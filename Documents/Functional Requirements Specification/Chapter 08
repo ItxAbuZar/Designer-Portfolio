@@ -1,0 +1,681 @@
+# Functional Requirements Specification (FRS)
+
+# Chapter 8 — Testimonials Module
+
+**Version:** 1.0
+
+---
+
+# 8.1 Chapter Purpose
+
+This chapter defines the complete functional requirements for the **Testimonials Module**.
+
+The Testimonials Module allows administrators to collect, organize, publish, and manage client testimonials while presenting them throughout the website to build credibility, trust, and increase conversion rates.
+
+Unlike simple quote blocks, this module supports structured testimonial management with client information, ratings, associated services/projects, verification status, and multiple display layouts.
+
+---
+
+# 8.2 Module Overview
+
+```text
+Testimonials Module
+
+├── Admin CMS
+│
+│   ├── Testimonial Listing
+│   ├── Create Testimonial
+│   ├── Edit Testimonial
+│   ├── Delete Testimonial
+│   ├── Client Management
+│   ├── Company Information
+│   ├── Ratings
+│   ├── Project Association
+│   ├── Service Association
+│   ├── Featured Testimonials
+│   ├── SEO (Optional)
+│   └── Publishing
+│
+└── Public Website
+    │
+    ├── Homepage Testimonials
+    ├── Services Testimonials
+    ├── Portfolio Testimonials
+    ├── Dedicated Testimonials Page (Optional)
+    └── Related Testimonials
+```
+
+---
+
+# 8.3 Objectives
+
+The Testimonials Module shall:
+
+* Increase visitor trust.
+* Showcase client satisfaction.
+* Support social proof.
+* Associate testimonials with projects and services.
+* Improve conversion rates.
+* Provide flexible display options.
+* Allow administrators to manage testimonials without modifying code.
+
+---
+
+# 8.4 Testimonial Lifecycle
+
+```text
+Create Testimonial
+
+↓
+
+Save Draft
+
+↓
+
+Add Client Details
+
+↓
+
+Associate Project / Service
+
+↓
+
+Preview
+
+↓
+
+Publish
+
+↓
+
+Update
+
+↓
+
+Archive (Future)
+
+↓
+
+Delete
+```
+
+---
+
+# 8.5 Testimonial Data Structure
+
+Each testimonial shall contain:
+
+```text
+Testimonial
+
+├── Basic Information
+├── Client Information
+├── Company Information
+├── Client Avatar
+├── Testimonial Content
+├── Rating
+├── Associated Project
+├── Associated Service
+├── Featured Status
+├── Verification Status
+├── Display Settings
+├── SEO (Optional)
+└── Publishing
+```
+
+---
+
+# 8.6 Testimonial Listing (Admin)
+
+The administrator shall see:
+
+* Client Avatar
+* Client Name
+* Company
+* Rating
+* Associated Project
+* Associated Service
+* Featured Badge
+* Status
+* Last Updated
+* Actions
+
+---
+
+Actions
+
+* Edit
+* Preview
+* Duplicate
+* Publish
+* Unpublish
+* Delete
+
+---
+
+# 8.7 Create Testimonial
+
+## FR-600
+
+Administrator shall be able to create a new testimonial.
+
+Workflow
+
+```text
+New Testimonial
+
+↓
+
+Enter Client Information
+
+↓
+
+Enter Testimonial
+
+↓
+
+Validate
+
+↓
+
+Save Draft
+
+↓
+
+Open Editor
+```
+
+---
+
+Required Fields
+
+* Client Name
+* Testimonial Text
+
+---
+
+Optional Fields
+
+* Company
+* Position
+* Avatar
+* Rating
+* Project
+* Service
+* Featured
+* Verification Badge
+
+---
+
+# 8.8 Basic Information
+
+Administrator may configure:
+
+* Client Name
+* Job Title
+* Company
+* Company Logo
+* Website (Optional)
+* Country (Optional)
+* Client Avatar
+
+---
+
+Validation
+
+Client Name
+
+* Minimum: 2 characters
+* Maximum: 80 characters
+
+Company
+
+* Maximum: 100 characters
+
+Position
+
+* Maximum: 100 characters
+
+---
+
+# 8.9 Client Avatar
+
+Supports
+
+* Upload
+* Replace
+* Delete
+* Crop (Future)
+* Compression
+* Alt Text
+
+Supported Formats
+
+* JPG
+* PNG
+* WebP
+
+Maximum Size
+
+5 MB
+
+---
+
+# 8.10 Testimonial Content
+
+Administrator shall enter:
+
+* Testimonial Title (Optional)
+* Main Testimonial
+* Highlight Quote (Optional)
+
+---
+
+Validation
+
+Main Testimonial
+
+Minimum
+
+30 characters
+
+Maximum
+
+2000 characters
+
+---
+
+Rich text is **not supported** in Version 1.
+
+Plain text only.
+
+---
+
+# 8.11 Rating System
+
+Administrator may assign:
+
+1 ⭐
+
+2 ⭐⭐
+
+3 ⭐⭐⭐
+
+4 ⭐⭐⭐⭐
+
+5 ⭐⭐⭐⭐⭐
+
+---
+
+Business Rule
+
+Rating is optional.
+
+If omitted, stars are hidden.
+
+---
+
+# 8.12 Associated Projects
+
+Administrator may associate one or more portfolio projects.
+
+Purpose
+
+Display testimonials on:
+
+* Project Detail Page
+* Related Projects
+* Homepage
+
+---
+
+# 8.13 Associated Services
+
+Administrator may associate testimonials with services.
+
+Purpose
+
+Automatically display testimonials on:
+
+* Service Detail Pages
+* Service Landing Page
+
+---
+
+# 8.14 Featured Testimonials
+
+Administrator may mark testimonials as Featured.
+
+Featured testimonials appear on:
+
+* Homepage
+* About Page
+* Services
+* Dedicated Testimonials Section
+
+Business Rule
+
+Only published testimonials may be featured.
+
+---
+
+# 8.15 Verification Status
+
+Each testimonial may have:
+
+Verified Client
+
+Unverified
+
+Internal Reference
+
+---
+
+Verified testimonials display:
+
+✔ Verified Client Badge
+
+---
+
+# 8.16 Display Options
+
+Administrator may configure:
+
+Show Avatar
+
+Show Company
+
+Show Rating
+
+Show Position
+
+Show Project
+
+Show Service
+
+Anonymous Mode
+
+---
+
+Anonymous Mode
+
+Displays
+
+"Anonymous Client"
+
+instead of the client's name.
+
+---
+
+# 8.17 Public Display
+
+Testimonials may appear in:
+
+Homepage
+
+Portfolio
+
+Project Details
+
+Services
+
+About
+
+Testimonials Page (Future)
+
+---
+
+Display Modes
+
+Grid
+
+Carousel
+
+Slider
+
+Masonry (Future)
+
+---
+
+# 8.18 Carousel Behavior
+
+Supports
+
+* Auto Play
+* Manual Navigation
+* Swipe Gestures
+* Keyboard Navigation
+* Infinite Loop (Optional)
+
+Auto-play pauses:
+
+* On Hover
+* On Focus
+* On User Interaction
+
+---
+
+# 8.19 Search & Filtering (Admin)
+
+Administrator may search by:
+
+* Client Name
+* Company
+* Project
+* Service
+* Rating
+
+Filters
+
+* Published
+* Draft
+* Featured
+* Verified
+* Rating
+
+---
+
+# 8.20 Duplicate Testimonial
+
+## FR-601
+
+Administrator may duplicate testimonials.
+
+Copied
+
+* Client Information
+* Company
+* Rating
+* Associations
+* Content
+
+New testimonial remains Draft.
+
+---
+
+# 8.21 Delete Testimonial
+
+Deletion requires confirmation.
+
+Dialog includes
+
+* Client Name
+* Warning
+* Delete Button
+* Cancel Button
+
+---
+
+Business Rule
+
+Deleting a testimonial removes associations from:
+
+* Projects
+* Services
+
+Audit log remains.
+
+---
+
+# 8.22 Notifications
+
+Success
+
+* Testimonial Created
+* Updated
+* Published
+* Deleted
+* Featured
+
+Errors
+
+* Upload Failed
+* Validation Failed
+* Missing Client Name
+
+---
+
+# 8.23 Validation Rules
+
+Required
+
+* Client Name
+* Testimonial
+
+Optional
+
+* Rating
+* Avatar
+* Company
+* Project
+* Service
+
+Image Validation
+
+* JPG
+* PNG
+* WebP
+
+Maximum
+
+5 MB
+
+---
+
+# 8.24 Audit Logging
+
+System logs:
+
+* Testimonial Created
+* Updated
+* Published
+* Deleted
+* Rating Changed
+* Featured Status Changed
+* Verification Changed
+
+---
+
+# 8.25 Accessibility Requirements
+
+Testimonials shall:
+
+* Support keyboard navigation.
+* Use semantic HTML.
+* Include descriptive alt text for avatars.
+* Ensure carousel controls are accessible.
+* Respect reduced-motion preferences.
+* Announce carousel changes appropriately for screen readers.
+
+---
+
+# 8.26 Performance Requirements
+
+Target Performance
+
+Testimonials Load
+
+< 1 second
+
+Carousel Initialization
+
+< 300 ms
+
+Image Loading
+
+Lazy Loaded
+
+LCP
+
+< 2.5 seconds
+
+CLS
+
+< 0.1
+
+---
+
+# 8.27 Business Rules
+
+* Every testimonial must contain client name and testimonial content.
+* Only published testimonials may appear publicly.
+* Only featured testimonials appear in featured sections.
+* Anonymous testimonials must hide all personally identifiable client information.
+* Deleted testimonials shall automatically be removed from associated projects and services.
+* Rating is optional and should not affect sorting unless explicitly configured.
+* Verification status is controlled exclusively by administrators.
+
+---
+
+# 8.28 Edge Cases
+
+The system shall correctly handle:
+
+* Missing client avatar.
+* Empty company information.
+* Anonymous testimonials.
+* Missing associated projects.
+* Missing associated services.
+* Duplicate client names.
+* Deleted project associations.
+* Deleted service associations.
+* Long testimonial content.
+* Broken avatar image.
+* Interrupted avatar upload.
+
+---
+
+# 8.29 Acceptance Criteria
+
+The Testimonials Module shall be considered complete when:
+
+* Administrators can create, edit, duplicate, publish, preview, and delete testimonials.
+* Testimonials can be associated with projects and services.
+* Featured and verified statuses function correctly.
+* Anonymous display mode hides client identity.
+* Public pages render testimonials according to display settings.
+* Validation, accessibility, performance, and audit logging requirements are met.
+
+---
+
+# 8.30 Traceability Matrix
+
+| Requirement        | Component                    |
+| ------------------ | ---------------------------- |
+| FR-600             | Create Testimonial           |
+| FR-601             | Duplicate Testimonial        |
+| Client Information | Basic Information            |
+| Rating             | Rating Component             |
+| Associations       | Projects & Services          |
+| Featured           | Homepage & Featured Sections |
+| Verification       | Verification Badge           |
+| Display Options    | Public Renderer              |
+| Carousel           | Testimonials Carousel        |
+
+---
+
+# Chapter 8 Summary
+
+The Testimonials Module provides a comprehensive system for managing client feedback across the platform. It supports structured client information, verification, ratings, associations with projects and services, and flexible display options. By integrating testimonials throughout the portfolio, service pages, and homepage, the module strengthens credibility and enhances conversion potential while maintaining accessibility, performance, and administrative flexibility.
+
+---

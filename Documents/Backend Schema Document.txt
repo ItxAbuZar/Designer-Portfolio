@@ -1,0 +1,681 @@
+# Backend Database Schema Document (BDSD)
+
+# Designer Portfolio Platform
+
+**Version:** 1.0
+**Document Type:** Database Schema Specification
+**Prepared By:** Product Management & Database Architecture Team
+
+---
+
+# 1. Purpose
+
+This document defines the complete relational database schema for the Designer Portfolio Platform. It includes:
+
+* Database architecture
+* Table definitions
+* Fields
+* Data types
+* Relationships
+* Constraints
+* Indexing strategy
+* Security considerations
+* Naming conventions
+
+The schema is designed for **PostgreSQL (Supabase)** with normalization, scalability, and maintainability in mind.
+
+---
+
+# 2. Database Overview
+
+The system is divided into logical domains:
+
+```text
+Authentication
+├── users
+├── user_profiles
+└── sessions (managed by Supabase)
+
+Portfolio
+├── projects
+├── project_categories
+├── project_sections
+├── project_gallery
+├── project_tags
+├── tags
+├── project_software
+
+Content
+├── services
+├── testimonials
+├── blog_posts
+├── blog_categories
+
+Media
+├── media_files
+
+Communication
+├── contact_messages
+
+Settings
+├── site_settings
+├── seo_metadata
+├── navigation_items
+
+Analytics
+├── page_views
+├── event_logs
+
+System
+├── audit_logs
+└── notifications
+```
+
+---
+
+# 3. Database Naming Standards
+
+### Tables
+
+Plural
+
+Example
+
+```
+projects
+services
+users
+```
+
+---
+
+### Columns
+
+snake_case
+
+```
+created_at
+
+updated_at
+
+project_id
+```
+
+---
+
+### Primary Keys
+
+UUID
+
+```
+id UUID PRIMARY KEY
+```
+
+---
+
+### Foreign Keys
+
+```
+project_id
+
+category_id
+
+service_id
+```
+
+---
+
+### Timestamps
+
+Every table should contain
+
+```
+created_at
+
+updated_at
+```
+
+---
+
+# 4. Authentication
+
+## users
+
+Managed primarily by Supabase Auth.
+
+| Field      | Type      | Constraints  |
+| ---------- | --------- | ------------ |
+| id         | UUID      | PK           |
+| email      | TEXT      | UNIQUE       |
+| role       | TEXT      | admin/editor |
+| created_at | TIMESTAMP | NOT NULL     |
+
+---
+
+## user_profiles
+
+| Field      | Type         |
+| ---------- | ------------ |
+| id         | UUID PK      |
+| user_id    | UUID FK      |
+| full_name  | VARCHAR(150) |
+| avatar_url | TEXT         |
+| phone      | VARCHAR(30)  |
+| bio        | TEXT         |
+| created_at | TIMESTAMP    |
+| updated_at | TIMESTAMP    |
+
+Relationship
+
+```
+Users
+
+1 ---- 1
+
+User Profiles
+```
+
+---
+
+# 5. Portfolio Domain
+
+## project_categories
+
+| Field       | Type         |
+| ----------- | ------------ |
+| id          | UUID         |
+| name        | VARCHAR(100) |
+| slug        | VARCHAR(100) |
+| description | TEXT         |
+| icon        | TEXT         |
+| sort_order  | INTEGER      |
+| created_at  | TIMESTAMP    |
+| updated_at  | TIMESTAMP    |
+
+---
+
+## projects
+
+Main portfolio table.
+
+| Field             | Type         |
+| ----------------- | ------------ |
+| id                | UUID         |
+| category_id       | UUID FK      |
+| title             | VARCHAR(255) |
+| slug              | VARCHAR(255) |
+| client_name       | VARCHAR(255) |
+| project_year      | INTEGER      |
+| duration          | VARCHAR(50)  |
+| short_description | TEXT         |
+| overview          | TEXT         |
+| featured          | BOOLEAN      |
+| published         | BOOLEAN      |
+| thumbnail_url     | TEXT         |
+| cover_image       | TEXT         |
+| seo_title         | VARCHAR(255) |
+| seo_description   | TEXT         |
+| created_at        | TIMESTAMP    |
+| updated_at        | TIMESTAMP    |
+
+Indexes
+
+* slug
+* featured
+* category_id
+
+---
+
+## project_sections
+
+Instead of storing large case studies in one column, each section is modular.
+
+| Field        | Type         |
+| ------------ | ------------ |
+| id           | UUID         |
+| project_id   | UUID FK      |
+| section_type | VARCHAR(100) |
+| title        | VARCHAR(255) |
+| content      | TEXT         |
+| sort_order   | INTEGER      |
+
+Possible section_type values:
+
+* challenge
+* research
+* moodboard
+* sketches
+* wireframes
+* process
+* solution
+* results
+* lessons
+* conclusion
+
+Relationship
+
+```
+Project
+
+1
+
+↓
+
+Many
+
+Project Sections
+```
+
+---
+
+## project_gallery
+
+| Field      | Type        |
+| ---------- | ----------- |
+| id         | UUID        |
+| project_id | UUID FK     |
+| image_url  | TEXT        |
+| alt_text   | TEXT        |
+| image_type | VARCHAR(50) |
+| width      | INTEGER     |
+| height     | INTEGER     |
+| sort_order | INTEGER     |
+| created_at | TIMESTAMP   |
+
+image_type
+
+* hero
+* gallery
+* mockup
+* process
+* before_after
+
+---
+
+## tags
+
+| Field | Type         |
+| ----- | ------------ |
+| id    | UUID         |
+| name  | VARCHAR(100) |
+| slug  | VARCHAR(100) |
+
+---
+
+## project_tags
+
+Many-to-many bridge.
+
+| Field      | Type    |
+| ---------- | ------- |
+| project_id | UUID FK |
+| tag_id     | UUID FK |
+
+---
+
+## software
+
+Stores design tools.
+
+| Field | Type         |
+| ----- | ------------ |
+| id    | UUID         |
+| name  | VARCHAR(100) |
+| icon  | TEXT         |
+
+---
+
+## project_software
+
+Bridge table.
+
+| Field       | Type    |
+| ----------- | ------- |
+| project_id  | UUID FK |
+| software_id | UUID FK |
+
+---
+
+# 6. Services
+
+## services
+
+| Field         | Type         |
+| ------------- | ------------ |
+| id            | UUID         |
+| title         | VARCHAR(255) |
+| slug          | VARCHAR(255) |
+| description   | TEXT         |
+| icon          | TEXT         |
+| featured      | BOOLEAN      |
+| display_order | INTEGER      |
+| created_at    | TIMESTAMP    |
+| updated_at    | TIMESTAMP    |
+
+---
+
+# 7. Testimonials
+
+## testimonials
+
+| Field       | Type         |
+| ----------- | ------------ |
+| id          | UUID         |
+| client_name | VARCHAR(255) |
+| company     | VARCHAR(255) |
+| designation | VARCHAR(255) |
+| review      | TEXT         |
+| rating      | SMALLINT     |
+| avatar_url  | TEXT         |
+| featured    | BOOLEAN      |
+| created_at  | TIMESTAMP    |
+
+---
+
+# 8. Blog
+
+## blog_categories
+
+| Field | Type         |
+| ----- | ------------ |
+| id    | UUID         |
+| name  | VARCHAR(100) |
+| slug  | VARCHAR(100) |
+
+---
+
+## blog_posts
+
+| Field           | Type         |
+| --------------- | ------------ |
+| id              | UUID         |
+| category_id     | UUID FK      |
+| title           | VARCHAR(255) |
+| slug            | VARCHAR(255) |
+| excerpt         | TEXT         |
+| content         | TEXT         |
+| featured_image  | TEXT         |
+| published       | BOOLEAN      |
+| published_at    | TIMESTAMP    |
+| seo_title       | VARCHAR(255) |
+| seo_description | TEXT         |
+| created_at      | TIMESTAMP    |
+| updated_at      | TIMESTAMP    |
+
+---
+
+# 9. Resume
+
+## resumes
+
+| Field       | Type        |
+| ----------- | ----------- |
+| id          | UUID        |
+| file_url    | TEXT        |
+| version     | VARCHAR(20) |
+| active      | BOOLEAN     |
+| uploaded_at | TIMESTAMP   |
+
+---
+
+# 10. Contact
+
+## contact_messages
+
+| Field      | Type         |
+| ---------- | ------------ |
+| id         | UUID         |
+| full_name  | VARCHAR(255) |
+| email      | VARCHAR(255) |
+| phone      | VARCHAR(50)  |
+| company    | VARCHAR(255) |
+| budget     | VARCHAR(100) |
+| service_id | UUID FK      |
+| timeline   | VARCHAR(100) |
+| subject    | VARCHAR(255) |
+| message    | TEXT         |
+| status     | VARCHAR(50)  |
+| source     | VARCHAR(50)  |
+| ip_address | INET         |
+| user_agent | TEXT         |
+| created_at | TIMESTAMP    |
+
+Status
+
+* New
+* Read
+* Replied
+* Archived
+
+---
+
+# 11. Media
+
+## media_files
+
+| Field         | Type         |
+| ------------- | ------------ |
+| id            | UUID         |
+| filename      | TEXT         |
+| original_name | TEXT         |
+| storage_path  | TEXT         |
+| mime_type     | VARCHAR(100) |
+| size_bytes    | BIGINT       |
+| width         | INTEGER      |
+| height        | INTEGER      |
+| uploaded_by   | UUID FK      |
+| created_at    | TIMESTAMP    |
+
+---
+
+# 12. Site Settings
+
+## site_settings
+
+Single-row configuration table.
+
+| Field       | Type         |
+| ----------- | ------------ |
+| id          | UUID         |
+| site_name   | VARCHAR(255) |
+| tagline     | TEXT         |
+| logo_url    | TEXT         |
+| favicon_url | TEXT         |
+| email       | VARCHAR(255) |
+| phone       | VARCHAR(50)  |
+| address     | TEXT         |
+| linkedin    | TEXT         |
+| behance     | TEXT         |
+| dribbble    | TEXT         |
+| github      | TEXT         |
+| instagram   | TEXT         |
+| updated_at  | TIMESTAMP    |
+
+---
+
+# 13. SEO
+
+## seo_metadata
+
+| Field            | Type         |
+| ---------------- | ------------ |
+| id               | UUID         |
+| page_type        | VARCHAR(50)  |
+| entity_id        | UUID         |
+| meta_title       | VARCHAR(255) |
+| meta_description | TEXT         |
+| og_image         | TEXT         |
+| canonical_url    | TEXT         |
+
+---
+
+# 14. Navigation
+
+## navigation_items
+
+| Field         | Type         |
+| ------------- | ------------ |
+| id            | UUID         |
+| label         | VARCHAR(100) |
+| url           | TEXT         |
+| icon          | TEXT         |
+| parent_id     | UUID         |
+| display_order | INTEGER      |
+| visible       | BOOLEAN      |
+
+---
+
+# 15. Analytics
+
+## page_views
+
+| Field      | Type         |
+| ---------- | ------------ |
+| id         | UUID         |
+| page       | TEXT         |
+| visitor_id | TEXT         |
+| session_id | TEXT         |
+| referrer   | TEXT         |
+| device     | VARCHAR(100) |
+| country    | VARCHAR(100) |
+| viewed_at  | TIMESTAMP    |
+
+---
+
+## event_logs
+
+| Field      | Type         |
+| ---------- | ------------ |
+| id         | UUID         |
+| event_name | VARCHAR(255) |
+| event_data | JSONB        |
+| created_at | TIMESTAMP    |
+
+---
+
+# 16. Audit Logs
+
+## audit_logs
+
+Tracks all admin activity.
+
+| Field      | Type         |
+| ---------- | ------------ |
+| id         | UUID         |
+| user_id    | UUID         |
+| action     | VARCHAR(100) |
+| table_name | VARCHAR(100) |
+| record_id  | UUID         |
+| old_values | JSONB        |
+| new_values | JSONB        |
+| created_at | TIMESTAMP    |
+
+---
+
+# 17. Notifications
+
+## notifications
+
+| Field      | Type         |
+| ---------- | ------------ |
+| id         | UUID         |
+| title      | VARCHAR(255) |
+| message    | TEXT         |
+| type       | VARCHAR(50)  |
+| read       | BOOLEAN      |
+| created_at | TIMESTAMP    |
+
+---
+
+# 18. Entity Relationship Summary
+
+```text
+users
+ └── user_profiles
+
+project_categories
+ └── projects
+      ├── project_sections
+      ├── project_gallery
+      ├── project_tags
+      ├── project_software
+      └── seo_metadata
+
+tags
+ └── project_tags
+
+software
+ └── project_software
+
+services
+ └── contact_messages
+
+blog_categories
+ └── blog_posts
+
+users
+ ├── media_files
+ └── audit_logs
+
+site_settings
+seo_metadata
+navigation_items
+testimonials
+resumes
+notifications
+page_views
+event_logs
+```
+
+---
+
+# 19. Recommended Constraints
+
+* `slug` fields: `UNIQUE`
+* Email fields: indexed
+* Foreign keys: `ON DELETE RESTRICT` for core content, `CASCADE` for dependent child records (e.g., `project_sections`, `project_gallery`)
+* `created_at`: default `NOW()`
+* `updated_at`: maintained by database trigger
+* Ratings: `CHECK (rating BETWEEN 1 AND 5)`
+* Boolean defaults: `featured = false`, `published = false`
+
+---
+
+# 20. Indexing Strategy
+
+Create indexes for:
+
+* `projects.slug`
+* `projects.category_id`
+* `projects.featured`
+* `projects.published`
+* `blog_posts.slug`
+* `blog_posts.published`
+* `contact_messages.status`
+* `contact_messages.created_at`
+* `media_files.mime_type`
+* `page_views.viewed_at`
+
+Consider PostgreSQL full-text search (`tsvector`) indexes on project titles, project descriptions, and blog content for fast search capabilities.
+
+---
+
+# 21. Suggested Improvements Beyond the Initial Schema
+
+To make the platform future-proof and closer to enterprise CMS standards, I recommend adding the following tables from the beginning:
+
+| Table                                   | Purpose                                                                                                            |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `project_deliverables`                  | Store deliverables (Logo, Business Card, Packaging, etc.) as structured records instead of embedding them in text. |
+| `project_metrics`                       | Quantifiable outcomes such as engagement increase, sales growth, downloads, or client KPIs.                        |
+| `project_team_members`                  | Support collaborative projects with multiple contributors and roles.                                               |
+| `technologies` + `project_technologies` | Record technologies used for UI/UX or web projects (e.g., Figma, React, Next.js).                                  |
+| `social_links`                          | Normalize social profiles instead of storing them in `site_settings`.                                              |
+| `site_sections`                         | Make homepage sections configurable (visibility, order, titles, descriptions).                                     |
+| `feature_flags`                         | Enable or disable features (blog, dark mode, hiring banner) without code changes.                                  |
+| `email_templates`                       | Manage notification and contact email templates from the admin panel.                                              |
+| `redirects`                             | Handle SEO-friendly URL redirects when slugs change.                                                               |
+
+## Database Architecture Summary
+
+This schema follows **Third Normal Form (3NF)**, separates concerns into logical domains, and favors modular content structures over large monolithic tables. It is optimized for PostgreSQL and Supabase, with UUID primary keys, strong foreign key relationships, scalable indexing, and support for structured content management. The design is intended to scale from a single-designer portfolio to a multi-designer platform without requiring fundamental database redesign.

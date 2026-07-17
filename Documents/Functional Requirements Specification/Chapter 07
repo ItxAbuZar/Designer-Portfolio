@@ -1,0 +1,648 @@
+# Functional Requirements Specification (FRS)
+
+# Chapter 7 — Services Module
+
+**Version:** 1.0
+
+---
+
+# 7.1 Chapter Purpose
+
+This chapter defines the complete functional requirements for the **Services Module**.
+
+The Services Module enables the administrator to create, organize, publish, and manage professional services offered by the designer. It also provides visitors with a clear understanding of available services, deliverables, workflows, and engagement options.
+
+The module is designed to convert visitors into potential clients by clearly communicating expertise and service offerings.
+
+---
+
+# 7.2 Module Overview
+
+The Services Module consists of two connected systems:
+
+```text
+Services Module
+
+├── Admin CMS
+│
+│   ├── Service Listing
+│   ├── Create Service
+│   ├── Edit Service
+│   ├── Delete Service
+│   ├── Categories
+│   ├── Deliverables
+│   ├── Pricing
+│   ├── FAQ
+│   ├── SEO
+│   └── Publishing
+│
+└── Public Website
+    │
+    ├── Services Landing Page
+    ├── Service Detail Page
+    ├── Service Inquiry CTA
+    ├── Related Services
+    └── Contact Integration
+```
+
+---
+
+# 7.3 Objectives
+
+The Services Module shall:
+
+* Clearly explain available services.
+* Increase lead generation.
+* Showcase expertise.
+* Improve SEO visibility.
+* Allow administrators to manage services without code changes.
+* Support future pricing packages and online booking.
+
+---
+
+# 7.4 Service Lifecycle
+
+```text
+Create Service
+      │
+      ▼
+Save Draft
+      │
+      ▼
+Add Content
+      │
+      ▼
+Configure SEO
+      │
+      ▼
+Preview
+      │
+      ▼
+Publish
+      │
+      ▼
+Update
+      │
+      ▼
+Archive (Future)
+      │
+      ▼
+Delete
+```
+
+---
+
+# 7.5 Service Data Structure
+
+Each service shall contain:
+
+```text
+Service
+
+├── Basic Information
+├── Hero Section
+├── Description
+├── Benefits
+├── Deliverables
+├── Process
+├── Technologies
+├── Pricing
+├── Timeline
+├── FAQs
+├── Gallery
+├── Testimonials
+├── Related Services
+├── SEO
+└── Publishing
+```
+
+---
+
+# 7.6 Services Listing (Admin)
+
+The administrator shall see:
+
+* Service Image
+* Service Name
+* Category
+* Status
+* Featured Badge
+* Last Updated
+* Actions Menu
+
+---
+
+Actions
+
+* Edit
+* Preview
+* Duplicate
+* Publish
+* Unpublish
+* Delete
+
+---
+
+# 7.7 Create Service
+
+## FR-500
+
+Administrator shall be able to create a new service.
+
+Workflow
+
+```text
+New Service
+
+↓
+
+Enter Basic Information
+
+↓
+
+Validate
+
+↓
+
+Save Draft
+
+↓
+
+Open Editor
+```
+
+---
+
+Required Fields
+
+* Service Name
+* Category
+* Hero Image
+* Slug
+
+---
+
+Optional Fields
+
+* Starting Price
+* Estimated Timeline
+* Featured
+* Short Description
+* CTA Label
+
+---
+
+# 7.8 Basic Information
+
+Administrator may configure:
+
+* Service Name
+* Slug
+* Category
+* Hero Image
+* Short Description
+* Full Description
+* Featured Status
+* Visibility
+
+---
+
+Validation
+
+Service Name
+
+3–100 characters
+
+Slug
+
+Unique
+
+Description
+
+Maximum 500 characters (summary)
+
+---
+
+# 7.9 Hero Section
+
+The Hero Section shall include:
+
+* Hero Image
+* Service Name
+* Short Description
+* CTA Button
+* Background Style
+* Optional Illustration
+
+---
+
+# 7.10 Benefits Section
+
+Administrator shall define the key benefits.
+
+Each benefit includes:
+
+* Icon
+* Title
+* Description
+
+Examples:
+
+* Fast Delivery
+* User-Centered Design
+* Scalable Design Systems
+* Pixel Perfect UI
+
+Unlimited benefit cards supported.
+
+---
+
+# 7.11 Deliverables
+
+Each service shall define deliverables.
+
+Examples:
+
+UI/UX Design
+
+* User Research
+* Wireframes
+* UI Screens
+* Design System
+* Prototype
+
+Brand Identity
+
+* Logo
+* Typography
+* Color Palette
+* Brand Guidelines
+* Social Assets
+
+Administrator may:
+
+* Add
+* Edit
+* Delete
+* Reorder
+
+---
+
+# 7.12 Process Section
+
+The administrator shall define the workflow.
+
+Example:
+
+1. Discovery
+2. Research
+3. Wireframing
+4. Visual Design
+5. Feedback
+6. Final Delivery
+
+Each step supports:
+
+* Icon
+* Title
+* Description
+
+---
+
+# 7.13 Technologies
+
+Administrator may associate technologies.
+
+Examples:
+
+* Figma
+* Adobe Illustrator
+* Photoshop
+* After Effects
+* Framer
+* React
+* Next.js
+
+Each item includes:
+
+* Icon
+* Name
+
+---
+
+# 7.14 Pricing
+
+Version 1 supports informational pricing.
+
+Options:
+
+* Starting From
+* Fixed Price
+* Custom Quote
+* Contact for Pricing
+
+---
+
+Future
+
+* Multiple Packages
+* Monthly Plans
+* Hourly Billing
+
+---
+
+Business Rule
+
+Pricing is optional.
+
+---
+
+# 7.15 Timeline
+
+Each service may include:
+
+* Estimated Duration
+* Typical Delivery Time
+* Rush Availability
+
+Example:
+
+"2–4 Weeks"
+
+---
+
+# 7.16 Frequently Asked Questions
+
+Administrator may create FAQs.
+
+Each FAQ includes:
+
+* Question
+* Answer
+
+Unlimited FAQs supported.
+
+Accordion layout on public website.
+
+---
+
+# 7.17 Gallery
+
+Each service may include images.
+
+Supports:
+
+* Multiple Images
+* Reordering
+* Captions
+* Alt Text
+* Compression
+* Lazy Loading
+
+---
+
+# 7.18 Testimonials
+
+Administrator may associate testimonials with services.
+
+Only published testimonials shall appear.
+
+---
+
+# 7.19 Related Services
+
+Administrator may manually select related services.
+
+If none selected:
+
+System recommends services from the same category.
+
+---
+
+# 7.20 SEO
+
+Each service supports:
+
+* SEO Title
+* SEO Description
+* Canonical URL
+* Open Graph Image
+* Meta Keywords (optional)
+* Index Toggle
+
+---
+
+# 7.21 Preview
+
+Administrator may preview unpublished services.
+
+Preview URLs require authentication.
+
+---
+
+# 7.22 Public Services Page
+
+Visitors shall see:
+
+* Hero Section
+* Service Grid
+* Search (future)
+* Categories (future)
+* CTA Banner
+
+Each card includes:
+
+* Hero Image
+* Service Name
+* Short Description
+* CTA
+
+---
+
+# 7.23 Service Detail Page
+
+Each page includes:
+
+* Hero
+* Overview
+* Benefits
+* Deliverables
+* Process
+* Technologies
+* Pricing
+* Timeline
+* FAQs
+* Testimonials
+* Related Services
+* Contact CTA
+
+---
+
+## FR-501
+
+Each published service shall have a unique URL.
+
+Example:
+
+```text
+/services/ui-ux-design
+```
+
+---
+
+# 7.24 Search & Filtering (Future)
+
+Support:
+
+* Category
+* Keyword
+* Technology
+* Pricing
+
+---
+
+# 7.25 Notifications
+
+Success
+
+* Service Created
+* Service Updated
+* Service Published
+* FAQ Added
+* Gallery Updated
+
+Errors
+
+* Validation Failed
+* Upload Failed
+* Duplicate Slug
+
+---
+
+# 7.26 Audit Logging
+
+Log:
+
+* Create
+* Update
+* Publish
+* Delete
+* SEO Changes
+* Pricing Updates
+
+---
+
+# 7.27 Validation Rules
+
+Required
+
+* Service Name
+* Category
+* Slug
+
+Unique
+
+* Slug
+
+Image Validation
+
+* JPG
+* PNG
+* WebP
+* Max 10 MB
+
+Text Validation
+
+* Name Length
+* Description Length
+* FAQ Length
+* SEO Limits
+
+---
+
+# 7.28 Business Rules
+
+* Every service belongs to one category.
+* Slugs must be unique.
+* Only published services are publicly visible.
+* Featured services must also be published.
+* Pricing fields are optional.
+* FAQs are hidden if none exist.
+* Testimonials displayed must be published.
+* Every update refreshes the `updated_at` timestamp.
+
+---
+
+# 7.29 Accessibility Requirements
+
+The Services Module shall:
+
+* Support keyboard navigation.
+* Use semantic headings.
+* Provide descriptive alt text.
+* Ensure accordion FAQs are screen-reader accessible.
+* Respect reduced-motion preferences.
+
+---
+
+# 7.30 Performance Requirements
+
+* Service listing load: < 2 seconds
+* Service detail page: < 2.5 seconds
+* Images lazy-loaded
+* LCP < 2.5 seconds
+* CLS < 0.1
+* INP < 200 ms
+
+---
+
+# 7.31 Edge Cases
+
+The system shall correctly handle:
+
+* No services published.
+* Missing gallery images.
+* Empty FAQs.
+* Missing testimonials.
+* Invalid service slug.
+* Deleted category.
+* Duplicate slug creation.
+* Interrupted image upload.
+
+---
+
+# 7.32 Acceptance Criteria
+
+The Services Module shall be considered complete when:
+
+* Administrators can create, edit, publish, preview, duplicate, and delete services.
+* Visitors can browse all published services.
+* Service detail pages display configured sections.
+* Deliverables, process, FAQs, and testimonials render correctly.
+* SEO metadata is applied.
+* Validation, accessibility, and performance requirements are satisfied.
+
+---
+
+# 7.33 Traceability Matrix
+
+| Requirement  | Component                |
+| ------------ | ------------------------ |
+| FR-500       | Create Service           |
+| FR-501       | Public Service Detail    |
+| Benefits     | Benefits Section         |
+| Deliverables | Deliverables Manager     |
+| Process      | Process Timeline         |
+| Pricing      | Pricing Block            |
+| FAQs         | FAQ Accordion            |
+| Gallery      | Service Gallery          |
+| Testimonials | Testimonials Integration |
+| SEO          | SEO Panel                |
+
+---
+
+# Chapter 7 Summary
+
+The Services Module provides a complete workflow for managing and presenting professional services. It combines structured content management with an engaging public presentation, supporting lead generation through informative service pages, FAQs, testimonials, and clear calls to action. The module is designed to be extensible for future enhancements such as service packages, online booking, and payment integration.
+
+---

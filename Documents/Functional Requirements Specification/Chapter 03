@@ -1,0 +1,671 @@
+# Functional Requirements Specification (FRS)
+
+# Chapter 3 — Authentication & Authorization Module
+
+**Version:** 1.0
+
+---
+
+# 3.1 Chapter Purpose
+
+This chapter defines the complete authentication and authorization requirements for the Designer Portfolio Platform.
+
+The authentication system secures the Administration Dashboard and prevents unauthorized access to protected resources. Only authenticated administrators may access the CMS and perform content management operations.
+
+Authentication will be implemented using **Supabase Authentication** with secure session management and role-based authorization.
+
+---
+
+# 3.2 Module Overview
+
+## Module Name
+
+Authentication & Authorization
+
+## Primary Purpose
+
+Provide secure administrator access to the platform while protecting all administrative functionality from unauthorized users.
+
+---
+
+# 3.3 Supported Authentication Features
+
+Version 1 shall support:
+
+* Administrator Login
+* Secure Logout
+* Forgot Password
+* Password Reset
+* Session Persistence
+* Automatic Session Refresh
+* Protected Dashboard
+* Middleware Route Protection
+* Role Verification
+* Unauthorized Access Handling
+
+Future versions may include:
+
+* Two-Factor Authentication (2FA)
+* OAuth Providers (Google, GitHub)
+* Passkeys/WebAuthn
+* Multi-user RBAC
+* Login History
+* Device Management
+
+---
+
+# 3.4 User Roles
+
+## Visitor
+
+Permissions:
+
+* Access public website
+* Submit contact form
+* Download resume
+* View portfolio
+
+Restrictions:
+
+* Cannot access dashboard
+* Cannot edit content
+* Cannot upload files
+
+---
+
+## Administrator
+
+Permissions:
+
+* Login
+* Access dashboard
+* Manage all modules
+* Upload media
+* Configure settings
+* Publish content
+* Manage SEO
+* View analytics
+
+Restrictions:
+
+* None (Version 1)
+
+---
+
+# 3.5 Authentication Flow
+
+```text
+Visitor
+   │
+   ▼
+Admin Login Page
+   │
+Enter Email & Password
+   │
+   ▼
+Client-side Validation
+   │
+   ▼
+Supabase Authentication
+   │
+   ├──────── Invalid Credentials
+   │              │
+   │              ▼
+   │      Display Error Message
+   │
+   ▼
+Authentication Successful
+   │
+   ▼
+Generate Session
+   │
+   ▼
+Store Secure Session
+   │
+   ▼
+Redirect to Dashboard
+```
+
+---
+
+# 3.6 Authorization Flow
+
+```text
+User Requests Protected Route
+            │
+            ▼
+Authentication Middleware
+            │
+      Session Exists?
+        │         │
+       No        Yes
+        │         │
+        ▼         ▼
+ Redirect to   Check Role
+ Login Page        │
+                   ▼
+           Administrator?
+             │          │
+            No         Yes
+             │          │
+             ▼          ▼
+      Unauthorized   Allow Access
+```
+
+---
+
+# 3.7 Functional Requirements
+
+## FR-100 — Login Page
+
+The system shall provide a dedicated login page for administrators.
+
+### Components
+
+* Email field
+* Password field
+* Show/Hide Password toggle
+* Remember Session (optional)
+* Login button
+* Forgot Password link
+* Brand logo
+* Loading indicator
+
+### Acceptance Criteria
+
+* Login page loads within performance targets.
+* Form is responsive.
+* Accessible via keyboard.
+* Proper focus order.
+
+---
+
+## FR-101 — Email Validation
+
+The email field shall:
+
+* Be required
+* Accept valid email format
+* Trim whitespace
+* Convert to lowercase before submission
+* Reject malformed addresses
+
+### Error Message
+
+"Please enter a valid email address."
+
+---
+
+## FR-102 — Password Validation
+
+Password field shall:
+
+* Be required
+* Hide characters by default
+* Support show/hide toggle
+* Preserve value until submission
+* Reject empty values
+
+### Error Message
+
+"Password is required."
+
+---
+
+## FR-103 — Login Submission
+
+Upon clicking **Login**, the system shall:
+
+1. Validate inputs locally.
+2. Disable the submit button.
+3. Display loading state.
+4. Send credentials to Supabase Auth.
+5. Await response.
+6. Handle success or failure.
+
+---
+
+## FR-104 — Successful Login
+
+When authentication succeeds:
+
+The system shall:
+
+* Create authenticated session.
+* Store secure session token.
+* Refresh auth state.
+* Redirect to dashboard.
+* Display welcome notification.
+* Log authentication event.
+
+---
+
+## FR-105 — Failed Login
+
+If credentials are invalid:
+
+The system shall:
+
+* Display error message.
+* Preserve email input.
+* Clear password field.
+* Allow retry.
+* Log failed attempt.
+
+### Error Message
+
+"Invalid email or password."
+
+---
+
+## FR-106 — Multiple Failed Attempts
+
+Future Enhancement
+
+The system should:
+
+* Detect repeated failures.
+* Apply rate limiting.
+* Temporarily lock authentication after excessive failures.
+
+---
+
+## FR-107 — Forgot Password
+
+The login page shall include a **Forgot Password** link.
+
+Selecting it shall:
+
+Navigate to Forgot Password page.
+
+---
+
+# 3.8 Forgot Password
+
+## Functional Flow
+
+```text
+Forgot Password
+      │
+      ▼
+Enter Email
+      │
+      ▼
+Validate Email
+      │
+      ▼
+Send Reset Link
+      │
+      ▼
+Display Success Screen
+```
+
+---
+
+## Functional Requirements
+
+### FR-108
+
+User enters registered email.
+
+System validates email.
+
+If valid:
+
+Reset email is sent.
+
+---
+
+### FR-109
+
+Success message:
+
+"If an account exists for this email, a password reset link has been sent."
+
+The message shall not reveal whether the email exists.
+
+---
+
+# 3.9 Password Reset
+
+User opens email.
+
+↓
+
+Clicks secure link.
+
+↓
+
+Redirected to Reset Password page.
+
+↓
+
+Enter new password.
+
+↓
+
+Confirm password.
+
+↓
+
+Submit.
+
+↓
+
+Password updated.
+
+↓
+
+Redirect to Login.
+
+---
+
+## Validation
+
+Password
+
+Minimum length
+
+Strong password policy (recommended)
+
+Confirmation must match.
+
+---
+
+## Error Messages
+
+Passwords do not match.
+
+Password too weak.
+
+Reset link expired.
+
+Invalid reset token.
+
+---
+
+# 3.10 Logout
+
+## FR-110
+
+Administrator clicks Logout.
+
+System shall:
+
+Destroy session.
+
+Clear authentication cookies.
+
+Clear cached user state.
+
+Redirect to Login.
+
+Display:
+
+"You have been logged out successfully."
+
+---
+
+# 3.11 Session Management
+
+The system shall:
+
+Persist sessions securely.
+
+Automatically restore valid sessions.
+
+Refresh authentication tokens before expiry.
+
+Destroy expired sessions.
+
+Prevent duplicate sessions from causing inconsistent state.
+
+---
+
+# 3.12 Route Protection
+
+Protected routes include:
+
+```text
+/admin
+
+/admin/dashboard
+
+/admin/projects
+
+/admin/services
+
+/admin/blog
+
+/admin/media
+
+/admin/settings
+
+/admin/messages
+
+/admin/seo
+
+/admin/analytics
+```
+
+Anonymous users shall never access these routes.
+
+---
+
+# 3.13 Middleware Requirements
+
+Authentication middleware shall:
+
+Intercept protected routes.
+
+Verify session.
+
+Verify administrator role.
+
+Redirect unauthorized users.
+
+Preserve requested destination after successful login (optional enhancement).
+
+---
+
+# 3.14 Authorization Requirements
+
+Version 1
+
+Administrator only.
+
+Future-ready architecture shall support:
+
+Editor
+
+Content Manager
+
+Marketing
+
+Read-only Viewer
+
+Permission checks shall occur on both client and server.
+
+---
+
+# 3.15 Authentication States
+
+The application shall recognize the following states:
+
+Unauthenticated
+
+Authenticating
+
+Authenticated
+
+Session Expired
+
+Logging Out
+
+Password Reset Pending
+
+Password Reset Complete
+
+---
+
+# 3.16 UI States
+
+Login Button
+
+Default
+
+Hover
+
+Pressed
+
+Loading
+
+Disabled
+
+Success (brief transition)
+
+Error
+
+---
+
+# 3.17 Loading Behaviour
+
+During authentication:
+
+Disable form.
+
+Show loading spinner.
+
+Prevent duplicate submissions.
+
+Display progress indicator.
+
+---
+
+# 3.18 Error Handling
+
+The authentication module shall gracefully handle:
+
+Incorrect credentials
+
+Network timeout
+
+Server unavailable
+
+Session expired
+
+Invalid token
+
+Expired token
+
+Unexpected errors
+
+Error messages shall be user-friendly and avoid exposing implementation details.
+
+---
+
+# 3.19 Security Requirements
+
+The authentication system shall:
+
+* Use HTTPS exclusively.
+* Never store passwords in plaintext.
+* Use secure, HTTP-only cookies where applicable.
+* Prevent session fixation.
+* Protect against CSRF where applicable.
+* Enforce Row Level Security (RLS) for protected data.
+* Validate authentication on the server for protected actions.
+* Invalidate sessions on logout.
+* Limit exposure of authentication errors.
+
+---
+
+# 3.20 Audit Logging
+
+The system shall log:
+
+Successful login
+
+Failed login
+
+Logout
+
+Password reset request
+
+Password reset completion
+
+Session expiration
+
+Each audit entry shall include:
+
+* Timestamp
+* User ID (if available)
+* Event type
+* IP address (where available)
+* User agent (where available)
+
+---
+
+# 3.21 Business Rules
+
+* Only administrators may authenticate.
+* Every administrator account must have a unique email.
+* Password reset links shall be single-use.
+* Expired reset links shall not be reusable.
+* Protected pages shall never render for unauthenticated users.
+* Authentication status shall be verified before every protected server action.
+* Logging out from one session shall invalidate only that session unless global logout is implemented.
+
+---
+
+# 3.22 Edge Cases
+
+The system shall correctly handle:
+
+* User closes browser during login.
+* User refreshes dashboard.
+* Network disconnects during authentication.
+* Expired session while editing content.
+* Invalid password reset token.
+* Expired password reset token.
+* Simultaneous login from multiple devices (future policy configurable).
+* Browser blocks cookies.
+* Authentication provider temporarily unavailable.
+
+---
+
+# 3.23 Acceptance Criteria
+
+This module is considered complete when:
+
+* Administrators can log in securely.
+* Invalid credentials are handled gracefully.
+* Password reset flow functions correctly.
+* Logout fully terminates the active session.
+* Protected routes are inaccessible to unauthenticated users.
+* Middleware prevents unauthorized access.
+* Authentication state persists correctly across page refreshes.
+* Audit logs capture all authentication events.
+* Security requirements are satisfied.
+
+---
+
+# 3.24 Traceability
+
+| Requirement        | Related Component               |
+| ------------------ | ------------------------------- |
+| FR-100–FR-105      | Login Page                      |
+| FR-107–FR-109      | Forgot Password                 |
+| FR-110             | Logout                          |
+| Session Management | Middleware, Auth Provider       |
+| Route Protection   | Next.js Middleware              |
+| Authorization      | Server Actions & Protected APIs |
+| Audit Logging      | Audit Log Service               |
+
+---
+
+# Chapter 3 Summary
+
+This chapter fully specifies the authentication and authorization subsystem, covering login, password recovery, session lifecycle, route protection, security requirements, business rules, and acceptance criteria. It provides the functional blueprint needed to implement secure administrator access and serves as the reference for both development and QA.
+
+---

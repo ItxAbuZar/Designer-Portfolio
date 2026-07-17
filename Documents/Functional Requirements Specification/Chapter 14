@@ -1,0 +1,698 @@
+# Functional Requirements Specification (FRS)
+
+# Chapter 14 — Administration, Authentication & System Management
+
+**Version:** 1.0
+
+---
+
+# 14.1 Chapter Purpose
+
+This chapter defines the complete functional requirements for the **Administration, Authentication & System Management Module**.
+
+This module is the operational backbone of the Designer Portfolio Platform. It manages administrator authentication, authorization, user accounts, sessions, security policies, activity logging, media management, site configuration, and overall system administration.
+
+The objective is to provide a secure, scalable, and maintainable administrative environment while enforcing best practices for authentication, access control, and operational governance.
+
+---
+
+# 14.2 Module Overview
+
+```text
+Administration System
+
+├── Authentication
+│
+├── User Management
+│
+├── Role Management
+│
+├── Permission Management
+│
+├── Session Management
+│
+├── Security
+│
+├── Admin Dashboard
+│
+├── Activity Logs
+│
+├── Media Library
+│
+├── Site Settings
+│
+├── Notification Settings
+│
+├── Backup & Restore (Future)
+│
+├── API Keys (Future)
+│
+└── System Monitoring
+```
+
+---
+
+# 14.3 Objectives
+
+The Administration Module shall:
+
+* Secure administrator access.
+* Protect sensitive information.
+* Manage administrator accounts.
+* Enforce permissions.
+* Maintain audit trails.
+* Centralize system configuration.
+* Improve maintainability.
+* Support future scalability.
+
+---
+
+# 14.4 Authentication Lifecycle
+
+```text
+Administrator
+
+↓
+
+Login
+
+↓
+
+Credentials Validation
+
+↓
+
+Session Created
+
+↓
+
+Access Dashboard
+
+↓
+
+Perform Actions
+
+↓
+
+Session Refresh
+
+↓
+
+Logout
+
+↓
+
+Session Destroyed
+```
+
+---
+
+# 14.5 Authentication Overview
+
+Authentication includes:
+
+* Login
+* Logout
+* Remember Me
+* Forgot Password
+* Reset Password
+* Session Validation
+* Session Expiration
+
+Future
+
+* Two-Factor Authentication (2FA)
+* Passkeys (WebAuthn)
+* Single Sign-On (SSO)
+
+---
+
+# 14.6 Login
+
+## FR-1200
+
+Administrators shall authenticate using:
+
+* Email Address
+* Password
+
+Optional
+
+* Remember Me
+
+---
+
+Validation
+
+Email
+
+Required
+
+Password
+
+Required
+
+---
+
+Workflow
+
+```text
+Enter Email
+
+↓
+
+Enter Password
+
+↓
+
+Validate
+
+↓
+
+Authenticate
+
+↓
+
+Create Session
+
+↓
+
+Redirect Dashboard
+```
+
+---
+
+# 14.7 Logout
+
+## FR-1201
+
+Administrator shall be able to logout.
+
+Logout shall:
+
+* Destroy session
+* Clear authentication tokens
+* Clear cached permissions
+* Redirect to Login
+
+---
+
+# 14.8 Forgot Password
+
+## FR-1202
+
+Administrator may request password reset.
+
+Workflow
+
+```text
+Forgot Password
+
+↓
+
+Enter Email
+
+↓
+
+Generate Secure Token
+
+↓
+
+Send Email
+
+↓
+
+Reset Password
+
+↓
+
+Login
+```
+
+---
+
+Password reset token:
+
+* Single-use
+* Time-limited (e.g., 30 minutes)
+* Cryptographically secure
+
+---
+
+# 14.9 Reset Password
+
+Validation
+
+Password
+
+Minimum 12 characters
+
+Recommended
+
+* Uppercase
+* Lowercase
+* Number
+* Special Character
+
+System shall prevent reuse of recent passwords (future enhancement).
+
+---
+
+# 14.10 Role-Based Access Control (RBAC)
+
+## FR-1203
+
+The system shall support role-based authorization.
+
+Default Roles
+
+* Super Administrator
+* Administrator
+* Editor
+
+Future
+
+* Content Manager
+* Marketing Manager
+* Guest Reviewer
+
+---
+
+# 14.11 Permission Matrix
+
+Example permissions:
+
+| Module        | Super Admin | Admin | Editor    |
+| ------------- | ----------- | ----- | --------- |
+| Dashboard     | ✓           | ✓     | ✓         |
+| Portfolio     | ✓           | ✓     | ✓         |
+| Services      | ✓           | ✓     | ✓         |
+| Blog          | ✓           | ✓     | ✓         |
+| Testimonials  | ✓           | ✓     | ✓         |
+| Resume        | ✓           | ✓     | ✗         |
+| Users         | ✓           | ✗     | ✗         |
+| Settings      | ✓           | ✗     | ✗         |
+| Activity Logs | ✓           | ✓     | Read Only |
+
+Permissions shall be configurable.
+
+---
+
+# 14.12 User Management
+
+## FR-1204
+
+Administrators with appropriate permissions may:
+
+* Create users
+* Edit users
+* Suspend users
+* Reactivate users
+* Delete users
+* Reset passwords
+* Assign roles
+
+---
+
+User fields:
+
+* Name
+* Email
+* Role
+* Status
+* Last Login
+* Created Date
+
+---
+
+# 14.13 User Status
+
+Available statuses:
+
+* Active
+* Suspended
+* Pending Invitation
+* Disabled
+
+Suspended users cannot log in.
+
+---
+
+# 14.14 Session Management
+
+Administrators shall view active sessions.
+
+Session details:
+
+* Device
+* Browser
+* IP Address (optional)
+* Login Time
+* Last Activity
+
+Administrator may:
+
+* Terminate own sessions
+* Terminate other sessions (Super Admin only)
+
+---
+
+# 14.15 Security Policies
+
+The system shall enforce:
+
+* Secure password hashing (Argon2 or bcrypt)
+* HTTPS-only cookies
+* Secure session cookies
+* CSRF protection
+* XSS protection
+* SQL injection prevention
+* Content Security Policy (CSP)
+* Rate limiting
+* Brute-force protection
+
+---
+
+# 14.16 Login Security
+
+Failed login attempts:
+
+Example policy:
+
+* 5 failed attempts
+* Lock account for 15 minutes
+
+Future:
+
+* Progressive delays
+* Email alerts
+
+---
+
+# 14.17 Two-Factor Authentication (Future)
+
+Supported methods:
+
+* Authenticator App (TOTP)
+* Passkeys (WebAuthn)
+* Security Keys
+* Recovery Codes
+
+SMS authentication is **not recommended**.
+
+---
+
+# 14.18 Activity Logs
+
+## FR-1205
+
+The system shall record administrator activities.
+
+Examples:
+
+* Login
+* Logout
+* Create
+* Update
+* Delete
+* Publish
+* Settings Change
+* Password Reset
+* User Created
+
+Each entry includes:
+
+* Timestamp
+* User
+* Module
+* Action
+* Result
+* IP (optional)
+
+---
+
+# 14.19 Admin Dashboard
+
+Dashboard widgets:
+
+* Website Status
+* Total Projects
+* Blog Posts
+* Leads
+* Recent Activity
+* Quick Actions
+* Storage Usage
+* Recent Logins
+
+---
+
+# 14.20 Media Library
+
+The Media Library shall provide centralized asset management.
+
+Supports:
+
+* Images
+* PDFs
+* Videos (Future)
+* Documents
+
+Features:
+
+* Upload
+* Replace
+* Delete
+* Search
+* Folders (Future)
+* Tags
+* Metadata
+* Alt Text
+
+---
+
+# 14.21 Site Settings
+
+Administrator may configure:
+
+General
+
+* Site Name
+* Tagline
+* Logo
+* Favicon
+
+Branding
+
+* Primary Color
+* Accent Color
+* Typography
+
+SEO
+
+* Default Meta Title
+* Meta Description
+* Robots.txt
+* Sitemap
+
+Social
+
+* LinkedIn
+* Behance
+* Dribbble
+* GitHub
+* X
+
+Contact
+
+* Email
+* Phone
+* Address (Optional)
+
+Analytics
+
+* Google Analytics
+* Plausible
+* Microsoft Clarity
+
+---
+
+# 14.22 Notification Settings
+
+Administrator may configure:
+
+Email Notifications
+
+* New Lead
+* Contact Form
+* Blog Published
+* Failed Login
+* System Alerts
+
+Future
+
+* Slack
+* Discord
+* Microsoft Teams
+
+---
+
+# 14.23 Backup & Restore (Future)
+
+Support:
+
+* Manual Backup
+* Scheduled Backup
+* Restore Point
+* Download Backup
+
+---
+
+# 14.24 System Monitoring
+
+Dashboard displays:
+
+* Server Status
+* Database Status
+* Storage Usage
+* API Health
+* Error Logs
+* Background Jobs
+
+Future
+
+* Real-time monitoring
+
+---
+
+# 14.25 Validation Rules
+
+Authentication
+
+* Valid email
+* Valid password
+
+Users
+
+* Unique email
+* Required role
+
+Media
+
+* Allowed MIME types
+* Maximum file size
+
+Settings
+
+* URL validation
+* Email validation
+
+---
+
+# 14.26 Notifications
+
+Success
+
+* Login Successful
+* User Created
+* Role Updated
+* Settings Saved
+
+Errors
+
+* Invalid Credentials
+* Access Denied
+* Session Expired
+* Upload Failed
+
+---
+
+# 14.27 Accessibility Requirements
+
+The Administration Module shall:
+
+* Support full keyboard navigation.
+* Provide accessible form labels.
+* Ensure logical tab order.
+* Maintain WCAG 2.2 AA compliance.
+* Support screen readers.
+* Respect reduced-motion preferences.
+
+---
+
+# 14.28 Performance Requirements
+
+Target Performance
+
+* Login: < 1 second
+* Dashboard load: < 2 seconds
+* User search: < 300 ms
+* Media upload progress displayed in real time
+* Activity log query: < 500 ms
+
+---
+
+# 14.29 Business Rules
+
+* Every administrator must authenticate before accessing protected resources.
+* Only active users may log in.
+* Roles determine accessible modules and actions.
+* Activity logs are immutable and cannot be edited.
+* Session expiration shall occur after a configurable period of inactivity (default: 30 minutes).
+* Password reset tokens expire automatically after their validity period.
+* Site settings changes take effect immediately unless otherwise specified.
+* Sensitive configuration values (API keys, secrets) shall never be exposed in the UI after creation.
+
+---
+
+# 14.30 Edge Cases
+
+The system shall correctly handle:
+
+* Invalid login credentials.
+* Expired reset tokens.
+* Concurrent logins from multiple devices.
+* Revoked user permissions during an active session.
+* Failed media uploads.
+* Browser session restoration.
+* Database connectivity interruptions.
+* Large media libraries (10,000+ assets).
+* Simultaneous administrator edits to global settings.
+
+---
+
+# 14.31 Acceptance Criteria
+
+The Administration, Authentication & System Management Module shall be considered complete when:
+
+* Administrators can securely authenticate and manage sessions.
+* RBAC correctly restricts access based on roles.
+* User management supports the full account lifecycle.
+* Activity logs accurately record administrative actions.
+* Site settings and media library function correctly.
+* Security controls protect against common web threats.
+* Accessibility, performance, and validation requirements are fully satisfied.
+
+---
+
+# 14.32 Traceability Matrix
+
+| Requirement   | Component                 |
+| ------------- | ------------------------- |
+| FR-1200       | Login                     |
+| FR-1201       | Logout                    |
+| FR-1202       | Forgot/Reset Password     |
+| FR-1203       | Role-Based Access Control |
+| FR-1204       | User Management           |
+| FR-1205       | Activity Logs             |
+| Media Library | Asset Management          |
+| Site Settings | Configuration Manager     |
+| Sessions      | Session Management        |
+| Security      | Authentication Framework  |
+
+---
+
+# Chapter 14 Summary
+
+The Administration, Authentication & System Management Module provides the secure operational foundation for the entire platform. It combines robust authentication, granular authorization, centralized configuration, audit logging, media management, and modern security practices into a scalable administration system. This chapter ensures that every other module can be managed safely, efficiently, and consistently.
+
+---

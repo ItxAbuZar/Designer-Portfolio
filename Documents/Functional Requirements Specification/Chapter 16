@@ -1,0 +1,646 @@
+# Functional Requirements Specification (FRS)
+
+# Chapter 16 — Non-Functional Requirements (NFR) & System Quality Attributes
+
+**Version:** 1.0
+
+---
+
+# 16.1 Chapter Purpose
+
+This chapter defines the **Non-Functional Requirements (NFRs)** and **System Quality Attributes** for the Designer Portfolio Platform.
+
+Unlike functional requirements that describe *what* the system should do, non-functional requirements define *how well* the system must perform. These requirements establish the quality standards, operational expectations, and engineering constraints that apply to every module in the platform.
+
+This chapter serves as the engineering baseline for development, testing, deployment, maintenance, and future scalability.
+
+---
+
+# 16.2 Objectives
+
+The platform shall:
+
+* Deliver an exceptional user experience.
+* Maintain high performance.
+* Ensure security and privacy.
+* Support future scalability.
+* Be maintainable and extensible.
+* Meet accessibility standards.
+* Provide high availability.
+* Ensure operational observability.
+
+---
+
+# 16.3 System Quality Attributes
+
+The platform shall prioritize the following quality attributes:
+
+| Attribute       | Priority |
+| --------------- | -------- |
+| Performance     | Critical |
+| Security        | Critical |
+| Reliability     | Critical |
+| Accessibility   | Critical |
+| Scalability     | High     |
+| Maintainability | High     |
+| Availability    | High     |
+| SEO             | High     |
+| Usability       | High     |
+| Compatibility   | Medium   |
+| Observability   | Medium   |
+| Portability     | Medium   |
+
+---
+
+# 16.4 Performance Requirements
+
+## NFR-001
+
+The application shall provide fast response times under normal operating conditions.
+
+### Performance Targets
+
+| Metric                | Target                          |
+| --------------------- | ------------------------------- |
+| Initial Page Load     | < 2 seconds                     |
+| API Response Time     | < 300 ms                        |
+| Database Query        | < 100 ms (average)              |
+| Navigation Transition | < 400 ms                        |
+| Search Response       | < 300 ms                        |
+| Form Submission       | < 2 seconds                     |
+| Image Upload          | Progress feedback within 200 ms |
+| Dashboard Load        | < 2 seconds                     |
+
+---
+
+## NFR-002
+
+The application shall optimize Core Web Vitals.
+
+Target Metrics
+
+| Metric                          | Target   |
+| ------------------------------- | -------- |
+| Largest Contentful Paint (LCP)  | < 2.5 s  |
+| Interaction to Next Paint (INP) | < 200 ms |
+| Cumulative Layout Shift (CLS)   | < 0.1    |
+| First Contentful Paint (FCP)    | < 1.8 s  |
+| Time to First Byte (TTFB)       | < 800 ms |
+
+---
+
+# 16.5 Scalability Requirements
+
+## NFR-003
+
+The architecture shall support horizontal scaling.
+
+Future scalability includes:
+
+* CDN support
+* Multiple application instances
+* Database connection pooling
+* Background job processing
+* Object storage
+* Edge caching
+
+The application shall be capable of supporting:
+
+* 100,000+ monthly visitors
+* 10,000+ portfolio items
+* 100,000+ blog posts (future-proof)
+* Millions of page views
+
+---
+
+# 16.6 Availability & Reliability
+
+## NFR-004
+
+Target availability:
+
+**99.9% uptime**
+
+Planned maintenance shall:
+
+* Display maintenance page.
+* Preserve database integrity.
+* Prevent data corruption.
+
+Critical services:
+
+* Authentication
+* Contact Form
+* Portfolio
+* Resume Download
+
+shall remain highly available whenever possible.
+
+---
+
+# 16.7 Security Requirements
+
+## NFR-005
+
+The platform shall follow the **OWASP Top 10** security recommendations.
+
+Security controls include:
+
+* HTTPS everywhere
+* HSTS
+* CSRF protection
+* XSS protection
+* SQL Injection prevention
+* Content Security Policy (CSP)
+* Secure Cookies
+* HttpOnly Cookies
+* SameSite Cookies
+* Rate Limiting
+* Brute Force Protection
+* Secure Password Hashing (Argon2id preferred)
+
+---
+
+## Authentication Security
+
+Passwords
+
+Minimum
+
+12 characters
+
+Recommended
+
+* Uppercase
+* Lowercase
+* Number
+* Symbol
+
+Future
+
+* Passkeys
+* WebAuthn
+* MFA
+
+---
+
+# 16.8 Data Privacy
+
+## NFR-006
+
+The application shall:
+
+* Minimize personal data collection.
+* Encrypt sensitive data at rest.
+* Encrypt data in transit using TLS 1.2+.
+* Never expose secrets to the client.
+* Support data export.
+* Support data deletion.
+
+Future compliance:
+
+* GDPR
+* CCPA
+
+---
+
+# 16.9 Accessibility
+
+## NFR-007
+
+The application shall comply with:
+
+**WCAG 2.2 Level AA**
+
+Requirements
+
+* Keyboard navigation
+* Focus visibility
+* Screen reader compatibility
+* Semantic HTML
+* Accessible forms
+* Skip links
+* Proper heading hierarchy
+* Sufficient color contrast
+* Reduced-motion support
+* ARIA where appropriate
+
+---
+
+# 16.10 Responsive Design
+
+## NFR-008
+
+Supported breakpoints
+
+| Device  | Width        |
+| ------- | ------------ |
+| Mobile  | 0–767 px     |
+| Tablet  | 768–1023 px  |
+| Laptop  | 1024–1439 px |
+| Desktop | 1440+ px     |
+
+Layouts shall:
+
+* Be fluid.
+* Avoid horizontal scrolling.
+* Adapt typography and spacing.
+* Maintain touch-friendly controls.
+
+---
+
+# 16.11 Browser Compatibility
+
+Supported Browsers
+
+Desktop
+
+* Chrome (latest 2 versions)
+* Edge (latest 2 versions)
+* Firefox (latest 2 versions)
+* Safari (latest 2 versions)
+
+Mobile
+
+* Chrome Android
+* Safari iOS
+* Samsung Internet (latest)
+
+---
+
+# 16.12 SEO Requirements
+
+## NFR-009
+
+Every public page shall support:
+
+* Unique title
+* Meta description
+* Canonical URL
+* Open Graph tags
+* Twitter/X Cards
+* Structured Data (Schema.org)
+* XML Sitemap
+* Robots.txt
+* Clean URLs
+* Breadcrumbs
+* Internal linking
+
+---
+
+Performance shall not negatively impact SEO.
+
+---
+
+# 16.13 Maintainability
+
+## NFR-010
+
+The system shall be modular.
+
+Requirements
+
+* Feature-based architecture
+* Reusable components
+* Shared design system
+* Typed APIs
+* Environment separation
+* Configuration management
+
+Code quality
+
+* ESLint
+* Prettier
+* TypeScript strict mode
+* Husky Git Hooks
+* Conventional Commits
+
+---
+
+# 16.14 Observability
+
+## NFR-011
+
+The application shall provide:
+
+Logging
+
+Monitoring
+
+Tracing
+
+Metrics
+
+Health Checks
+
+Error Tracking
+
+Recommended
+
+* Sentry
+* OpenTelemetry
+* Structured JSON Logs
+
+---
+
+# 16.15 Backup & Disaster Recovery
+
+## NFR-012
+
+Future production environment shall include:
+
+* Daily database backups
+* Weekly full backups
+* Backup verification
+* Restore testing
+* Object storage redundancy
+
+Recovery Objectives
+
+| Metric                         | Target     |
+| ------------------------------ | ---------- |
+| Recovery Time Objective (RTO)  | < 4 hours  |
+| Recovery Point Objective (RPO) | < 24 hours |
+
+---
+
+# 16.16 Logging Requirements
+
+System shall log:
+
+Authentication
+
+Authorization
+
+Errors
+
+Warnings
+
+API Requests
+
+Database Failures
+
+File Uploads
+
+Background Jobs
+
+Webhooks
+
+Log retention
+
+Minimum
+
+90 days
+
+---
+
+# 16.17 API Quality
+
+## NFR-013
+
+APIs shall:
+
+* Return consistent responses.
+* Follow REST conventions.
+* Use proper HTTP status codes.
+* Validate requests.
+* Return descriptive error messages.
+* Be versionable.
+
+---
+
+# 16.18 Media Optimization
+
+Images shall:
+
+* Use modern formats (WebP / AVIF where supported)
+* Be compressed automatically.
+* Support lazy loading.
+* Generate responsive sizes.
+* Preserve quality.
+
+Videos
+
+* Lazy loaded
+* Streamed when appropriate
+
+---
+
+# 16.19 Deployment Requirements
+
+Recommended Environment
+
+Frontend
+
+* Next.js (App Router)
+
+Backend
+
+* Supabase
+
+Hosting
+
+* Vercel
+
+Database
+
+* PostgreSQL (Supabase)
+
+Storage
+
+* Supabase Storage
+
+Monitoring
+
+* Sentry
+
+CI/CD
+
+* GitHub Actions
+
+---
+
+Deployment shall support:
+
+* Preview Deployments
+* Production Deployments
+* Rollback
+* Environment Variables
+* Zero-Downtime Deployment
+
+---
+
+# 16.20 Coding Standards
+
+The project shall follow:
+
+* TypeScript
+* ESLint
+* Prettier
+* Conventional Commits
+* Clean Architecture
+* SOLID Principles
+* DRY
+* KISS
+
+Naming
+
+* PascalCase Components
+* camelCase Variables
+* kebab-case URLs
+* snake_case Database
+
+---
+
+# 16.21 Testing Requirements
+
+## NFR-014
+
+Testing shall include:
+
+Unit Testing
+
+Integration Testing
+
+End-to-End Testing
+
+Accessibility Testing
+
+Performance Testing
+
+Security Testing
+
+Recommended Tools
+
+* Vitest
+* Playwright
+* Lighthouse
+* axe-core
+
+---
+
+Coverage Target
+
+Minimum
+
+80%
+
+---
+
+# 16.22 Service Level Objectives (SLOs)
+
+| Service                | Target |
+| ---------------------- | ------ |
+| Website Availability   | 99.9%  |
+| API Success Rate       | 99.5%  |
+| Login Success Rate     | 99.9%  |
+| Contact Form Success   | 99.9%  |
+| Resume Download        | 99.9%  |
+| Portfolio Availability | 99.9%  |
+
+---
+
+# 16.23 Future Readiness
+
+Architecture shall support future features without major restructuring.
+
+Potential future capabilities:
+
+* Multi-language support (i18n)
+* Multi-user portfolios
+* Team collaboration
+* CMS plugins
+* AI-powered content assistance
+* Client portal
+* Online booking
+* Payment processing
+* Digital product sales
+* Progressive Web App (PWA)
+* Native mobile applications
+* Headless API
+* GraphQL support
+
+---
+
+# 16.24 Risks & Mitigation
+
+| Risk                       | Impact   | Mitigation                                 |
+| -------------------------- | -------- | ------------------------------------------ |
+| Third-party service outage | High     | Graceful fallback and retries              |
+| Large media uploads        | Medium   | Compression, chunked uploads               |
+| Spam attacks               | High     | Rate limiting, CAPTCHA, honeypot           |
+| Performance degradation    | High     | Caching, code splitting, lazy loading      |
+| Data loss                  | Critical | Automated backups and restore testing      |
+| Security vulnerabilities   | Critical | Regular dependency updates, security scans |
+
+---
+
+# 16.25 Acceptance Criteria
+
+The platform shall be considered production-ready when:
+
+* All functional requirements are implemented.
+* All NFR targets are met or exceeded.
+* Security requirements are validated.
+* Accessibility complies with WCAG 2.2 AA.
+* Performance meets Core Web Vitals targets.
+* Responsive behavior is verified across supported devices.
+* Browser compatibility testing is completed.
+* Logging and monitoring are operational.
+* Backup and recovery procedures are documented and tested.
+* Automated test coverage meets the minimum target.
+* CI/CD pipeline successfully deploys to staging and production.
+
+---
+
+# 16.26 Traceability Matrix
+
+| Requirement | Component         |
+| ----------- | ----------------- |
+| NFR-001     | Performance       |
+| NFR-002     | Core Web Vitals   |
+| NFR-003     | Scalability       |
+| NFR-004     | Availability      |
+| NFR-005     | Security          |
+| NFR-006     | Privacy           |
+| NFR-007     | Accessibility     |
+| NFR-008     | Responsive Design |
+| NFR-009     | SEO               |
+| NFR-010     | Maintainability   |
+| NFR-011     | Observability     |
+| NFR-012     | Backup & Recovery |
+| NFR-013     | API Quality       |
+| NFR-014     | Testing           |
+
+---
+
+# 16.27 Final FRS Deliverables
+
+Upon completion of all chapters, the Functional Requirements Specification defines:
+
+* Complete functional behavior of every module.
+* Business rules and workflows.
+* User interactions and administrative capabilities.
+* Validation rules.
+* Security and authentication requirements.
+* Performance and accessibility standards.
+* Analytics and integrations.
+* Quality attributes and engineering constraints.
+* Acceptance criteria for development and QA.
+
+This document serves as the **single source of truth** for product owners, designers, frontend developers, backend developers, QA engineers, DevOps engineers, and future maintainers throughout the lifecycle of the Designer Portfolio Platform.
+
+---
+
+# Final Recommendation
+
+After reviewing the complete sequence of documents you've built (PRD, App Flow, UI/UX Design Brief, Technical Design Document, Backend Schema, Implementation Plan, and this FRS), the project is at a **production-grade planning level**.
+
+Before writing production code, I would create just **four additional documents** to make the project truly enterprise-complete:
+
+1. **API Specification (OpenAPI/Swagger)** — Every endpoint, request, response, authentication, and error code.
+2. **Database Migration Specification** — Versioned migrations, indexes, constraints, triggers, and seed data.
+3. **Testing Strategy & QA Plan** — Test cases, acceptance tests, regression plan, and release checklist.
+4. **Design System Documentation** — Components, tokens, spacing, typography, iconography, motion, accessibility, and usage guidelines.
+
+With those documents in place, a development team could begin implementation with minimal ambiguity and a significantly lower risk of scope creep or inconsistent implementation.

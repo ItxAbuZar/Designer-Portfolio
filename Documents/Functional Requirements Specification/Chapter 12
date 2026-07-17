@@ -1,0 +1,587 @@
+# Functional Requirements Specification (FRS)
+
+# Chapter 12 — About, Skills & Experience Module
+
+**Version:** 1.0
+
+---
+
+# 12.1 Chapter Purpose
+
+This chapter defines the complete functional requirements for the **About, Skills & Experience Module**.
+
+This module represents the professional identity of the designer. It enables administrators to manage their biography, career timeline, skills, education, certifications, achievements, languages, tools, statistics, and downloadable resume, while providing visitors with a compelling overview of the designer's expertise and journey.
+
+The goal is to establish credibility, communicate personality, and support hiring or client acquisition decisions.
+
+---
+
+# 12.2 Module Overview
+
+```text
+About, Skills & Experience Module
+
+├── Admin CMS
+│
+│   ├── About Editor
+│   ├── Biography
+│   ├── Skills
+│   ├── Experience
+│   ├── Education
+│   ├── Certifications
+│   ├── Awards
+│   ├── Languages
+│   ├── Tools & Technologies
+│   ├── Statistics
+│   ├── Interests
+│   ├── Resume Integration
+│   └── Publishing
+│
+└── Public Website
+    │
+    ├── About Page
+    ├── Biography
+    ├── Skills Showcase
+    ├── Timeline
+    ├── Education
+    ├── Certifications
+    ├── Awards
+    ├── Statistics
+    ├── Resume CTA
+    └── Contact CTA
+```
+
+---
+
+# 12.3 Objectives
+
+The About Module shall:
+
+* Introduce the designer professionally.
+* Showcase technical and creative expertise.
+* Present career growth visually.
+* Increase visitor trust.
+* Help recruiters evaluate qualifications.
+* Improve hiring and client conversion.
+
+---
+
+# 12.4 About Page Structure
+
+```text
+About Page
+
+├── Hero Section
+├── Personal Introduction
+├── Biography
+├── Professional Summary
+├── Statistics
+├── Skills
+├── Design Tools
+├── Experience Timeline
+├── Education
+├── Certifications
+├── Awards
+├── Languages
+├── Interests (Optional)
+├── Resume CTA
+└── Contact CTA
+```
+
+---
+
+# 12.5 About Dashboard
+
+The administrator shall see:
+
+* Biography Status
+* Total Skills
+* Experience Entries
+* Education Entries
+* Certifications
+* Awards
+* Languages
+* Last Updated
+
+---
+
+# 12.6 Biography
+
+## FR-1000
+
+Administrator shall manage the biography.
+
+Fields
+
+* Full Name
+* Professional Title
+* Short Introduction
+* Biography
+* Personal Motto (Optional)
+* Profile Image
+* Cover Image
+
+---
+
+Validation
+
+Full Name
+
+* Required
+* 2–100 characters
+
+Professional Title
+
+* Required
+* Maximum 100 characters
+
+Biography
+
+* Maximum 5,000 characters
+
+---
+
+# 12.7 Hero Section
+
+The About page Hero shall include:
+
+* Professional Portrait
+* Name
+* Professional Title
+* Short Introduction
+* Primary CTA
+* Secondary CTA
+
+---
+
+Primary CTA
+
+* Hire Me
+* Contact Me
+* Start a Project
+
+Secondary CTA
+
+* Download Resume
+* View Portfolio
+
+---
+
+# 12.8 Statistics
+
+Administrator may define statistics.
+
+Examples
+
+* 8+ Years Experience
+* 120+ Completed Projects
+* 65 Happy Clients
+* 15 Design Awards
+* 20,000+ Design Hours
+
+Each statistic includes:
+
+* Label
+* Value
+* Icon (Optional)
+
+---
+
+## FR-1001
+
+Statistics shall support animated counters when visible in the viewport.
+
+Animations shall respect the user's reduced-motion preferences.
+
+---
+
+# 12.9 Skills Management
+
+Administrator shall create unlimited skills.
+
+Each skill includes:
+
+* Skill Name
+* Category
+* Proficiency
+* Display Order
+* Featured Status
+
+---
+
+Skill Categories
+
+* UI Design
+* UX Design
+* Branding
+* Illustration
+* Motion Graphics
+* Frontend Development
+* Design Systems
+* Research
+
+---
+
+Proficiency
+
+* Beginner
+* Intermediate
+* Advanced
+* Expert
+
+or
+
+0–100%
+
+(configurable)
+
+---
+
+# 12.10 Skills Display
+
+Visitors may view skills as:
+
+* Progress Bars
+* Circular Indicators
+* Cards
+* Icon Grid
+
+Administrator selects preferred layout.
+
+---
+
+# 12.11 Design Tools
+
+Administrator shall manage software and tools.
+
+Examples
+
+* Figma
+* Adobe Photoshop
+* Adobe Illustrator
+* After Effects
+* Blender
+* Framer
+* React
+* Next.js
+* Tailwind CSS
+
+Each tool includes:
+
+* Icon
+* Name
+* Category
+* Experience Level
+
+---
+
+# 12.12 Experience Timeline
+
+## FR-1002
+
+Administrator shall manage professional experience.
+
+Each entry contains:
+
+* Company
+* Position
+* Employment Type
+* Start Date
+* End Date
+* Current Position Toggle
+* Location
+* Description
+* Technologies Used
+
+---
+
+Employment Types
+
+* Full-Time
+* Part-Time
+* Freelance
+* Contract
+* Internship
+
+---
+
+Timeline shall display chronologically.
+
+---
+
+# 12.13 Education
+
+Administrator may manage education.
+
+Fields
+
+* Institution
+* Degree
+* Field of Study
+* Start Year
+* End Year
+* Description
+
+---
+
+# 12.14 Certifications
+
+Administrator may add certifications.
+
+Fields
+
+* Certification Name
+* Organization
+* Issue Date
+* Expiration Date (Optional)
+* Credential URL
+* Certificate Image (Optional)
+
+---
+
+# 12.15 Awards
+
+Administrator may add awards.
+
+Fields
+
+* Award Name
+* Organization
+* Year
+* Description
+
+---
+
+# 12.16 Languages
+
+Administrator may define spoken languages.
+
+Each language includes:
+
+* Language Name
+* Proficiency
+
+Examples
+
+* Native
+* Fluent
+* Professional
+* Intermediate
+* Beginner
+
+---
+
+# 12.17 Personal Interests (Optional)
+
+Administrator may display hobbies.
+
+Examples
+
+* Photography
+* Sketching
+* Traveling
+* Reading
+* Gaming
+
+Purpose
+
+Humanize the profile.
+
+---
+
+# 12.18 Resume Integration
+
+The About page shall integrate with the Resume Module.
+
+Buttons
+
+* Download Resume
+* View Resume
+
+Links shall always reference the latest published resume.
+
+---
+
+# 12.19 Public About Page
+
+The public page shall display:
+
+* Hero
+* Biography
+* Statistics
+* Skills
+* Tools
+* Experience
+* Education
+* Certifications
+* Awards
+* Languages
+* Resume CTA
+* Contact CTA
+
+---
+
+# 12.20 Search Engine Optimization
+
+Administrator may configure:
+
+* SEO Title
+* SEO Description
+* Open Graph Image
+* Canonical URL
+* Structured Data (Person Schema)
+
+---
+
+# 12.21 Animations
+
+Recommended animations:
+
+* Hero entrance
+* Fade-in biography
+* Animated counters
+* Timeline reveal
+* Progress bar fill
+* Card hover effects
+* Scroll-triggered section animations
+
+All animations shall:
+
+* Run once
+* Be hardware accelerated
+* Respect reduced-motion settings
+
+---
+
+# 12.22 Notifications
+
+Success
+
+* Biography Updated
+* Skill Added
+* Experience Added
+* Certification Added
+* Statistics Updated
+
+Errors
+
+* Validation Failed
+* Upload Failed
+* Duplicate Entry
+
+---
+
+# 12.23 Validation Rules
+
+Biography
+
+* Required
+
+Profile Image
+
+* JPG
+* PNG
+* WebP
+* Max 10 MB
+
+Skills
+
+* Unique names within category
+
+Experience
+
+* Start date cannot be after end date
+
+Education
+
+* Graduation year validation
+
+---
+
+# 12.24 Accessibility Requirements
+
+The About Module shall:
+
+* Use semantic landmarks.
+* Support keyboard navigation.
+* Provide descriptive alt text.
+* Maintain logical heading order.
+* Ensure sufficient color contrast.
+* Respect reduced-motion preferences.
+
+---
+
+# 12.25 Performance Requirements
+
+Target Performance
+
+* About page load: < 2 seconds
+* Animated counters: < 300 ms
+* Timeline rendering: < 1 second
+* Lazy loading for profile and certificate images
+* LCP < 2.5 seconds
+* CLS < 0.1
+* INP < 200 ms
+
+---
+
+# 12.26 Business Rules
+
+* Only published profile content shall be publicly visible.
+* Skills may belong to one category only.
+* Experience entries shall be displayed in reverse chronological order.
+* Current positions shall not require an end date.
+* Resume buttons shall always reference the latest published resume.
+* Statistics may be hidden without deleting them.
+* Expired certifications shall remain visible unless manually unpublished.
+
+---
+
+# 12.27 Edge Cases
+
+The system shall correctly handle:
+
+* No experience entries.
+* No certifications.
+* Missing profile image.
+* Empty awards section.
+* Empty interests section.
+* Duplicate skills.
+* Future employment dates.
+* Invalid credential URLs.
+
+---
+
+# 12.28 Acceptance Criteria
+
+The About, Skills & Experience Module shall be considered complete when:
+
+* Administrators can manage all professional profile information.
+* Visitors can view biography, skills, timeline, education, certifications, awards, and languages.
+* Resume integration functions correctly.
+* Statistics animate appropriately.
+* Accessibility, performance, and validation requirements are satisfied.
+
+---
+
+# 12.29 Traceability Matrix
+
+| Requirement    | Component             |
+| -------------- | --------------------- |
+| FR-1000        | Biography             |
+| FR-1001        | Statistics            |
+| FR-1002        | Experience Timeline   |
+| Skills         | Skills Manager        |
+| Tools          | Technology Showcase   |
+| Education      | Education Timeline    |
+| Certifications | Certification Manager |
+| Resume         | Resume Integration    |
+| SEO            | About Page SEO        |
+
+---
+
+# Chapter 12 Summary
+
+The About, Skills & Experience Module establishes the designer's professional identity by combining biography, expertise, career history, education, certifications, and achievements into a cohesive experience. It complements the portfolio by providing recruiters and clients with the context needed to evaluate experience and trustworthiness while maintaining a polished, modern, and accessible presentation.
+
+---

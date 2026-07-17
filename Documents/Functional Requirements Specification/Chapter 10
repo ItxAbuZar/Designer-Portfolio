@@ -1,0 +1,675 @@
+# Functional Requirements Specification (FRS)
+
+# Chapter 10 — Contact & Lead Management Module
+
+**Version:** 1.0
+
+---
+
+# 10.1 Chapter Purpose
+
+This chapter defines the complete functional requirements for the **Contact & Lead Management Module**.
+
+The Contact Module is one of the most business-critical components of the Designer Portfolio Platform. It enables visitors to contact the designer through structured inquiry forms while providing administrators with a centralized system to organize, track, prioritize, and respond to potential clients.
+
+Unlike a simple contact form, this module functions as a lightweight CRM (Customer Relationship Management) system designed for freelancers and agencies.
+
+---
+
+# 10.2 Module Overview
+
+```text
+Contact & Lead Management
+
+├── Public Website
+│
+│   ├── Contact Page
+│   ├── Contact Form
+│   ├── Service Inquiry
+│   ├── Project Inquiry
+│   ├── Success Screen
+│   └── Email Confirmation
+│
+└── Admin Dashboard
+    │
+    ├── Inbox
+    ├── Lead Details
+    ├── Status Management
+    ├── Priority Management
+    ├── Internal Notes
+    ├── Attachments
+    ├── Search
+    ├── Filters
+    ├── Analytics
+    └── Export
+```
+
+---
+
+# 10.3 Objectives
+
+The Contact Module shall:
+
+* Capture visitor inquiries.
+* Convert visitors into qualified leads.
+* Organize inquiries efficiently.
+* Prevent spam submissions.
+* Notify administrators immediately.
+* Support follow-up workflows.
+* Provide inquiry analytics.
+* Support future CRM integration.
+
+---
+
+# 10.4 Inquiry Lifecycle
+
+```text
+Visitor Opens Contact Page
+
+↓
+
+Complete Form
+
+↓
+
+Validation
+
+↓
+
+Spam Check
+
+↓
+
+Submit
+
+↓
+
+Database Storage
+
+↓
+
+Email Notification
+
+↓
+
+Admin Review
+
+↓
+
+Assign Status
+
+↓
+
+Follow-up
+
+↓
+
+Archive
+
+↓
+
+Delete (Optional)
+```
+
+---
+
+# 10.5 Contact Data Structure
+
+Each inquiry shall contain:
+
+```text
+Lead
+
+├── Contact Information
+├── Inquiry Details
+├── Service Interest
+├── Budget
+├── Timeline
+├── Company Information
+├── Attachments
+├── Source
+├── Status
+├── Priority
+├── Internal Notes
+├── Follow-up Date
+├── Assigned Administrator
+├── Activity History
+└── Analytics
+```
+
+---
+
+# 10.6 Contact Page
+
+The Contact page shall include:
+
+* Hero Section
+* Introduction
+* Contact Form
+* Contact Information
+* Social Links
+* Business Hours (Optional)
+* Location (Optional)
+* FAQ (Optional)
+* Contact CTA
+
+---
+
+# 10.7 Contact Form
+
+## FR-800
+
+Visitors shall be able to submit inquiries through a structured form.
+
+---
+
+## Required Fields
+
+* Full Name
+* Email Address
+* Subject
+* Message
+
+---
+
+## Optional Fields
+
+* Phone Number
+* Company Name
+* Website
+* Service Interested In
+* Budget Range
+* Timeline
+* Country
+* Attachment
+
+---
+
+# 10.8 Form Validation
+
+### FR-801
+
+The system shall validate:
+
+Name
+
+* Required
+* 2–100 characters
+
+Email
+
+* Required
+* Valid email format
+
+Subject
+
+* Required
+* 5–150 characters
+
+Message
+
+* Required
+* 20–5000 characters
+
+Phone
+
+* Optional
+* International format
+
+Website
+
+* Optional
+* Valid URL
+
+---
+
+# 10.9 Service Inquiry
+
+Visitors may select a service.
+
+Examples
+
+* UI/UX Design
+* Branding
+* Web Design
+* Design System
+* Mobile App Design
+
+The selection shall automatically associate the inquiry with the selected service.
+
+---
+
+# 10.10 Budget Selection
+
+Visitors may choose:
+
+* Under $500
+* $500–1,000
+* $1,000–3,000
+* $3,000–5,000
+* $5,000+
+* Let's Discuss
+
+Budget remains optional.
+
+---
+
+# 10.11 Timeline Selection
+
+Visitors may specify:
+
+* ASAP
+* 1 Week
+* 2–4 Weeks
+* 1–2 Months
+* Flexible
+
+---
+
+# 10.12 File Attachments
+
+## FR-802
+
+Visitors may attach supporting files.
+
+Supported Formats
+
+* PDF
+* DOCX
+* PNG
+* JPG
+* ZIP
+
+Maximum Size
+
+25 MB
+
+Future
+
+* Multiple Files
+* Google Drive Integration
+
+---
+
+# 10.13 Spam Protection
+
+The system shall protect against spam using:
+
+Required
+
+* Honeypot Field
+* Rate Limiting
+* Server Validation
+
+Optional
+
+* Cloudflare Turnstile
+* Google reCAPTCHA v3
+
+---
+
+### FR-803
+
+Spam submissions shall not be stored.
+
+---
+
+# 10.14 Successful Submission
+
+After successful submission:
+
+System shall:
+
+* Save inquiry
+* Generate Lead ID
+* Send administrator notification
+* Send visitor confirmation email
+* Display success page
+
+Example
+
+> Thank you! Your message has been received. We'll get back to you as soon as possible.
+
+---
+
+# 10.15 Failed Submission
+
+Examples
+
+* Validation failure
+* Upload failure
+* Email service unavailable
+* Database unavailable
+* Spam detected
+
+The system shall display clear, user-friendly messages and preserve entered data whenever possible.
+
+---
+
+# 10.16 Administrator Inbox
+
+The inbox shall display:
+
+* Lead ID
+* Name
+* Email
+* Company
+* Service
+* Budget
+* Priority
+* Status
+* Received Date
+
+---
+
+Actions
+
+* Open
+* Reply
+* Archive
+* Delete
+* Change Status
+* Add Notes
+* Export
+
+---
+
+# 10.17 Lead Details
+
+Each lead shall display:
+
+* Contact Information
+* Full Message
+* Attachments
+* Timeline
+* Budget
+* Source
+* Submission Date
+* Activity Timeline
+* Internal Notes
+
+---
+
+# 10.18 Lead Status
+
+Available statuses:
+
+* New
+* Read
+* In Progress
+* Waiting for Client
+* Proposal Sent
+* Won
+* Lost
+* Archived
+
+---
+
+Business Rule
+
+Every inquiry starts as **New**.
+
+---
+
+# 10.19 Lead Priority
+
+Priority levels:
+
+* Low
+* Medium
+* High
+* Urgent
+
+Priority may be changed manually.
+
+Future enhancement:
+
+Automatic priority scoring.
+
+---
+
+# 10.20 Internal Notes
+
+Administrators may create private notes.
+
+Notes:
+
+* Are never visible publicly.
+* Support timestamps.
+* Record author.
+* Support editing.
+
+Future
+
+* Mentions
+* Rich Text
+
+---
+
+# 10.21 Search
+
+Administrator may search by:
+
+* Name
+* Email
+* Company
+* Subject
+* Lead ID
+* Service
+
+---
+
+# 10.22 Filters
+
+Supported Filters
+
+* Status
+* Priority
+* Budget
+* Service
+* Date
+* Country
+
+Filters may be combined.
+
+---
+
+# 10.23 Analytics
+
+Dashboard shall display:
+
+* Total Leads
+* New Leads
+* Won Leads
+* Lost Leads
+* Average Response Time
+* Conversion Rate
+* Top Requested Services
+* Monthly Inquiries
+
+Future
+
+* Revenue Attribution
+* Source Tracking
+
+---
+
+# 10.24 Email Notifications
+
+Administrator receives:
+
+* New Inquiry
+* Attachment Received
+* High Priority Lead
+
+Visitor receives:
+
+* Confirmation Email
+
+Future
+
+* Follow-up Emails
+* Reminder Emails
+
+---
+
+# 10.25 Export
+
+Administrator may export inquiries.
+
+Supported Formats
+
+* CSV
+* Excel
+* PDF (Future)
+
+---
+
+# 10.26 Notifications
+
+Success
+
+* Inquiry Received
+* Lead Updated
+* Note Added
+* Export Complete
+
+Errors
+
+* Submission Failed
+* Upload Failed
+* Invalid File
+* Spam Detected
+
+---
+
+# 10.27 Validation Rules
+
+Required
+
+* Name
+* Email
+* Subject
+* Message
+
+Optional
+
+* Phone
+* Company
+* Website
+* Budget
+* Timeline
+
+Attachment Validation
+
+* Allowed formats only
+* Maximum 25 MB
+* Virus scanning recommended (future)
+
+---
+
+# 10.28 Audit Logging
+
+System shall log:
+
+* Inquiry Submitted
+* Status Changed
+* Priority Changed
+* Notes Added
+* Lead Deleted
+* Export Generated
+
+---
+
+# 10.29 Accessibility Requirements
+
+The Contact Module shall:
+
+* Support keyboard navigation.
+* Clearly associate labels with inputs.
+* Announce validation errors to screen readers.
+* Maintain logical tab order.
+* Ensure sufficient color contrast.
+* Respect reduced-motion preferences.
+
+---
+
+# 10.30 Performance Requirements
+
+Target Performance
+
+* Contact page load: < 2 seconds
+* Form validation feedback: < 100 ms
+* Inquiry submission: < 2 seconds
+* Inbox loading: < 1.5 seconds
+* Search results: < 300 ms
+
+---
+
+# 10.31 Business Rules
+
+* Every inquiry receives a unique Lead ID.
+* Only authenticated administrators may access the inbox.
+* Visitors cannot view submitted inquiries after submission.
+* Attachments must pass validation before storage.
+* Spam submissions shall not trigger email notifications.
+* Status changes shall be recorded in the activity history.
+* Internal notes are private to administrators.
+* Deleting a lead does not remove associated audit log entries.
+
+---
+
+# 10.32 Edge Cases
+
+The system shall correctly handle:
+
+* Duplicate inquiries.
+* Invalid email addresses.
+* Oversized attachments.
+* Corrupted files.
+* Network interruption during submission.
+* Email delivery failure.
+* Simultaneous submissions.
+* Spam bot attacks.
+* Empty inbox.
+* Large datasets (10,000+ inquiries).
+
+---
+
+# 10.33 Acceptance Criteria
+
+The Contact & Lead Management Module shall be considered complete when:
+
+* Visitors can submit inquiries successfully.
+* Validation prevents invalid submissions.
+* Spam protection blocks automated abuse.
+* Administrators receive notifications.
+* Leads are stored with complete metadata.
+* Inbox supports search, filtering, status updates, notes, and export.
+* Analytics accurately reflect inquiry activity.
+* Accessibility, performance, validation, and audit logging requirements are fully implemented.
+
+---
+
+# 10.34 Traceability Matrix
+
+| Requirement | Component         |
+| ----------- | ----------------- |
+| FR-800      | Contact Form      |
+| FR-801      | Validation Engine |
+| FR-802      | File Upload       |
+| FR-803      | Spam Protection   |
+| Inbox       | Lead Management   |
+| Status      | Lead Workflow     |
+| Priority    | Priority System   |
+| Notes       | Internal Notes    |
+| Analytics   | Contact Dashboard |
+| Export      | Export Service    |
+
+---
+
+# Chapter 10 Summary
+
+The Contact & Lead Management Module transforms the portfolio into a professional lead-generation platform. Beyond collecting inquiries, it provides administrators with structured lead management, spam protection, analytics, and workflow tools that support efficient client communication and future CRM integration.
+
+---

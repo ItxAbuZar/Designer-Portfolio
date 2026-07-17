@@ -1,0 +1,620 @@
+# Functional Requirements Specification (FRS)
+
+# Chapter 15 — Notifications, Analytics & System Integrations
+
+**Version:** 1.0
+
+---
+
+# 15.1 Chapter Purpose
+
+This chapter defines the complete functional requirements for the **Notifications, Analytics & System Integrations Module**.
+
+This module connects the Designer Portfolio Platform with external services, provides actionable insights into user behavior, monitors system health, and ensures reliable communication with administrators and visitors.
+
+It enables administrators to track website performance, understand visitor engagement, receive real-time notifications, and integrate with third-party platforms without modifying the application code.
+
+---
+
+# 15.2 Module Overview
+
+```text
+Notifications, Analytics & Integrations
+
+├── Notification Center
+│
+├── Email Notifications
+│
+├── In-App Notifications
+│
+├── Analytics Dashboard
+│
+├── Website Analytics
+│
+├── Visitor Insights
+│
+├── Search Console
+│
+├── Heatmaps
+│
+├── Error Monitoring
+│
+├── Email Provider
+│
+├── Cloud Storage
+│
+├── Social Integrations
+│
+├── Webhooks
+│
+├── API Integrations
+│
+└── Health Monitoring
+```
+
+---
+
+# 15.3 Objectives
+
+The system shall:
+
+* Notify administrators of important events.
+* Track visitor behavior.
+* Measure business performance.
+* Improve SEO monitoring.
+* Detect application errors.
+* Support third-party integrations.
+* Enable future automation.
+
+---
+
+# 15.4 Notification Architecture
+
+```text
+System Event
+
+↓
+
+Notification Service
+
+↓
+
+Notification Queue
+
+↓
+
+Delivery Channel
+
+↓
+
+Administrator
+
+or
+
+Visitor
+```
+
+---
+
+# 15.5 Notification Types
+
+Supported notifications:
+
+System
+
+* Errors
+* Warnings
+* Information
+* Success
+
+Business
+
+* New Lead
+* New Contact Message
+* Resume Download
+* Blog Published
+* Portfolio Published
+
+Security
+
+* Failed Login
+* Password Reset
+* User Invitation
+* Session Expiration
+
+Future
+
+* Push Notifications
+* SMS
+* Slack
+* Discord
+* Microsoft Teams
+
+---
+
+# 15.6 In-App Notifications
+
+## FR-1300
+
+Administrators shall receive in-app notifications.
+
+Each notification includes:
+
+* Title
+* Description
+* Timestamp
+* Category
+* Read Status
+* Action Link
+
+---
+
+Supported actions:
+
+* Mark Read
+* Mark All Read
+* Delete
+* View Details
+
+---
+
+# 15.7 Email Notifications
+
+## FR-1301
+
+System shall send email notifications for:
+
+Administrator
+
+* New Lead
+* Contact Form Submission
+* Failed Login Attempt
+* Password Reset
+* User Invitation
+* Website Errors
+
+Visitor
+
+* Contact Confirmation
+* Resume Request Confirmation (Future)
+* Newsletter Confirmation (Future)
+
+---
+
+# 15.8 Notification Preferences
+
+Administrator may configure:
+
+Receive
+
+* Email
+* In-App
+
+Enable / Disable
+
+* Marketing
+* System
+* Security
+* Content
+* Leads
+
+---
+
+Business Rule
+
+Security notifications cannot be disabled.
+
+---
+
+# 15.9 Notification Center
+
+Dashboard shall display:
+
+* Unread Count
+* Latest Notifications
+* Categories
+* Search
+* Filters
+
+---
+
+Filters
+
+* Read
+* Unread
+* System
+* Business
+* Security
+
+---
+
+# 15.10 Analytics Dashboard
+
+## FR-1302
+
+Dashboard shall display:
+
+Visitors
+
+Projects Viewed
+
+Services Viewed
+
+Resume Downloads
+
+Blog Views
+
+Contact Form Conversions
+
+Bounce Rate
+
+Average Session Duration
+
+Top Pages
+
+Traffic Sources
+
+Conversions
+
+---
+
+# 15.11 Website Analytics
+
+Supported Metrics
+
+* Total Visitors
+* Unique Visitors
+* Sessions
+* Returning Visitors
+* Device Types
+* Browser Usage
+* Operating Systems
+* Countries
+* Cities (Optional)
+* Languages
+
+---
+
+# 15.12 Portfolio Analytics
+
+Track
+
+* Project Views
+* Category Popularity
+* Featured Project Clicks
+* Image Gallery Interactions
+* Video Plays
+
+---
+
+# 15.13 Blog Analytics
+
+Track
+
+* Views
+* Read Time
+* Scroll Depth
+* Shares
+* Top Articles
+* Search Keywords (if available)
+
+---
+
+# 15.14 Resume Analytics
+
+Track
+
+* Downloads
+* Views
+* Download Source
+* Download Date
+
+Future
+
+* Geographic Distribution
+
+---
+
+# 15.15 Contact Analytics
+
+Dashboard includes
+
+* Total Leads
+* Monthly Leads
+* Conversion Rate
+* Average Response Time
+* Service Requests
+* Budget Distribution
+
+---
+
+# 15.16 Google Analytics 4 Integration
+
+## FR-1303
+
+Administrator shall configure:
+
+* Measurement ID
+
+System shall automatically track:
+
+* Page Views
+* Events
+* Scrolls
+* Downloads
+* Form Submissions
+* Outbound Links
+
+---
+
+# 15.17 Microsoft Clarity Integration
+
+Support
+
+* Heatmaps
+* Session Recordings
+* Rage Click Detection
+* Dead Click Detection
+
+---
+
+# 15.18 Google Search Console
+
+Administrator shall connect:
+
+* Verification Token
+* Sitemap
+* Index Status
+
+Dashboard displays
+
+* Indexed Pages
+* Search Performance
+* Clicks
+* Impressions
+* CTR
+
+---
+
+# 15.19 Email Provider
+
+Supported providers
+
+* Resend (Recommended)
+* SMTP
+* SendGrid (Future)
+* Amazon SES (Future)
+
+Configuration
+
+* API Key
+* Sender Name
+* Sender Email
+
+---
+
+# 15.20 Cloud Storage
+
+Supported
+
+* Supabase Storage
+* AWS S3 (Future)
+* Cloudflare R2 (Future)
+
+Assets
+
+* Images
+* Resume
+* Attachments
+* Blog Media
+
+---
+
+# 15.21 Social Integrations
+
+Administrator may configure
+
+* LinkedIn
+* Behance
+* Dribbble
+* GitHub
+* X
+* Instagram
+
+Supports
+
+* Sharing
+* Profile Links
+* Open Graph Metadata
+
+---
+
+# 15.22 Webhooks
+
+## FR-1304
+
+System shall support outgoing webhooks.
+
+Events
+
+* New Lead
+* Contact Submitted
+* Blog Published
+* Project Published
+* Resume Updated
+
+Future
+
+Incoming webhooks.
+
+---
+
+# 15.23 Error Monitoring
+
+Support
+
+* Sentry
+* OpenTelemetry (Future)
+
+Track
+
+* JavaScript Errors
+* API Errors
+* Performance Issues
+* Network Failures
+
+Administrator receives alerts for critical errors.
+
+---
+
+# 15.24 Health Monitoring
+
+Dashboard displays
+
+* API Status
+* Database Status
+* Storage Usage
+* Email Queue Status
+* Background Jobs
+* Uptime
+
+---
+
+# 15.25 Validation Rules
+
+Analytics
+
+* Valid Tracking ID
+
+Email
+
+* Valid API Key
+
+Webhook
+
+* HTTPS URL Required
+
+Storage
+
+* Valid Credentials
+
+---
+
+# 15.26 Notifications
+
+Success
+
+* Analytics Connected
+* Email Connected
+* Webhook Added
+
+Errors
+
+* Invalid API Key
+* Tracking Failed
+* Delivery Failed
+* Integration Timeout
+
+---
+
+# 15.27 Accessibility Requirements
+
+The Analytics Dashboard shall:
+
+* Support keyboard navigation.
+* Provide accessible charts with data tables.
+* Ensure sufficient color contrast.
+* Include descriptive labels.
+* Respect reduced-motion preferences.
+
+---
+
+# 15.28 Performance Requirements
+
+Target Metrics
+
+Analytics Dashboard
+
+<2 seconds
+
+Notification Loading
+
+<300 ms
+
+Webhook Delivery
+
+<5 seconds
+
+Email Queue
+
+<1 minute
+
+Health Dashboard
+
+<2 seconds
+
+---
+
+# 15.29 Business Rules
+
+* Notification delivery failures shall be logged.
+* Security notifications cannot be disabled.
+* Analytics shall exclude administrator traffic where configured.
+* Deleted notifications remain in audit logs.
+* Failed webhooks shall automatically retry using exponential backoff.
+* Third-party integration failures shall not interrupt core application functionality.
+* API credentials shall be encrypted at rest and never exposed after saving.
+
+---
+
+# 15.30 Edge Cases
+
+The system shall correctly handle:
+
+* Invalid analytics credentials.
+* Expired API keys.
+* Third-party service outages.
+* Failed email delivery.
+* Duplicate webhook events.
+* Analytics script blocked by browser extensions.
+* Large notification volumes.
+* Queue processing failures.
+* Partial service degradation.
+
+---
+
+# 15.31 Acceptance Criteria
+
+The Notifications, Analytics & System Integrations Module shall be considered complete when:
+
+* Administrators receive real-time notifications for configured events.
+* Email notifications are delivered successfully.
+* Analytics dashboards display accurate metrics.
+* Third-party integrations (GA4, Clarity, Search Console, email provider) can be configured and validated.
+* Webhooks trigger correctly for supported events.
+* Error monitoring captures and reports application failures.
+* Accessibility, security, and performance requirements are satisfied.
+
+---
+
+# 15.32 Traceability Matrix
+
+| Requirement       | Component                      |
+| ----------------- | ------------------------------ |
+| FR-1300           | In-App Notifications           |
+| FR-1301           | Email Notifications            |
+| FR-1302           | Analytics Dashboard            |
+| FR-1303           | Google Analytics 4 Integration |
+| FR-1304           | Webhooks                       |
+| Clarity           | Heatmaps & Session Recordings  |
+| Search Console    | SEO Monitoring                 |
+| Error Monitoring  | Sentry Integration             |
+| Health Monitoring | System Status Dashboard        |
+
+---
+
+# Chapter 15 Summary
+
+The Notifications, Analytics & System Integrations Module extends the platform beyond its core functionality by enabling communication, monitoring, analytics, and third-party connectivity. It equips administrators with actionable insights, reliable notifications, and operational visibility while ensuring that integrations remain secure, configurable, and resilient.
+
+---

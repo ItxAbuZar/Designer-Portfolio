@@ -1,0 +1,937 @@
+# Technical Design Document (TDD)
+
+# Designer Portfolio Platform
+
+**Document Version:** 1.0
+**Prepared By:** Product Management & Solution Architecture
+**Project Type:** Enterprise-Level Portfolio Platform
+**Related Documents:**
+
+* Product Requirements Document (PRD)
+* Application Flow Document (AFD)
+* UI/UX Design Brief
+
+---
+
+# Document Purpose
+
+This Technical Design Document defines the complete software architecture, technology stack, infrastructure, integrations, data flow, security model, and engineering standards required to build the Designer Portfolio Platform.
+
+The objective is to create a scalable, secure, maintainable, high-performance application that meets modern enterprise engineering standards while remaining optimized for deployment on serverless infrastructure.
+
+---
+
+# 1. System Overview
+
+The Designer Portfolio Platform is a modern web application composed of three primary layers:
+
+1. Presentation Layer (Frontend)
+2. Application Layer (Backend)
+3. Data Layer (Database & Storage)
+
+The platform is primarily content-driven, with an authenticated administration panel for managing portfolio content, while visitors access a publicly optimized frontend.
+
+---
+
+# 2. High-Level Architecture
+
+```text
+                        INTERNET
+                            │
+                            ▼
+                     CDN + Edge Network
+                            │
+                            ▼
+                      Next.js Application
+                  (Frontend + Server Actions)
+                     /                    \
+                    /                      \
+           Public Website           Admin Dashboard
+                    \                      /
+                     \                    /
+                      Application Layer
+             (API Routes / Server Actions)
+                            │
+                            ▼
+                     Authentication Layer
+                      (Supabase Auth)
+                            │
+         ┌──────────────────┼──────────────────┐
+         ▼                  ▼                  ▼
+ PostgreSQL          Supabase Storage     Email Service
+(Database)              (Images/PDF)        (SMTP/API)
+         │
+         ▼
+ Analytics + Logging
+```
+
+---
+
+# 3. Architecture Pattern
+
+Recommended Architecture
+
+Hybrid Server-Side Rendering + Static Generation
+
+Architecture Style
+
+* JAMStack
+* Component-Based Architecture
+* Atomic Design
+* Domain-Driven Folder Structure
+* Serverless Backend
+* Feature-Based Modules
+
+Why?
+
+* Excellent SEO
+* Fast page loads
+* Simple deployment
+* Excellent scalability
+* Low maintenance
+* Edge rendering support
+
+---
+
+# 4. Technology Stack
+
+## Frontend
+
+| Technology           | Purpose             |
+| -------------------- | ------------------- |
+| Next.js (App Router) | Framework           |
+| React                | UI Library          |
+| TypeScript           | Type Safety         |
+| Tailwind CSS         | Styling             |
+| shadcn/ui            | UI Components       |
+| Framer Motion        | UI Animation        |
+| GSAP                 | Scroll storytelling |
+| Lenis                | Smooth scrolling    |
+| Lucide React         | Icons               |
+| React Hook Form      | Forms               |
+| Zod                  | Validation          |
+
+---
+
+## Backend
+
+| Technology                         | Purpose               |
+| ---------------------------------- | --------------------- |
+| Next.js Server Actions             | Business Logic        |
+| API Routes                         | External APIs         |
+| Supabase                           | Backend Platform      |
+| PostgreSQL                         | Database              |
+| Row Level Security                 | Security              |
+| Supabase Edge Functions (optional) | Advanced server logic |
+
+---
+
+## Database
+
+PostgreSQL
+
+Reasons
+
+* Relational
+* Scalable
+* Reliable
+* Strong indexing
+* Excellent search
+* ACID compliant
+
+---
+
+## Authentication
+
+Supabase Auth
+
+Supported Methods
+
+* Email
+* Magic Link
+* OAuth (future)
+
+Only administrators require authentication.
+
+Visitors remain anonymous.
+
+---
+
+## Storage
+
+Supabase Storage
+
+Stores
+
+* Images
+* Resume PDFs
+* Documents
+* Videos
+* Blog assets
+
+---
+
+## Deployment
+
+Frontend
+
+Vercel
+
+Backend
+
+Supabase
+
+Storage
+
+Supabase Storage
+
+CDN
+
+Vercel Edge Network
+
+---
+
+# 5. Folder Structure
+
+```text
+src/
+│
+├── app/
+│   ├── (public)
+│   ├── admin
+│   ├── api
+│   └── auth
+│
+├── components/
+│   ├── ui
+│   ├── layout
+│   ├── portfolio
+│   ├── forms
+│   └── shared
+│
+├── features/
+│   ├── portfolio
+│   ├── blog
+│   ├── testimonials
+│   ├── services
+│   └── contact
+│
+├── hooks/
+├── lib/
+├── services/
+├── store/
+├── utils/
+├── types/
+├── config/
+└── styles/
+```
+
+---
+
+# 6. Core Modules
+
+## Public Website
+
+Modules
+
+* Homepage
+* About
+* Portfolio
+* Project Details
+* Services
+* Resume
+* Contact
+* Blog
+
+---
+
+## Admin Panel
+
+Modules
+
+Dashboard
+
+Portfolio
+
+Categories
+
+Services
+
+Testimonials
+
+Resume
+
+Messages
+
+SEO
+
+Analytics
+
+Settings
+
+---
+
+# 7. Database Architecture
+
+Main Tables
+
+Users
+
+Projects
+
+Project Categories
+
+Project Images
+
+Services
+
+Testimonials
+
+Messages
+
+Blog Posts
+
+Resume
+
+Settings
+
+SEO Metadata
+
+Analytics Events
+
+Media Files
+
+---
+
+Relationship Example
+
+```text
+Projects
+   │
+   ├──────── Images
+   │
+   ├──────── Categories
+   │
+   ├──────── Tags
+   │
+   └──────── SEO
+```
+
+---
+
+# 8. Suggested Database Schema
+
+### users
+
+* id
+* email
+* role
+* created_at
+
+---
+
+### projects
+
+* id
+* title
+* slug
+* description
+* category_id
+* client
+* year
+* duration
+* featured
+* published
+* created_at
+
+---
+
+### project_sections
+
+Stores modular case study blocks:
+
+* Overview
+* Challenge
+* Research
+* Process
+* Solution
+* Results
+* Lessons Learned
+
+Fields:
+
+* id
+* project_id
+* section_type
+* title
+* content
+* sort_order
+
+---
+
+### project_images
+
+* id
+* project_id
+* image_url
+* alt_text
+* sort_order
+
+---
+
+### services
+
+* id
+* title
+* description
+* icon
+* featured
+
+---
+
+### testimonials
+
+* id
+* client_name
+* company
+* review
+* rating
+* featured
+
+---
+
+### contact_messages
+
+* id
+* name
+* email
+* company
+* budget
+* service
+* message
+* status
+* created_at
+
+---
+
+### blog_posts
+
+* id
+* title
+* slug
+* content
+* published
+
+---
+
+# 9. Authentication Flow
+
+```text
+Admin Login
+
+↓
+
+Supabase Auth
+
+↓
+
+JWT Token
+
+↓
+
+Protected Routes
+
+↓
+
+Dashboard Access
+```
+
+Visitors bypass authentication.
+
+---
+
+# 10. Authorization
+
+Roles
+
+Admin
+
+Editor (optional)
+
+Permissions
+
+Admin
+
+Full CRUD
+
+Editor
+
+Content only
+
+Future-ready Role-Based Access Control (RBAC) should be considered even if only one role is used initially.
+
+---
+
+# 11. Data Flow
+
+## Homepage
+
+```text
+Visitor
+
+↓
+
+Next.js Page
+
+↓
+
+Server Component
+
+↓
+
+Database Query
+
+↓
+
+Render HTML
+
+↓
+
+Browser
+```
+
+---
+
+## Portfolio
+
+```text
+Portfolio Request
+
+↓
+
+Server Action
+
+↓
+
+Projects Table
+
+↓
+
+Images
+
+↓
+
+Categories
+
+↓
+
+Response
+
+↓
+
+Render
+```
+
+---
+
+## Contact Form
+
+```text
+Visitor
+
+↓
+
+Validation
+
+↓
+
+Server Action
+
+↓
+
+Database
+
+↓
+
+Email Notification
+
+↓
+
+Success
+```
+
+---
+
+## Admin Create Project
+
+```text
+Dashboard
+
+↓
+
+New Project
+
+↓
+
+Validation
+
+↓
+
+Database
+
+↓
+
+Storage Upload
+
+↓
+
+Publish
+```
+
+---
+
+# 12. API Design
+
+Internal APIs
+
+GET
+
+Projects
+
+Categories
+
+Services
+
+Testimonials
+
+Blog
+
+SEO
+
+---
+
+POST
+
+Contact
+
+Project
+
+Blog
+
+Service
+
+Resume
+
+---
+
+PUT
+
+Project
+
+Service
+
+Blog
+
+Settings
+
+---
+
+DELETE
+
+Project
+
+Blog
+
+Testimonials
+
+Media
+
+---
+
+# 13. Caching Strategy
+
+Use:
+
+Static Rendering for stable pages (Home, About, Services)
+
+Incremental Static Regeneration (ISR) for portfolio listings
+
+Dynamic Rendering for admin pages
+
+Image CDN caching
+
+Browser cache headers for assets
+
+---
+
+# 14. SEO Architecture
+
+Generate:
+
+Meta Titles
+
+Descriptions
+
+Open Graph
+
+Twitter Cards
+
+JSON-LD Schema
+
+Canonical URLs
+
+Sitemap.xml
+
+Robots.txt
+
+Dynamic metadata from CMS
+
+---
+
+# 15. Performance Strategy
+
+Image optimization (Next.js Image)
+
+Code splitting
+
+Lazy loading
+
+Dynamic imports
+
+Tree shaking
+
+Font optimization
+
+Compression (Brotli/Gzip)
+
+Critical CSS
+
+Prefetching
+
+---
+
+# 16. Third-Party Integrations
+
+| Service                                  | Purpose                               |
+| ---------------------------------------- | ------------------------------------- |
+| Supabase                                 | Auth, Database, Storage               |
+| Vercel                                   | Hosting & Edge Functions              |
+| Google Analytics 4                       | Visitor analytics                     |
+| Microsoft Clarity                        | Session recordings & heatmaps         |
+| Resend (or SMTP provider)                | Contact form emails                   |
+| Google reCAPTCHA or Cloudflare Turnstile | Spam protection                       |
+| Cloudinary (optional)                    | Advanced image transformations        |
+| YouTube/Vimeo                            | Embedded case-study videos            |
+| GitHub                                   | Source control & CI/CD                |
+| Figma                                    | Design handoff (development workflow) |
+
+---
+
+# 17. Error Handling
+
+Client-side validation
+
+Server-side validation
+
+Custom error boundaries
+
+404 page
+
+500 page
+
+Offline fallback
+
+Retry mechanisms for uploads
+
+Graceful image fallbacks
+
+Structured logging for diagnostics
+
+---
+
+# 18. Logging & Monitoring
+
+Application Logs
+
+Authentication Logs
+
+Error Logs
+
+API Logs
+
+Performance Metrics
+
+Recommended stack:
+
+* Vercel Logs
+* Supabase Logs
+* Sentry (recommended for production)
+* Google Analytics 4
+* Microsoft Clarity
+
+---
+
+# 19. Security
+
+HTTPS only
+
+Content Security Policy (CSP)
+
+Strict Transport Security (HSTS)
+
+XSS protection
+
+CSRF protection (where applicable)
+
+SQL Injection prevention via parameterized queries/ORM
+
+Secure HTTP-only cookies
+
+Rate limiting for contact forms
+
+Environment variables for secrets
+
+RLS policies in PostgreSQL
+
+File type and size validation for uploads
+
+---
+
+# 20. Accessibility
+
+Semantic HTML
+
+ARIA where necessary
+
+Keyboard navigation
+
+Screen reader compatibility
+
+Reduced motion support
+
+High contrast compliance
+
+Focus management
+
+WCAG 2.2 AA target
+
+---
+
+# 21. Scalability Strategy
+
+The architecture should support:
+
+* Thousands of portfolio projects
+* Multiple administrators
+* Future multilingual content
+* Blog expansion
+* New content modules
+* External API integrations
+* Headless CMS migration if needed
+
+---
+
+# 22. CI/CD Pipeline
+
+```text
+Developer Push
+        │
+        ▼
+GitHub Repository
+        │
+        ▼
+GitHub Actions
+        │
+        ▼
+Run Lint
+        │
+        ▼
+Run Type Check
+        │
+        ▼
+Run Tests
+        │
+        ▼
+Build Next.js
+        │
+        ▼
+Deploy Preview (Vercel)
+        │
+        ▼
+Approval
+        │
+        ▼
+Production Deployment
+```
+
+---
+
+# 23. Environment Configuration
+
+Separate environments:
+
+* Development
+* Preview/Staging
+* Production
+
+Configuration via environment variables:
+
+* Database URL
+* Supabase Keys
+* Email Provider Keys
+* Analytics IDs
+* reCAPTCHA/Turnstile Keys
+* Logging DSNs
+
+---
+
+# 24. Future Extensibility
+
+The architecture should accommodate:
+
+* Client accounts
+* Booking and scheduling
+* Payments
+* Digital product sales
+* Portfolio analytics dashboard
+* AI-assisted content generation
+* Multi-designer/team portfolios
+* Multi-tenant architecture
+* Headless API consumers (mobile apps or external sites)
+
+---
+
+# 25. Engineering Standards
+
+* TypeScript strict mode enabled
+* ESLint + Prettier enforced
+* Conventional commits
+* Feature-based architecture
+* Reusable component library
+* Strong typing for API contracts
+* Unit tests for business logic
+* Integration tests for key workflows
+* End-to-end tests for critical user journeys
+* Comprehensive documentation for components and APIs
+
+---
+
+# 26. Architecture Decision Records (ADRs)
+
+Key architectural decisions should be documented as ADRs, including:
+
+1. Why Next.js App Router was selected.
+2. Why Supabase was chosen over Firebase or a custom backend.
+3. Server Actions vs. traditional REST APIs.
+4. Static generation vs. server-side rendering strategy.
+5. Image storage and optimization approach.
+6. Animation framework selection (Framer Motion + selective GSAP).
+7. Design system implementation using Tailwind CSS and shadcn/ui.
+
+Maintaining ADRs ensures future contributors understand not only *what* decisions were made, but *why* they were made.
+
+---
+
+# Technical Summary
+
+This platform is designed as a **modern, enterprise-grade, serverless web application** with a strong emphasis on performance, maintainability, scalability, and user experience. By leveraging **Next.js**, **Supabase**, **TypeScript**, and a modular component architecture, it achieves fast page loads, excellent SEO, secure content management, and a streamlined development workflow. The system is intentionally structured to support future growth—whether adding multilingual content, richer case studies, client portals, or e-commerce capabilities—without requiring significant architectural changes.

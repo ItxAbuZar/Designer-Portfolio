@@ -1,0 +1,1288 @@
+# Designer Portfolio Platform
+
+# Application Flow Document (AFD)
+
+**Version:** 1.0
+**Prepared By:** Product Manager
+**Related PRD:** Designer Portfolio Platform v1.0
+
+---
+
+# 1. Purpose
+
+This document defines the complete user journey, navigation flow, and system interactions for the Designer Portfolio Platform. It covers both the **Visitor (Public Website)** and the **Admin Dashboard**, ensuring a clear understanding of how users move through the application and how content is managed.
+
+---
+
+# 2. Application Overview
+
+The application consists of two major parts:
+
+```text
+Designer Portfolio
+
+├── Public Website
+│     ├── Home
+│     ├── About
+│     ├── Portfolio
+│     ├── Project Details
+│     ├── Services
+│     ├── Experience
+│     ├── Resume
+│     ├── Contact
+│     └── Blog (Optional)
+│
+└── Admin Dashboard
+      ├── Dashboard
+      ├── Portfolio Management
+      ├── Categories
+      ├── Services
+      ├── Testimonials
+      ├── Resume
+      ├── Contact Requests
+      ├── Blog
+      ├── SEO
+      ├── Settings
+      └── Analytics
+```
+
+---
+
+# 3. Public User Flow
+
+```text
+Landing
+
+↓
+
+Home
+
+↓
+
+User chooses
+
+├── About
+├── Portfolio
+├── Services
+├── Resume
+├── Contact
+└── Blog
+
+↓
+
+View Content
+
+↓
+
+CTA
+
+↓
+
+Contact Designer
+
+↓
+
+Success Page
+```
+
+---
+
+# 4. Home Page Flow
+
+```text
+Landing
+
+↓
+
+Hero Section
+
+↓
+
+Featured Projects
+
+↓
+
+Skills
+
+↓
+
+Software
+
+↓
+
+Statistics
+
+↓
+
+Services
+
+↓
+
+Testimonials
+
+↓
+
+Clients
+
+↓
+
+Contact CTA
+
+↓
+
+Footer
+```
+
+---
+
+# 5. Hero Section Flow
+
+User lands on website
+
+↓
+
+Reads introduction
+
+↓
+
+Three possible actions
+
+```text
+View Portfolio
+
+OR
+
+Hire Me
+
+OR
+
+Download Resume
+```
+
+---
+
+# 6. Portfolio Navigation Flow
+
+```text
+Portfolio
+
+↓
+
+Filter Projects
+
+↓
+
+Select Category
+
+↓
+
+View Cards
+
+↓
+
+Open Project
+
+↓
+
+Project Details
+
+↓
+
+Related Projects
+
+↓
+
+Next Project
+
+↓
+
+Back to Portfolio
+```
+
+---
+
+# 7. Portfolio Filter Flow
+
+```text
+All
+
+↓
+
+Branding
+
+↓
+
+Logo
+
+↓
+
+Packaging
+
+↓
+
+Print
+
+↓
+
+Social Media
+
+↓
+
+UI Design
+
+↓
+
+Motion
+
+↓
+
+Advertising
+```
+
+Each filter updates the project grid without a page reload.
+
+---
+
+# 8. Project Detail Flow
+
+```text
+Project Card
+
+↓
+
+Project Header
+
+↓
+
+Overview
+
+↓
+
+Challenge
+
+↓
+
+Research
+
+↓
+
+Design Process
+
+↓
+
+Iterations
+
+↓
+
+Final Solution
+
+↓
+
+Mockups
+
+↓
+
+Deliverables
+
+↓
+
+Results
+
+↓
+
+Client Feedback
+
+↓
+
+Related Projects
+
+↓
+
+Contact CTA
+```
+
+---
+
+# 9. About Page Flow
+
+```text
+About
+
+↓
+
+Introduction
+
+↓
+
+Mission
+
+↓
+
+Design Philosophy
+
+↓
+
+Experience Timeline
+
+↓
+
+Education
+
+↓
+
+Certifications
+
+↓
+
+Software
+
+↓
+
+Skills
+
+↓
+
+Personal Interests
+
+↓
+
+Contact CTA
+```
+
+---
+
+# 10. Services Flow
+
+```text
+Services
+
+↓
+
+View Service Cards
+
+↓
+
+Select Service
+
+↓
+
+Read Details
+
+↓
+
+View Deliverables
+
+↓
+
+Timeline
+
+↓
+
+Pricing (Optional)
+
+↓
+
+Contact Form
+```
+
+---
+
+# 11. Resume Flow
+
+```text
+Resume Page
+
+↓
+
+Preview Resume
+
+↓
+
+Download PDF
+
+↓
+
+Track Download
+
+↓
+
+Return
+```
+
+---
+
+# 12. Contact Flow
+
+```text
+Contact Page
+
+↓
+
+Fill Form
+
+↓
+
+Validation
+
+↓
+
+Submit
+
+↓
+
+Database
+
+↓
+
+Email Notification
+
+↓
+
+Success Message
+
+↓
+
+Return Home
+```
+
+---
+
+# 13. Blog Flow (Optional)
+
+```text
+Blog
+
+↓
+
+Categories
+
+↓
+
+Article
+
+↓
+
+Share
+
+↓
+
+Related Posts
+
+↓
+
+Back
+```
+
+---
+
+# 14. Mobile Navigation Flow
+
+```text
+Hamburger
+
+↓
+
+Navigation Drawer
+
+↓
+
+Home
+
+↓
+
+Portfolio
+
+↓
+
+Services
+
+↓
+
+Resume
+
+↓
+
+Contact
+
+↓
+
+Close Drawer
+```
+
+---
+
+# 15. Desktop Navigation Flow
+
+```text
+Navbar
+
+↓
+
+Hover
+
+↓
+
+Dropdown (Portfolio)
+
+↓
+
+Category
+
+↓
+
+Project
+```
+
+---
+
+# 16. Contact Conversion Flow
+
+```text
+Visitor
+
+↓
+
+Likes Work
+
+↓
+
+Views Case Study
+
+↓
+
+Reads Testimonials
+
+↓
+
+Checks Services
+
+↓
+
+Opens Contact
+
+↓
+
+Submits Inquiry
+
+↓
+
+Lead Created
+```
+
+---
+
+# 17. Admin Authentication Flow
+
+```text
+Admin Login
+
+↓
+
+Credentials
+
+↓
+
+Authentication
+
+↓
+
+Dashboard
+
+↓
+
+Manage Content
+
+↓
+
+Logout
+```
+
+---
+
+# 18. Admin Dashboard Flow
+
+```text
+Dashboard
+
+├── Portfolio
+├── Categories
+├── Services
+├── Testimonials
+├── Resume
+├── Contact
+├── Blog
+├── SEO
+├── Analytics
+└── Settings
+```
+
+---
+
+# 19. Dashboard Flow
+
+```text
+Login
+
+↓
+
+Dashboard
+
+↓
+
+Statistics
+
+↓
+
+Recent Messages
+
+↓
+
+Recent Projects
+
+↓
+
+Analytics
+
+↓
+
+Quick Actions
+```
+
+Quick Actions
+
+* Add Project
+* Add Blog
+* Upload Resume
+* View Messages
+
+---
+
+# 20. Portfolio Management Flow
+
+```text
+Portfolio
+
+↓
+
+All Projects
+
+↓
+
+Create Project
+
+↓
+
+Save Draft
+
+↓
+
+Preview
+
+↓
+
+Publish
+
+↓
+
+Visible on Website
+```
+
+---
+
+Editing Flow
+
+```text
+Project
+
+↓
+
+Edit
+
+↓
+
+Update
+
+↓
+
+Save
+
+↓
+
+Website Updated
+```
+
+---
+
+Delete Flow
+
+```text
+Delete
+
+↓
+
+Confirmation
+
+↓
+
+Remove
+
+↓
+
+Success
+```
+
+---
+
+# 21. Project Creation Flow
+
+```text
+New Project
+
+↓
+
+Basic Information
+
+↓
+
+Category
+
+↓
+
+Images
+
+↓
+
+Challenge
+
+↓
+
+Research
+
+↓
+
+Process
+
+↓
+
+Solution
+
+↓
+
+Gallery
+
+↓
+
+Deliverables
+
+↓
+
+SEO
+
+↓
+
+Publish
+```
+
+---
+
+# 22. Image Upload Flow
+
+```text
+Upload
+
+↓
+
+Compression
+
+↓
+
+Preview
+
+↓
+
+Crop (Optional)
+
+↓
+
+Save
+
+↓
+
+Storage
+
+↓
+
+Project Gallery
+```
+
+---
+
+# 23. Category Management Flow
+
+```text
+Categories
+
+↓
+
+Create
+
+↓
+
+Edit
+
+↓
+
+Delete
+
+↓
+
+Update Portfolio
+```
+
+---
+
+# 24. Services Management Flow
+
+```text
+Services
+
+↓
+
+Create
+
+↓
+
+Description
+
+↓
+
+Deliverables
+
+↓
+
+Icon
+
+↓
+
+Publish
+```
+
+---
+
+# 25. Resume Management Flow
+
+```text
+Upload Resume
+
+↓
+
+Replace Existing
+
+↓
+
+Version Stored
+
+↓
+
+Published
+
+↓
+
+Available Download
+```
+
+---
+
+# 26. Testimonial Management Flow
+
+```text
+Testimonials
+
+↓
+
+Create
+
+↓
+
+Edit
+
+↓
+
+Feature
+
+↓
+
+Publish
+
+↓
+
+Website
+```
+
+---
+
+# 27. Contact Management Flow
+
+```text
+Inquiry
+
+↓
+
+Unread
+
+↓
+
+Read
+
+↓
+
+Reply
+
+↓
+
+Archived
+```
+
+Status
+
+* New
+* In Progress
+* Replied
+* Archived
+
+---
+
+# 28. Blog Management Flow
+
+```text
+Create Blog
+
+↓
+
+Editor
+
+↓
+
+Images
+
+↓
+
+SEO
+
+↓
+
+Preview
+
+↓
+
+Publish
+```
+
+---
+
+# 29. SEO Management Flow
+
+```text
+SEO Dashboard
+
+↓
+
+Meta Title
+
+↓
+
+Description
+
+↓
+
+OG Image
+
+↓
+
+Keywords
+
+↓
+
+Schema
+
+↓
+
+Publish
+```
+
+---
+
+# 30. Analytics Flow
+
+```text
+Dashboard
+
+↓
+
+Visitors
+
+↓
+
+Projects Viewed
+
+↓
+
+Downloads
+
+↓
+
+Contact Forms
+
+↓
+
+Traffic Sources
+
+↓
+
+Top Pages
+```
+
+---
+
+# 31. Error Handling Flow
+
+### 404
+
+```text
+Unknown URL
+
+↓
+
+404 Page
+
+↓
+
+Suggested Pages
+
+↓
+
+Home
+```
+
+---
+
+### Contact Error
+
+```text
+Submit
+
+↓
+
+Validation Failed
+
+↓
+
+Highlight Errors
+
+↓
+
+Correct
+
+↓
+
+Submit Again
+```
+
+---
+
+### Image Upload Error
+
+```text
+Upload
+
+↓
+
+Invalid File
+
+↓
+
+Error Message
+
+↓
+
+Retry
+```
+
+---
+
+# 32. Global Navigation Flow
+
+```text
+Every Page
+
+↓
+
+Navbar
+
+↓
+
+Navigate
+
+↓
+
+Selected Page
+
+↓
+
+Scroll
+
+↓
+
+Footer
+
+↓
+
+Contact
+```
+
+---
+
+# 33. User Journey (Ideal)
+
+```text
+Google Search
+
+↓
+
+Portfolio Website
+
+↓
+
+Homepage
+
+↓
+
+Featured Work
+
+↓
+
+Case Study
+
+↓
+
+Testimonials
+
+↓
+
+Services
+
+↓
+
+Contact
+
+↓
+
+Inquiry Submitted
+
+↓
+
+Client Meeting
+
+↓
+
+Project Awarded
+```
+
+---
+
+# 34. Application State Diagram
+
+```text
+Visitor
+    │
+    ▼
+Homepage
+    │
+    ├────────► About
+    │
+    ├────────► Portfolio
+    │               │
+    │               ▼
+    │        Project Details
+    │               │
+    │               ▼
+    │        Related Projects
+    │
+    ├────────► Services
+    │
+    ├────────► Resume
+    │
+    ├────────► Blog
+    │
+    └────────► Contact
+                    │
+                    ▼
+            Inquiry Submitted
+```
+
+---
+
+# 35. Admin State Diagram
+
+```text
+Login
+    │
+    ▼
+Dashboard
+    │
+    ├── Projects
+    ├── Categories
+    ├── Services
+    ├── Testimonials
+    ├── Resume
+    ├── Blog
+    ├── SEO
+    ├── Analytics
+    ├── Contacts
+    └── Settings
+```
+
+---
+
+# 36. End-to-End Content Publishing Flow
+
+```text
+Admin Login
+      │
+      ▼
+Create New Project
+      │
+      ▼
+Upload Images
+      │
+      ▼
+Add Case Study Details
+      │
+      ▼
+Assign Category & Tags
+      │
+      ▼
+Configure SEO
+      │
+      ▼
+Preview
+      │
+      ▼
+Publish
+      │
+      ▼
+Project Appears on Portfolio
+      │
+      ▼
+Visitor Opens Project
+      │
+      ▼
+Visitor Submits Contact Form
+      │
+      ▼
+Lead Stored & Notification Sent
+```
+
+## Product Manager Notes
+
+The application flow is intentionally streamlined to keep visitors focused on a single conversion goal: **view compelling case studies and contact the designer**. Every page should naturally guide users toward a project, and every project should conclude with a clear call to action. On the administrative side, content management should follow a straightforward create → preview → publish workflow, minimizing friction while ensuring that all portfolio content remains organized, searchable, and SEO-friendly.

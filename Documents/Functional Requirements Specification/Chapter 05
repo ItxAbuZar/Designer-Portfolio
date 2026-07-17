@@ -1,0 +1,1051 @@
+# Functional Requirements Specification (FRS)
+
+# Chapter 5 — Portfolio Management Module
+
+**Version:** 1.0
+
+---
+
+# 5.1 Chapter Purpose
+
+This chapter defines the complete functional specification for the **Portfolio Management Module**, which is the core feature of the Designer Portfolio Platform.
+
+This module enables administrators to create, organize, publish, and maintain portfolio projects and case studies while providing visitors with a polished, interactive browsing experience.
+
+This chapter covers:
+
+* Project lifecycle
+* Project CRUD
+* Categories
+* Tags
+* Software used
+* Deliverables
+* Case study builder
+* Gallery management
+* SEO
+* Publishing workflow
+* Search
+* Filtering
+* Validation
+* Business rules
+* Edge cases
+
+---
+
+# 5.2 Module Overview
+
+The Portfolio Module consists of two major systems.
+
+```text
+Portfolio Module
+
+├── Admin CMS
+│
+│   ├── Projects
+│   ├── Categories
+│   ├── Tags
+│   ├── Software
+│   ├── Gallery
+│   ├── SEO
+│   ├── Publishing
+│   └── Case Study Builder
+│
+└── Public Website
+    │
+    ├── Portfolio Listing
+    ├── Filters
+    ├── Search
+    ├── Project Details
+    ├── Related Projects
+    └── Navigation
+```
+
+---
+
+# 5.3 Objectives
+
+The Portfolio Module shall allow administrators to:
+
+* Showcase professional work.
+* Present detailed case studies.
+* Organize projects efficiently.
+* Maintain SEO-friendly content.
+* Publish projects without code changes.
+* Support future portfolio growth.
+
+---
+
+# 5.4 Project Lifecycle
+
+```text
+Create Project
+      │
+      ▼
+Save Draft
+      │
+      ▼
+Edit Content
+      │
+      ▼
+Upload Media
+      │
+      ▼
+Complete SEO
+      │
+      ▼
+Preview
+      │
+      ▼
+Publish
+      │
+      ▼
+Update
+      │
+      ▼
+Archive (Future)
+      │
+      ▼
+Delete
+```
+
+---
+
+# 5.5 Project Data Model
+
+Each project shall contain the following logical sections.
+
+```text
+Project
+
+├── Basic Information
+├── Hero Section
+├── Overview
+├── Client Information
+├── Challenge
+├── Research
+├── Goals
+├── Design Process
+├── Wireframes
+├── Visual Design
+├── Final Solution
+├── Deliverables
+├── Results
+├── Lessons Learned
+├── Gallery
+├── Software Used
+├── Tags
+├── SEO
+└── Publish Settings
+```
+
+---
+
+# 5.6 Portfolio Dashboard
+
+The administrator shall see:
+
+* Total Projects
+* Draft Projects
+* Published Projects
+* Featured Projects
+* Recently Updated
+* Quick Create Button
+
+---
+
+# 5.7 Project Listing
+
+The listing page shall display:
+
+* Thumbnail
+* Title
+* Category
+* Status
+* Featured Badge
+* Publish Status
+* Last Updated
+* Actions Menu
+
+---
+
+Actions
+
+Edit
+
+Preview
+
+Duplicate
+
+Publish
+
+Unpublish
+
+Delete
+
+---
+
+# 5.8 Create Project
+
+## FR-300
+
+Administrator shall be able to create a new project.
+
+Workflow
+
+```text
+Click "New Project"
+
+↓
+
+Open Create Form
+
+↓
+
+Enter Information
+
+↓
+
+Validate
+
+↓
+
+Save Draft
+
+↓
+
+Redirect to Editor
+```
+
+---
+
+## Required Fields
+
+Title
+
+Category
+
+Thumbnail
+
+Slug (auto-generated)
+
+---
+
+## Optional Fields
+
+Client
+
+Year
+
+Duration
+
+Website URL
+
+Behance URL
+
+Dribbble URL
+
+GitHub URL
+
+Team Members
+
+Confidential Project Toggle
+
+---
+
+# 5.9 Project Editor
+
+The project editor shall use a multi-section layout.
+
+Sections
+
+Basic Info
+
+Case Study
+
+Gallery
+
+Deliverables
+
+Software
+
+SEO
+
+Publish
+
+Preview
+
+Each section auto-saves where possible.
+
+---
+
+# 5.10 Basic Information
+
+Administrator can edit:
+
+Project Title
+
+Slug
+
+Category
+
+Short Description
+
+Project Type
+
+Client
+
+Industry
+
+Year
+
+Duration
+
+Project URL
+
+Status
+
+Featured
+
+---
+
+Validation
+
+Title
+
+3–120 characters
+
+Slug
+
+Unique
+
+Short Description
+
+Maximum 300 characters
+
+---
+
+# 5.11 Hero Section
+
+The administrator shall configure:
+
+Hero Image
+
+Hero Title
+
+Subtitle
+
+Background Style
+
+Accent Color (optional)
+
+CTA Visibility
+
+Scroll Indicator
+
+---
+
+# 5.12 Case Study Builder
+
+Instead of one large text field, the case study shall be composed of modular blocks.
+
+Supported Block Types
+
+Overview
+
+Challenge
+
+Goals
+
+Research
+
+User Personas
+
+Journey Maps
+
+Moodboard
+
+Sketches
+
+Wireframes
+
+Prototype
+
+Visual Design
+
+Brand Identity
+
+Typography
+
+Color Palette
+
+Final Screens
+
+Results
+
+Metrics
+
+Testimonials
+
+Lessons Learned
+
+Conclusion
+
+Custom Section
+
+---
+
+Each block shall support:
+
+Title
+
+Rich Text
+
+Images
+
+Videos (future)
+
+Reordering
+
+Collapse
+
+Duplicate
+
+Delete
+
+---
+
+# 5.13 Gallery Management
+
+## FR-301
+
+Administrator shall upload multiple images.
+
+Gallery supports:
+
+Drag-and-drop upload
+
+Bulk upload
+
+Reordering
+
+Replace
+
+Delete
+
+Caption
+
+Alt Text
+
+Image Cropping (future)
+
+Image Compression
+
+Image Optimization
+
+---
+
+Supported Formats
+
+JPG
+
+PNG
+
+WebP
+
+AVIF
+
+---
+
+Maximum Size
+
+10 MB
+
+---
+
+# 5.14 Categories
+
+Administrator may:
+
+Create
+
+Rename
+
+Delete
+
+Sort
+
+Hide (future)
+
+---
+
+Validation
+
+Category Name
+
+Unique
+
+Maximum 50 characters
+
+---
+
+Deleting a category assigned to projects shall require reassignment or confirmation.
+
+---
+
+# 5.15 Tags
+
+Projects may contain unlimited tags.
+
+Examples
+
+Branding
+
+Packaging
+
+UI Design
+
+UX Design
+
+Mobile
+
+Dashboard
+
+Website
+
+Animation
+
+Illustration
+
+---
+
+Tag Requirements
+
+Unique
+
+Searchable
+
+Reusable
+
+---
+
+# 5.16 Software Used
+
+Administrator may associate software.
+
+Examples
+
+Figma
+
+Adobe XD
+
+Photoshop
+
+Illustrator
+
+After Effects
+
+Blender
+
+React
+
+Next.js
+
+Framer Motion
+
+---
+
+Software supports
+
+Icon
+
+Name
+
+Version (optional)
+
+---
+
+# 5.17 Deliverables
+
+Projects shall include structured deliverables.
+
+Examples
+
+Logo
+
+Business Card
+
+Website
+
+Mobile App
+
+Packaging
+
+Style Guide
+
+Presentation
+
+Icons
+
+Social Media Kit
+
+Prototype
+
+Administrator can:
+
+Add
+
+Edit
+
+Delete
+
+Reorder
+
+---
+
+# 5.18 Results & Metrics
+
+Projects may contain measurable outcomes.
+
+Examples
+
++35% Conversion
+
+2M Views
+
+5,000 Downloads
+
+Award Winner
+
+Customer Satisfaction
+
+Time Saved
+
+---
+
+Metrics support
+
+Value
+
+Unit
+
+Description
+
+---
+
+# 5.19 Related Projects
+
+Administrator may manually assign related projects.
+
+If none selected:
+
+System shall automatically recommend projects from the same category.
+
+---
+
+# 5.20 Featured Projects
+
+Administrator may mark projects as featured.
+
+Business Rules
+
+Maximum featured projects configurable.
+
+Only published projects may be featured.
+
+Featured projects appear:
+
+Homepage
+
+Portfolio
+
+Recommendations
+
+---
+
+# 5.21 Draft System
+
+Project States
+
+Draft
+
+Published
+
+Archived (Future)
+
+Draft projects
+
+Do not appear publicly.
+
+Cannot be indexed.
+
+---
+
+# 5.22 Preview
+
+Administrator may preview unpublished projects.
+
+Preview URL shall require authentication.
+
+Preview shall accurately reflect the public experience.
+
+---
+
+# 5.23 Duplicate Project
+
+## FR-302
+
+Administrator may duplicate projects.
+
+Copied
+
+Case Study
+
+Gallery references (optional)
+
+SEO
+
+Deliverables
+
+Tags
+
+Software
+
+Slug regenerated automatically.
+
+---
+
+# 5.24 Delete Project
+
+Deleting requires confirmation.
+
+Dialog
+
+Project Name
+
+Warning
+
+Confirmation Button
+
+Cancel Button
+
+---
+
+Business Rule
+
+Deletion permanently removes associated:
+
+Gallery
+
+Case Study Blocks
+
+SEO
+
+Tag Relationships
+
+Software Relationships
+
+Audit log remains.
+
+---
+
+# 5.25 Search
+
+Administrator search supports
+
+Title
+
+Client
+
+Category
+
+Tags
+
+Software
+
+Slug
+
+Search shall ignore case.
+
+Partial matching required.
+
+---
+
+# 5.26 Filters
+
+Supported Filters
+
+Category
+
+Featured
+
+Published
+
+Draft
+
+Year
+
+Software
+
+Project Type
+
+---
+
+Filters may be combined.
+
+---
+
+# 5.27 Sorting
+
+Sort By
+
+Newest
+
+Oldest
+
+Alphabetical
+
+Featured
+
+Last Updated
+
+Custom
+
+---
+
+# 5.28 Bulk Actions
+
+Administrator may select multiple projects.
+
+Bulk Actions
+
+Publish
+
+Unpublish
+
+Delete
+
+Move Category
+
+Feature
+
+Export (future)
+
+---
+
+# 5.29 SEO
+
+Each project supports
+
+SEO Title
+
+SEO Description
+
+Canonical URL
+
+Open Graph Image
+
+Schema Markup
+
+Index Toggle
+
+---
+
+Slug changes shall trigger redirect recommendations (future).
+
+---
+
+# 5.30 Public Display Rules
+
+Visitors shall see only:
+
+Published projects
+
+Published galleries
+
+Published case studies
+
+Draft content shall never be exposed.
+
+---
+
+# 5.31 Validation Rules
+
+Required
+
+Title
+
+Category
+
+Thumbnail
+
+Slug
+
+---
+
+Unique
+
+Slug
+
+---
+
+Image Validation
+
+Valid format
+
+Maximum size
+
+Minimum dimensions (recommended)
+
+---
+
+Text Validation
+
+Description length
+
+Title length
+
+SEO limits
+
+---
+
+# 5.32 Notifications
+
+Success
+
+Project Created
+
+Project Updated
+
+Project Published
+
+Project Deleted
+
+Gallery Uploaded
+
+SEO Updated
+
+Errors
+
+Upload Failed
+
+Validation Failed
+
+Duplicate Slug
+
+---
+
+# 5.33 Audit Logging
+
+System logs
+
+Project Created
+
+Project Updated
+
+Project Published
+
+Project Deleted
+
+Gallery Updated
+
+SEO Updated
+
+Feature Status Changed
+
+---
+
+# 5.34 Edge Cases
+
+System shall correctly handle:
+
+Deleting the last project.
+
+Removing the featured project.
+
+Uploading duplicate images.
+
+Duplicate slugs.
+
+Network interruption during upload.
+
+Deleting a category with active projects.
+
+Previewing unpublished projects.
+
+Publishing without required fields.
+
+Concurrent edits by multiple administrators (future conflict handling).
+
+---
+
+# 5.35 Business Rules
+
+* Every project must belong to exactly one category.
+* A project may have multiple tags.
+* A project may reference multiple software tools.
+* Only published projects are visible publicly.
+* Only published projects may be featured.
+* Slugs must remain unique.
+* Deleting a project removes all dependent child records.
+* Every content modification updates the `updated_at` timestamp.
+* Every destructive action must require explicit confirmation.
+* Preview links must never be publicly indexable.
+
+---
+
+# 5.36 Performance Requirements
+
+* Project listing should load within 1.5 seconds under normal conditions.
+* Search results should appear within 300 ms.
+* Image uploads should provide progress feedback.
+* Gallery reordering should feel instantaneous (optimistic UI where appropriate).
+* Case study editor should auto-save changes without blocking the interface.
+
+---
+
+# 5.37 Accessibility Requirements
+
+The Portfolio Management Module shall:
+
+* Support complete keyboard navigation.
+* Provide accessible drag-and-drop alternatives for gallery reordering.
+* Include descriptive labels for all form controls.
+* Ensure all uploaded images require meaningful alt text.
+* Maintain logical heading hierarchy within the case study editor.
+
+---
+
+# 5.38 Acceptance Criteria
+
+The Portfolio Management Module shall be considered complete when:
+
+* Administrators can create, edit, duplicate, preview, publish, unpublish, and delete projects.
+* Projects support structured case studies with reorderable content blocks.
+* Galleries, deliverables, software, tags, and SEO metadata are fully manageable.
+* Search, filtering, sorting, and bulk actions function correctly.
+* Draft content is never visible to the public.
+* Validation, notifications, audit logging, and accessibility requirements are fully implemented.
+
+---
+
+# 5.39 Traceability Matrix
+
+| Requirement        | Component            |
+| ------------------ | -------------------- |
+| FR-300             | Create Project       |
+| FR-301             | Gallery Management   |
+| FR-302             | Duplicate Project    |
+| Basic Information  | Project Editor       |
+| Case Study Builder | Content Blocks       |
+| Deliverables       | Deliverables Manager |
+| SEO                | SEO Panel            |
+| Search & Filters   | Project Listing      |
+| Bulk Actions       | Multi-select Toolbar |
+
+---
+
+# Chapter 5 Summary
+
+This chapter defines the **core content management capability** of the platform. It specifies the complete lifecycle of portfolio projects, from creation through publication, while introducing a modular case study builder, structured metadata, rich media management, SEO controls, and robust administrative workflows. It serves as the primary blueprint for implementing the platform's most important feature.
+
+---

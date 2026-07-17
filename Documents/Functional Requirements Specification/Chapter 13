@@ -1,0 +1,621 @@
+# Functional Requirements Specification (FRS)
+
+# Chapter 13 — Global Search, Navigation & User Experience
+
+**Version:** 1.0
+
+---
+
+# 13.1 Chapter Purpose
+
+This chapter defines the complete functional requirements for the **Global Search, Navigation & User Experience Module**.
+
+Unlike feature-specific modules, this chapter governs the overall user experience across the entire application. It establishes consistent navigation patterns, responsive behavior, search functionality, page transitions, accessibility, and interaction standards.
+
+Its objective is to ensure that every page of the portfolio feels cohesive, intuitive, fast, and professional.
+
+---
+
+# 13.2 Module Overview
+
+```text
+Global UX Framework
+
+├── Header
+│
+├── Navigation
+│
+├── Mega Menu
+│
+├── Mobile Navigation
+│
+├── Global Search
+│
+├── Breadcrumbs
+│
+├── Footer
+│
+├── Theme Management
+│
+├── Scroll Behavior
+│
+├── Loading States
+│
+├── Page Transitions
+│
+├── Empty States
+│
+├── Error Pages
+│
+├── Keyboard Navigation
+│
+├── Accessibility
+│
+└── Performance
+```
+
+---
+
+# 13.3 Objectives
+
+The Global UX Module shall:
+
+* Provide consistent navigation.
+* Reduce cognitive load.
+* Improve discoverability.
+* Support fast interactions.
+* Ensure accessibility.
+* Maintain responsive layouts.
+* Deliver premium-quality user experience.
+
+---
+
+# 13.4 Global Header
+
+The website shall include a persistent responsive header.
+
+Desktop
+
+* Logo
+* Navigation
+* Search
+* Theme Switcher
+* CTA Button
+
+Mobile
+
+* Logo
+* Hamburger Menu
+* Theme Switcher
+
+---
+
+## FR-1100
+
+The header shall remain visible while scrolling upward.
+
+---
+
+## FR-1101
+
+The header shall shrink after scrolling beyond a configurable threshold (e.g., 80px).
+
+---
+
+# 13.5 Navigation Structure
+
+Primary navigation shall include:
+
+* Home
+* Portfolio
+* Services
+* Blog
+* About
+* Resume
+* Contact
+
+Optional
+
+* Testimonials
+* Resources
+* FAQs
+
+---
+
+# 13.6 Active Navigation
+
+The active page shall be visually highlighted.
+
+Indicators may include:
+
+* Underline
+* Color
+* Background
+* Animated indicator
+
+---
+
+# 13.7 Mega Menu (Future)
+
+Support:
+
+* Multi-column layout
+* Featured content
+* Icons
+* Images
+* Recent articles
+* Featured projects
+
+---
+
+# 13.8 Mobile Navigation
+
+## FR-1102
+
+Mobile navigation shall open as a full-screen drawer or side panel.
+
+Features:
+
+* Animated opening
+* Search
+* Navigation links
+* CTA
+* Theme switcher
+
+Closing methods:
+
+* Close button
+* Outside click
+* Escape key
+* Swipe gesture (optional)
+
+---
+
+# 13.9 Global Search
+
+## FR-1103
+
+Visitors shall search globally across:
+
+* Portfolio
+* Services
+* Blog
+* Skills
+* Case Studies
+
+Future
+
+* FAQs
+* Resources
+
+---
+
+Search shall support:
+
+* Instant results
+* Debounced input
+* Keyboard navigation
+* Recent searches (optional)
+
+---
+
+# 13.10 Search Results
+
+Results grouped by category.
+
+Example
+
+```text
+Portfolio
+---------
+Brand Identity
+
+Services
+---------
+UI/UX Design
+
+Blog
+---------
+Design Systems
+
+Skills
+---------
+Figma
+```
+
+Each result includes:
+
+* Icon
+* Title
+* Category
+* Short description
+
+---
+
+# 13.11 Breadcrumbs
+
+The system shall display breadcrumbs where appropriate.
+
+Example
+
+```text
+Home
+
+>
+
+Portfolio
+
+>
+
+Brand Identity
+```
+
+Breadcrumbs are hidden on:
+
+* Homepage
+
+---
+
+# 13.12 Footer
+
+Footer includes:
+
+Company
+
+* About
+* Resume
+* Contact
+
+Portfolio
+
+* Projects
+* Services
+
+Resources
+
+* Blog
+* FAQs
+
+Social
+
+* LinkedIn
+* Behance
+* Dribbble
+* GitHub
+
+Legal
+
+* Privacy Policy
+* Terms
+
+Copyright
+
+---
+
+# 13.13 Theme Switching
+
+## FR-1104
+
+Users shall switch between:
+
+* Light
+* Dark
+* System Default
+
+Theme preference shall persist using local storage.
+
+---
+
+# 13.14 Scroll Behavior
+
+The application shall support:
+
+* Smooth scrolling
+* Scroll restoration
+* Scroll-to-top button
+* Section anchors
+
+---
+
+## Scroll To Top
+
+Appears after:
+
+300px scrolling
+
+Smooth animated return.
+
+---
+
+# 13.15 Page Transitions
+
+Page navigation shall include:
+
+* Fade
+* Slide
+* Crossfade
+* Shared Element (future)
+
+Transition duration
+
+200–400ms
+
+---
+
+# 13.16 Loading States
+
+The application shall display:
+
+* Skeleton loaders
+* Image placeholders
+* Loading spinners
+* Progressive loading
+
+---
+
+# 13.17 Empty States
+
+Examples
+
+No Search Results
+
+No Projects
+
+No Blog Posts
+
+No Services
+
+No Testimonials
+
+Each state includes:
+
+* Illustration
+* Message
+* Suggested action
+
+---
+
+# 13.18 Error Pages
+
+Required pages
+
+404
+
+500
+
+Offline
+
+Maintenance (future)
+
+---
+
+404 Page
+
+Includes
+
+* Illustration
+* Friendly message
+* Return Home
+* Search
+
+---
+
+# 13.19 Keyboard Shortcuts
+
+Optional
+
+Ctrl + K
+
+Open Search
+
+Escape
+
+Close dialogs
+
+Arrow Keys
+
+Navigate search results
+
+Tab
+
+Navigation
+
+Enter
+
+Select result
+
+---
+
+# 13.20 Responsive Design
+
+Breakpoints
+
+Mobile
+
+0–767px
+
+Tablet
+
+768–1023px
+
+Desktop
+
+1024–1439px
+
+Large Desktop
+
+1440px+
+
+---
+
+Layouts shall adapt fluidly.
+
+---
+
+# 13.21 Motion Guidelines
+
+Animations shall:
+
+* Be meaningful
+* Never block interaction
+* Use GPU acceleration
+* Avoid layout shifts
+
+Recommended easing
+
+Ease Out
+
+Ease In Out
+
+Spring (Micro interactions)
+
+---
+
+# 13.22 Accessibility
+
+## FR-1105
+
+Entire website shall comply with WCAG 2.2 AA standards.
+
+Requirements
+
+* Keyboard accessibility
+* Screen reader support
+* Focus indicators
+* Proper contrast
+* Semantic HTML
+* Reduced motion support
+* Skip Navigation Link
+* Accessible dialogs
+
+---
+
+# 13.23 Notifications
+
+Global notifications
+
+Success
+
+Error
+
+Warning
+
+Information
+
+Notifications shall support:
+
+* Auto dismiss
+* Manual close
+* Stacking
+
+---
+
+# 13.24 Performance
+
+Target Metrics
+
+Initial Load
+
+<2 seconds
+
+Search
+
+<300ms
+
+Page Transition
+
+<400ms
+
+CLS
+
+<0.1
+
+LCP
+
+<2.5 seconds
+
+INP
+
+<200ms
+
+---
+
+# 13.25 Browser Support
+
+Supported
+
+* Chrome
+* Edge
+* Firefox
+* Safari
+
+Mobile
+
+* Chrome Android
+* Safari iOS
+
+---
+
+# 13.26 Business Rules
+
+* Navigation shall be consistent across all pages.
+* Theme selection persists between visits.
+* Search excludes unpublished content.
+* Breadcrumbs shall reflect the current page hierarchy.
+* Header behavior shall be consistent across breakpoints.
+* Loading states shall appear for asynchronous operations exceeding 200 ms.
+* Error pages shall maintain the site's branding and navigation.
+
+---
+
+# 13.27 Edge Cases
+
+The system shall correctly handle:
+
+* No search results.
+* Very long navigation labels.
+* Network interruptions during page transitions.
+* Theme switching while navigating.
+* Browser back/forward navigation.
+* Offline mode.
+* Large navigation menus on small screens.
+
+---
+
+# 13.28 Acceptance Criteria
+
+The Global Search, Navigation & UX Module shall be considered complete when:
+
+* Navigation is consistent and responsive across all pages.
+* Global search returns accurate grouped results.
+* Theme switching persists correctly.
+* Breadcrumbs display where appropriate.
+* Error pages are informative and branded.
+* Loading and empty states are implemented.
+* Accessibility complies with WCAG 2.2 AA.
+* Performance targets are achieved.
+
+---
+
+# 13.29 Traceability Matrix
+
+| Requirement    | Component               |
+| -------------- | ----------------------- |
+| FR-1100        | Sticky Header           |
+| FR-1101        | Header Scroll Behavior  |
+| FR-1102        | Mobile Navigation       |
+| FR-1103        | Global Search           |
+| FR-1104        | Theme Switcher          |
+| FR-1105        | Accessibility Framework |
+| Breadcrumbs    | Navigation              |
+| Footer         | Global Footer           |
+| Loading States | Skeleton System         |
+| Error Pages    | Error Handling          |
+
+---
+
+# Chapter 13 Summary
+
+The Global Search, Navigation & User Experience Module defines the shared interaction patterns that unify the entire Designer Portfolio Platform. By establishing consistent navigation, responsive layouts, search capabilities, theme management, accessibility, and performance standards, it ensures a seamless experience regardless of device or entry point. These requirements serve as the foundation for all other functional modules and help maintain a polished, enterprise-quality interface.
+
+---

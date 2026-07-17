@@ -1,0 +1,549 @@
+# Functional Requirements Specification (FRS)
+
+# Chapter 9 — Resume / CV Module
+
+**Version:** 1.0
+
+---
+
+# 9.1 Chapter Purpose
+
+This chapter defines the functional requirements for the **Resume / CV Module**.
+
+The Resume Module enables administrators to upload, manage, version, and publish professional resumes while allowing visitors to securely view or download the latest available version.
+
+This module is designed to ensure recruiters, hiring managers, agencies, and potential clients always have access to the most up-to-date resume without requiring manual website updates.
+
+---
+
+# 9.2 Module Overview
+
+```text
+Resume Module
+
+├── Admin CMS
+│
+│   ├── Resume Dashboard
+│   ├── Upload Resume
+│   ├── Replace Resume
+│   ├── Version History
+│   ├── Resume Metadata
+│   ├── Download Analytics
+│   ├── SEO Settings
+│   └── Publishing
+│
+└── Public Website
+    │
+    ├── Resume Page
+    ├── Resume Preview
+    ├── Download Resume
+    ├── Resume Information
+    └── Contact CTA
+```
+
+---
+
+# 9.3 Objectives
+
+The Resume Module shall:
+
+* Provide visitors with the latest professional resume.
+* Support multiple document formats.
+* Track download statistics.
+* Maintain version history.
+* Allow administrators to update resumes without modifying source code.
+* Preserve professional branding.
+
+---
+
+# 9.4 Resume Lifecycle
+
+```text
+Upload Resume
+
+↓
+
+Validate File
+
+↓
+
+Save Metadata
+
+↓
+
+Generate Preview
+
+↓
+
+Publish
+
+↓
+
+Download
+
+↓
+
+Replace
+
+↓
+
+Archive Previous Version
+
+↓
+
+Delete (Optional)
+```
+
+---
+
+# 9.5 Resume Data Structure
+
+Each resume shall contain:
+
+```text
+Resume
+
+├── File
+├── Version
+├── Title
+├── Description
+├── Language
+├── File Type
+├── File Size
+├── Upload Date
+├── Last Updated
+├── Download Count
+├── Featured Version
+├── SEO Metadata
+└── Publish Status
+```
+
+---
+
+# 9.6 Resume Dashboard (Admin)
+
+The administrator shall see:
+
+* Resume Title
+* Current Version
+* File Format
+* File Size
+* Upload Date
+* Last Updated
+* Download Count
+* Status
+* Actions
+
+---
+
+Available Actions
+
+* Upload
+* Replace
+* Preview
+* Download
+* Publish
+* Unpublish
+* Delete
+* View Analytics
+
+---
+
+# 9.7 Upload Resume
+
+## FR-700
+
+Administrator shall be able to upload a new resume.
+
+Workflow
+
+```text
+Click Upload Resume
+
+↓
+
+Select File
+
+↓
+
+Validate File
+
+↓
+
+Upload
+
+↓
+
+Generate Metadata
+
+↓
+
+Publish
+```
+
+---
+
+Supported Formats
+
+* PDF (Required)
+* DOCX
+* DOC (Optional Future)
+
+---
+
+Maximum File Size
+
+20 MB
+
+---
+
+# 9.8 Resume Metadata
+
+Administrator may configure:
+
+* Resume Title
+* Version Number
+* Short Description
+* Language
+* Visibility
+* Featured Status
+
+---
+
+Validation
+
+Title
+
+* Minimum 3 characters
+* Maximum 120 characters
+
+Version
+
+* Semantic Versioning Recommended
+* Example: v1.0.0
+
+---
+
+# 9.9 Resume Preview
+
+Administrator shall preview uploaded resumes before publishing.
+
+Preview supports:
+
+* PDF Rendering
+* File Information
+* Download Button
+
+DOCX files may display metadata only (Version 1).
+
+---
+
+# 9.10 Replace Resume
+
+## FR-701
+
+Administrator shall replace the current published resume.
+
+Workflow
+
+```text
+Select Replace
+
+↓
+
+Choose New File
+
+↓
+
+Validate
+
+↓
+
+Upload
+
+↓
+
+Archive Previous Version
+
+↓
+
+Publish New Version
+```
+
+---
+
+Business Rule
+
+Replacing a resume shall **not** change the public download URL if configured as the "Current Resume."
+
+---
+
+# 9.11 Version History
+
+The system shall maintain historical versions.
+
+Each version stores:
+
+* Version Number
+* Upload Date
+* File Name
+* File Size
+* Uploaded By
+* Download Count
+* Publish Status
+
+---
+
+Administrator may:
+
+* View History
+* Restore Version
+* Delete Old Version (Optional)
+
+---
+
+# 9.12 Public Resume Page
+
+The public page shall include:
+
+* Resume Title
+* Short Description
+* Last Updated Date
+* Resume Preview (PDF)
+* Download Button
+* Contact CTA
+
+---
+
+## FR-702
+
+Visitors shall be able to download the latest published resume without authentication.
+
+---
+
+# 9.13 Resume Download
+
+The download action shall:
+
+* Start immediately.
+* Increment download count.
+* Log analytics event.
+* Preserve original file quality.
+
+---
+
+Download Filename Example
+
+```text
+John-Doe-Resume-v2.1.pdf
+```
+
+---
+
+# 9.14 Download Analytics
+
+The system shall record:
+
+* Total Downloads
+* Downloads Today
+* Downloads This Week
+* Downloads This Month
+* Last Download Date
+
+Future Enhancements
+
+* Country
+* Device Type
+* Browser
+* Referrer
+
+---
+
+# 9.15 Resume SEO
+
+Administrator may configure:
+
+* SEO Title
+* SEO Description
+* Open Graph Image
+* Canonical URL
+* Indexing Preference
+
+---
+
+Business Rule
+
+The resume page shall be indexable unless explicitly disabled.
+
+---
+
+# 9.16 Resume CTA
+
+The page shall encourage visitors to contact the designer.
+
+Examples
+
+* Hire Me
+* Let's Work Together
+* Start Your Project
+* Contact Me
+
+---
+
+# 9.17 Notifications
+
+Success
+
+* Resume Uploaded
+* Resume Replaced
+* Resume Published
+* Version Restored
+
+Errors
+
+* Invalid File
+* Upload Failed
+* Unsupported Format
+* File Too Large
+
+---
+
+# 9.18 Validation Rules
+
+Required
+
+* Resume File
+* Resume Title
+
+Supported Formats
+
+* PDF
+* DOCX
+
+Maximum Size
+
+20 MB
+
+File Validation
+
+* MIME Type
+* Extension
+* Corruption Check (Recommended)
+
+---
+
+# 9.19 Audit Logging
+
+System shall log:
+
+* Upload
+* Replace
+* Publish
+* Unpublish
+* Delete
+* Restore Version
+* Download
+
+Each log entry includes:
+
+* Timestamp
+* Administrator
+* Resume Version
+* Event Type
+
+---
+
+# 9.20 Accessibility Requirements
+
+The Resume Module shall:
+
+* Support keyboard navigation.
+* Provide accessible PDF preview controls.
+* Include descriptive labels for download buttons.
+* Ensure sufficient contrast.
+* Respect reduced-motion preferences.
+* Offer meaningful link text (avoid generic "Click Here").
+
+---
+
+# 9.21 Performance Requirements
+
+Target Performance
+
+Resume Page Load
+
+< 2 seconds
+
+Download Start
+
+< 500 ms
+
+Preview Rendering
+
+< 1 second (PDF)
+
+Analytics Update
+
+< 1 second
+
+---
+
+# 9.22 Business Rules
+
+* Only one resume may be marked as the active published version at any time.
+* Only administrators may upload or replace resumes.
+* Public visitors may download only published resumes.
+* Previous versions remain available only to administrators.
+* Download analytics shall not block the download process.
+* Replacing a resume shall archive the previous version instead of overwriting it.
+* Resume metadata updates shall refresh the `updated_at` timestamp.
+
+---
+
+# 9.23 Edge Cases
+
+The system shall correctly handle:
+
+* Uploading an unsupported file type.
+* Uploading a corrupted PDF.
+* Uploading a file larger than 20 MB.
+* Download interruption.
+* Missing preview generation.
+* Restoring an archived version.
+* No published resume exists.
+* Simultaneous upload attempts.
+
+---
+
+# 9.24 Acceptance Criteria
+
+The Resume Module shall be considered complete when:
+
+* Administrators can upload, replace, preview, publish, and archive resume versions.
+* Visitors can view and download the latest published resume.
+* Download analytics are accurately recorded.
+* Version history is maintained.
+* Validation, accessibility, performance, and audit logging requirements are satisfied.
+
+---
+
+# 9.25 Traceability Matrix
+
+| Requirement     | Component         |
+| --------------- | ----------------- |
+| FR-700          | Upload Resume     |
+| FR-701          | Replace Resume    |
+| FR-702          | Public Download   |
+| Version History | Resume Archive    |
+| Analytics       | Download Tracking |
+| Preview         | PDF Viewer        |
+| SEO             | Resume Metadata   |
+| CTA             | Contact Section   |
+
+---
+
+# Chapter 9 Summary
+
+The Resume Module provides a professional document management system for maintaining and distributing the designer's resume. It supports secure uploads, version history, download analytics, metadata management, and a polished public presentation, ensuring that visitors always access the latest published resume while administrators retain complete control over document lifecycle and history.
+
+---

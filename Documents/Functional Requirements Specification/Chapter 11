@@ -1,0 +1,596 @@
+# Functional Requirements Specification (FRS)
+
+# Chapter 11 — Blog & Content Management Module
+
+**Version:** 1.0
+
+---
+
+# 11.1 Chapter Purpose
+
+This chapter defines the complete functional requirements for the **Blog & Content Management Module**.
+
+The Blog Module enables administrators to create, manage, optimize, and publish articles that demonstrate expertise, improve search engine visibility, educate visitors, and generate inbound leads.
+
+The system supports a modern content management workflow including rich text editing, scheduling, SEO optimization, categorization, featured content, and future extensibility for comments, newsletters, and content recommendations.
+
+---
+
+# 11.2 Module Overview
+
+```text
+Blog & Content Management
+
+├── Admin CMS
+│
+│   ├── Dashboard
+│   ├── Blog Posts
+│   ├── Categories
+│   ├── Tags
+│   ├── Media Library
+│   ├── Rich Text Editor
+│   ├── SEO
+│   ├── Scheduling
+│   ├── Authors
+│   ├── Analytics
+│   └── Publishing
+│
+└── Public Website
+    │
+    ├── Blog Landing Page
+    ├── Featured Articles
+    ├── Categories
+    ├── Search
+    ├── Article Detail
+    ├── Related Articles
+    ├── Share Buttons
+    ├── Reading Progress
+    └── Newsletter CTA (Future)
+```
+
+---
+
+# 11.3 Objectives
+
+The Blog Module shall:
+
+* Improve SEO rankings.
+* Demonstrate expertise.
+* Educate visitors.
+* Increase website traffic.
+* Improve engagement.
+* Generate leads.
+* Support long-term content marketing.
+
+---
+
+# 11.4 Blog Lifecycle
+
+```text
+Create Article
+
+↓
+
+Save Draft
+
+↓
+
+Write Content
+
+↓
+
+Upload Images
+
+↓
+
+Configure SEO
+
+↓
+
+Preview
+
+↓
+
+Schedule / Publish
+
+↓
+
+Update
+
+↓
+
+Archive
+
+↓
+
+Delete
+```
+
+---
+
+# 11.5 Blog Data Structure
+
+Each article shall contain:
+
+```text
+Blog Article
+
+├── Basic Information
+├── Hero Section
+├── Featured Image
+├── Content
+├── Table of Contents
+├── Categories
+├── Tags
+├── Author
+├── Reading Time
+├── SEO
+├── Related Posts
+├── Social Sharing
+├── Publishing
+└── Analytics
+```
+
+---
+
+# 11.6 Blog Dashboard
+
+The administrator shall see:
+
+* Total Articles
+* Published
+* Drafts
+* Scheduled
+* Archived
+* Total Views
+* Top Performing Articles
+* Recently Updated
+* Quick Create Button
+
+---
+
+# 11.7 Article Listing
+
+Administrator shall see:
+
+* Featured Image
+* Title
+* Category
+* Author
+* Status
+* Publish Date
+* Views
+* Reading Time
+* Actions
+
+---
+
+Actions
+
+* Edit
+* Preview
+* Duplicate
+* Publish
+* Schedule
+* Archive
+* Delete
+
+---
+
+# 11.8 Create Article
+
+## FR-900
+
+Administrator shall be able to create a new blog article.
+
+Workflow
+
+```text
+Click "New Article"
+
+↓
+
+Enter Details
+
+↓
+
+Validate
+
+↓
+
+Save Draft
+
+↓
+
+Open Editor
+```
+
+---
+
+Required Fields
+
+* Title
+* Slug
+* Category
+* Featured Image
+* Content
+
+---
+
+Optional Fields
+
+* Tags
+* Excerpt
+* Author
+* Publish Date
+* SEO Metadata
+* Canonical URL
+
+---
+
+# 11.9 Rich Text Editor
+
+The editor shall support:
+
+* Headings (H1–H6)
+* Paragraphs
+* Bold
+* Italic
+* Underline
+* Strikethrough
+* Lists
+* Numbered Lists
+* Quotes
+* Code Blocks
+* Tables
+* Images
+* Videos (Embedded)
+* Horizontal Divider
+* Buttons
+* Links
+* Callout Boxes
+* Accordion (Future)
+
+---
+
+Auto-save every 30 seconds.
+
+---
+
+# 11.10 Featured Image
+
+Supports:
+
+* Upload
+* Replace
+* Delete
+* Alt Text
+* Compression
+* Optimization
+
+Supported Formats
+
+* JPG
+* PNG
+* WebP
+* AVIF
+
+Maximum Size
+
+10 MB
+
+---
+
+# 11.11 Categories
+
+Administrator may:
+
+* Create
+* Rename
+* Delete
+* Reorder
+
+Validation
+
+* Unique Name
+* Maximum 50 characters
+
+---
+
+# 11.12 Tags
+
+Unlimited reusable tags.
+
+Examples
+
+* UI Design
+* UX Research
+* Branding
+* Typography
+* Accessibility
+* Motion Design
+
+---
+
+# 11.13 Table of Contents
+
+## FR-901
+
+The system shall automatically generate a table of contents from H2–H4 headings.
+
+Visitors shall be able to:
+
+* Expand/Collapse TOC
+* Jump to sections
+* See active section highlight
+
+---
+
+# 11.14 Reading Time
+
+The system shall automatically calculate reading time based on article length.
+
+Example
+
+> 8 min read
+
+---
+
+# 11.15 Author Information
+
+Each article shall display:
+
+* Author Name
+* Avatar
+* Short Bio
+* Social Links (Optional)
+
+Version 1 supports a single author.
+
+---
+
+# 11.16 Draft & Scheduling
+
+Article States
+
+* Draft
+* Scheduled
+* Published
+* Archived
+
+## FR-902
+
+Scheduled articles shall publish automatically at the configured date and time.
+
+---
+
+# 11.17 Blog Search
+
+Visitors shall search by:
+
+* Title
+* Content
+* Category
+* Tags
+
+Search shall support:
+
+* Partial matching
+* Case-insensitive search
+* Instant filtering
+
+---
+
+# 11.18 Related Articles
+
+The system shall recommend articles using:
+
+1. Shared Tags
+2. Shared Categories
+3. Manual Selection
+
+Maximum
+
+4 related articles.
+
+---
+
+# 11.19 SEO
+
+Administrator shall configure:
+
+* SEO Title
+* SEO Description
+* Open Graph Image
+* Canonical URL
+* Robots Index
+* Structured Data (Article Schema)
+
+---
+
+# 11.20 Social Sharing
+
+Visitors may share articles via:
+
+* LinkedIn
+* X (Twitter)
+* Facebook
+* Copy Link
+
+Future
+
+* WhatsApp
+* Telegram
+
+---
+
+# 11.21 Reading Progress
+
+A reading progress bar shall appear at the top of the article.
+
+The progress bar updates based on scroll position.
+
+---
+
+# 11.22 Analytics
+
+The system shall track:
+
+* Total Views
+* Unique Views
+* Average Read Time
+* Scroll Depth
+* Bounce Rate (Future)
+* Shares
+* Downloads (if attachments exist)
+
+---
+
+# 11.23 Notifications
+
+Success
+
+* Article Created
+* Updated
+* Published
+* Scheduled
+* Deleted
+
+Errors
+
+* Validation Failed
+* Upload Failed
+* Duplicate Slug
+
+---
+
+# 11.24 Validation Rules
+
+Required
+
+* Title
+* Slug
+* Category
+* Content
+
+Unique
+
+* Slug
+
+Image Validation
+
+* JPG
+* PNG
+* WebP
+* Max 10 MB
+
+---
+
+# 11.25 Accessibility Requirements
+
+The Blog Module shall:
+
+* Use semantic HTML.
+* Generate accessible headings.
+* Require alt text for images.
+* Support keyboard navigation.
+* Ensure sufficient color contrast.
+* Respect reduced-motion preferences.
+
+---
+
+# 11.26 Performance Requirements
+
+Target Performance
+
+* Blog listing load: < 2 seconds
+* Article load: < 2.5 seconds
+* Search response: < 300 ms
+* Lazy loading for images
+* LCP < 2.5 seconds
+* CLS < 0.1
+* INP < 200 ms
+
+---
+
+# 11.27 Business Rules
+
+* Every article must belong to at least one category.
+* Slugs shall be unique.
+* Only published articles are publicly visible.
+* Scheduled articles remain hidden until publication.
+* Reading time is calculated automatically.
+* Table of Contents updates automatically after content changes.
+* SEO metadata is optional but recommended.
+* Archived articles are inaccessible to visitors.
+
+---
+
+# 11.28 Future Enhancements
+
+* Multi-author support
+* Content revisions
+* Version comparison
+* AI writing assistance
+* AI SEO suggestions
+* Newsletter integration
+* Comments
+* Reactions
+* Bookmarking
+* Audio articles
+* Content translation
+* RSS feed customization
+* Content series
+* Paywalled articles
+
+---
+
+# 11.29 Edge Cases
+
+The system shall correctly handle:
+
+* Duplicate slugs
+* Empty categories
+* Large articles (20,000+ words)
+* Missing featured images
+* Broken embedded videos
+* Scheduled publication conflicts
+* Deleted categories
+* Invalid embedded links
+
+---
+
+# 11.30 Acceptance Criteria
+
+The Blog Module shall be considered complete when:
+
+* Administrators can create, edit, schedule, publish, archive, and delete articles.
+* Rich text editing functions correctly.
+* Automatic TOC and reading time are generated.
+* Search and related articles work as specified.
+* SEO metadata is correctly applied.
+* Analytics capture article engagement.
+* Accessibility and performance requirements are satisfied.
+
+---
+
+# 11.31 Traceability Matrix
+
+| Requirement      | Component             |
+| ---------------- | --------------------- |
+| FR-900           | Create Article        |
+| FR-901           | Table of Contents     |
+| FR-902           | Scheduled Publishing  |
+| Rich Text        | Editor                |
+| Search           | Blog Search           |
+| SEO              | SEO Panel             |
+| Analytics        | Blog Analytics        |
+| Related Articles | Recommendation Engine |
+
+---
+
+# Chapter 11 Summary
+
+The Blog & Content Management Module transforms the portfolio into a content-driven platform that strengthens SEO, showcases expertise, and improves visitor engagement. With structured authoring, scheduling, automated reading enhancements, analytics, and SEO tools, it provides a scalable foundation for long-term content marketing and thought leadership.
+
+---

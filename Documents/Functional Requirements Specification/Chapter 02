@@ -1,0 +1,820 @@
+# Functional Requirements Specification (FRS)
+
+# Chapter 2 — Functional Overview
+
+**Version:** 1.0
+
+---
+
+# 2.1 Chapter Purpose
+
+This chapter defines the overall functional behavior of the Designer Portfolio Platform. It establishes user roles, permissions, system boundaries, business rules, global functional requirements, and cross-module interactions that apply throughout the application.
+
+Unlike module-specific chapters, this chapter focuses on the platform as a whole.
+
+---
+
+# 2.2 System Overview
+
+The Designer Portfolio Platform consists of two independent but connected applications:
+
+```text
+Designer Portfolio Platform
+
+├── Public Website
+│
+│   ├── Homepage
+│   ├── About
+│   ├── Portfolio
+│   ├── Project Details
+│   ├── Services
+│   ├── Resume
+│   ├── Contact
+│   └── Blog
+│
+└── Admin Dashboard
+    │
+    ├── Authentication
+    ├── Dashboard
+    ├── Portfolio Manager
+    ├── Categories
+    ├── Services
+    ├── Testimonials
+    ├── Resume
+    ├── Blog
+    ├── Contact Messages
+    ├── SEO
+    ├── Media Library
+    ├── Analytics
+    └── Settings
+```
+
+---
+
+# 2.3 User Roles
+
+The platform currently supports two user types.
+
+## Visitor
+
+Visitors are anonymous users who interact with the public-facing website.
+
+### Permissions
+
+Visitors may:
+
+* Browse all public pages
+* View portfolio projects
+* Read case studies
+* View services
+* Read testimonials
+* Download resume
+* Read blog posts
+* Submit contact inquiries
+
+Visitors cannot:
+
+* Login
+* Access admin pages
+* Upload files
+* Modify data
+* View unpublished content
+
+---
+
+## Administrator
+
+Administrators have complete control over the platform.
+
+### Permissions
+
+Administrators may:
+
+* Login
+* Logout
+* Create content
+* Update content
+* Delete content
+* Upload media
+* Manage SEO
+* View analytics
+* Manage contact inquiries
+* Configure website settings
+
+Administrators have unrestricted access to all dashboard modules.
+
+---
+
+# 2.4 Future User Roles
+
+Although Version 1 supports only one administrator role, the architecture shall support future expansion.
+
+Future roles may include:
+
+Administrator
+
+Editor
+
+Content Writer
+
+Designer
+
+Marketing Manager
+
+Analytics Viewer
+
+Guest Reviewer
+
+Each role shall have configurable permissions through Role-Based Access Control (RBAC).
+
+---
+
+# 2.5 Functional Modules
+
+The application consists of the following modules.
+
+| Module        | Public      | Admin          |
+| ------------- | ----------- | -------------- |
+| Homepage      | ✓           | —              |
+| About         | ✓           | Manage Content |
+| Portfolio     | ✓           | CRUD           |
+| Categories    | Filter Only | CRUD           |
+| Services      | ✓           | CRUD           |
+| Testimonials  | ✓           | CRUD           |
+| Resume        | Download    | Upload         |
+| Blog          | ✓           | CRUD           |
+| Contact       | Submit      | Manage         |
+| SEO           | Dynamic     | Manage         |
+| Media Library | —           | CRUD           |
+| Analytics     | —           | View           |
+| Settings      | —           | Update         |
+
+---
+
+# 2.6 Global Functional Requirements
+
+The following requirements apply across the entire application.
+
+---
+
+## FR-001
+
+The system shall operate as a responsive web application.
+
+Priority
+
+Critical
+
+---
+
+## FR-002
+
+The system shall support desktop, tablet, and mobile devices.
+
+Priority
+
+Critical
+
+---
+
+## FR-003
+
+The system shall load pages without requiring full browser refreshes where appropriate.
+
+Priority
+
+High
+
+---
+
+## FR-004
+
+The system shall provide meaningful loading indicators during asynchronous operations.
+
+Priority
+
+High
+
+---
+
+## FR-005
+
+The system shall provide user feedback after every successful operation.
+
+Examples:
+
+* Project Created
+* Service Updated
+* Resume Uploaded
+
+Priority
+
+Critical
+
+---
+
+## FR-006
+
+The system shall display informative error messages whenever an operation fails.
+
+Priority
+
+Critical
+
+---
+
+## FR-007
+
+The system shall maintain consistent navigation throughout the application.
+
+Priority
+
+High
+
+---
+
+## FR-008
+
+The application shall support keyboard navigation.
+
+Priority
+
+High
+
+---
+
+## FR-009
+
+The application shall comply with WCAG 2.2 AA accessibility guidelines.
+
+Priority
+
+Critical
+
+---
+
+## FR-010
+
+The application shall optimize images before delivery.
+
+Priority
+
+High
+
+---
+
+## FR-011
+
+The application shall lazy-load non-critical resources.
+
+Priority
+
+High
+
+---
+
+## FR-012
+
+The application shall support deep linking to all publicly accessible pages.
+
+Priority
+
+Medium
+
+---
+
+# 2.7 Navigation Model
+
+The public website shall provide persistent navigation.
+
+Required items:
+
+Home
+
+About
+
+Portfolio
+
+Services
+
+Resume
+
+Blog
+
+Contact
+
+The navigation bar shall remain accessible while browsing.
+
+---
+
+# 2.8 Dashboard Navigation
+
+The administrator dashboard shall include:
+
+Dashboard
+
+Portfolio
+
+Categories
+
+Services
+
+Testimonials
+
+Resume
+
+Media
+
+Blog
+
+SEO
+
+Messages
+
+Analytics
+
+Settings
+
+Logout
+
+The sidebar shall support collapsing on smaller screens.
+
+---
+
+# 2.9 Content Visibility States
+
+Every content item shall exist in one of the following states.
+
+Draft
+
+Published
+
+Archived (Future)
+
+Only Published content shall be visible publicly.
+
+---
+
+# 2.10 CRUD Standards
+
+Every management module shall support standardized CRUD behavior.
+
+### Create
+
+New content
+
+Validation
+
+Confirmation
+
+---
+
+### Read
+
+Listing
+
+Pagination
+
+Search
+
+Filters
+
+Sorting
+
+---
+
+### Update
+
+Inline editing where appropriate
+
+Version timestamp
+
+Confirmation
+
+---
+
+### Delete
+
+Confirmation dialog
+
+Permanent removal
+
+Cascade handling where applicable
+
+---
+
+# 2.11 Search Requirements
+
+Search functionality shall support:
+
+Portfolio
+
+Blog
+
+Media Library
+
+Contact Messages
+
+Search shall:
+
+Ignore capitalization
+
+Support partial matching
+
+Return results quickly
+
+Display empty-state messaging when no matches are found.
+
+---
+
+# 2.12 Filtering Requirements
+
+Supported filters include:
+
+Portfolio Category
+
+Tags
+
+Featured
+
+Published
+
+Blog Category
+
+Message Status
+
+Date Range
+
+Filters shall be combinable.
+
+---
+
+# 2.13 Sorting Requirements
+
+Supported sort options:
+
+Newest
+
+Oldest
+
+Alphabetical
+
+Featured First
+
+Custom Order
+
+Sorting shall persist while navigating within the same module.
+
+---
+
+# 2.14 Pagination Requirements
+
+Listings containing large datasets shall support pagination.
+
+Default page size:
+
+10 items
+
+Configurable options:
+
+10
+
+25
+
+50
+
+100
+
+---
+
+# 2.15 File Upload Requirements
+
+The system shall support uploading:
+
+Images
+
+PDF files
+
+Videos (future)
+
+Supported image formats:
+
+JPG
+
+PNG
+
+WebP
+
+AVIF (optional)
+
+Maximum image size:
+
+10 MB
+
+Maximum PDF size:
+
+20 MB
+
+The system shall reject unsupported file types.
+
+---
+
+# 2.16 Global Validation Rules
+
+Every form shall include:
+
+Required field validation
+
+Character limits
+
+File validation
+
+Duplicate validation
+
+Real-time feedback
+
+Server-side validation
+
+Client-side validation
+
+---
+
+# 2.17 Notification Standards
+
+The application shall provide feedback for:
+
+Create
+
+Update
+
+Delete
+
+Upload
+
+Login
+
+Logout
+
+Publish
+
+Errors
+
+Notifications shall use consistent toast components.
+
+---
+
+# 2.18 Loading States
+
+Every asynchronous operation shall display an appropriate loading state.
+
+Examples:
+
+Skeleton Loaders
+
+Button Loading
+
+Progress Indicators
+
+Image Placeholders
+
+Shimmer Effects
+
+---
+
+# 2.19 Empty States
+
+Every listing page shall define an empty state.
+
+Example:
+
+Portfolio
+
+"No projects available."
+
+Blog
+
+"No articles found."
+
+Media
+
+"No files uploaded."
+
+Each empty state should include a helpful call-to-action where applicable.
+
+---
+
+# 2.20 Error States
+
+The application shall gracefully handle:
+
+404
+
+403
+
+500
+
+Network failures
+
+Timeouts
+
+Invalid requests
+
+Unexpected exceptions
+
+Errors shall not expose sensitive technical details.
+
+---
+
+# 2.21 Responsive Behavior
+
+Desktop
+
+≥1280px
+
+Tablet
+
+768–1279px
+
+Mobile
+
+≤767px
+
+Every page shall adapt without horizontal scrolling.
+
+---
+
+# 2.22 Accessibility Requirements
+
+The application shall:
+
+Support screen readers
+
+Support keyboard navigation
+
+Provide focus indicators
+
+Provide alt text
+
+Meet contrast requirements
+
+Support reduced motion
+
+Provide semantic HTML
+
+---
+
+# 2.23 Performance Requirements
+
+The application shall target:
+
+Initial Load
+
+<2 seconds
+
+Lighthouse Performance
+
+≥95
+
+Accessibility
+
+≥95
+
+SEO
+
+100
+
+CLS
+
+<0.1
+
+LCP
+
+<2.5 seconds
+
+INP
+
+<200 milliseconds
+
+---
+
+# 2.24 Logging Requirements
+
+The system shall log:
+
+Authentication events
+
+Content creation
+
+Content updates
+
+Content deletion
+
+Failed logins
+
+Upload failures
+
+Critical application errors
+
+Audit logs shall include:
+
+Timestamp
+
+User ID
+
+Action
+
+Affected record
+
+IP address (where applicable)
+
+---
+
+# 2.25 Cross-Module Dependencies
+
+| Module    | Depends On             |
+| --------- | ---------------------- |
+| Portfolio | Categories, Media, SEO |
+| Blog      | Categories, Media, SEO |
+| Contact   | Services               |
+| Dashboard | Authentication         |
+| Media     | Authentication         |
+| SEO       | Projects, Blog, Pages  |
+| Analytics | Public Website         |
+| Resume    | Media                  |
+
+---
+
+# 2.26 Business Rules
+
+The following rules apply globally:
+
+* Only authenticated administrators may modify content.
+* Slugs must be unique within their entity type.
+* Deleted records shall not leave orphaned child records.
+* Featured items must also be published.
+* Unpublished content shall never appear in search engines.
+* Every uploaded asset must pass validation before storage.
+* Every content change shall update the `updated_at` timestamp.
+* Public visitors shall never access draft content.
+
+---
+
+# 2.27 Non-Functional Considerations
+
+Although this document focuses on functional behavior, every module shall also satisfy:
+
+* Security requirements
+* Performance targets
+* Accessibility standards
+* SEO requirements
+* Responsive behavior
+* Maintainability
+* Scalability
+
+---
+
+# 2.28 Acceptance Criteria
+
+This chapter is considered complete when:
+
+* User roles are clearly defined.
+* System-wide permissions are documented.
+* Global behaviors are standardized.
+* Shared business rules are established.
+* Functional dependencies are identified.
+* Cross-cutting concerns (performance, accessibility, validation, logging) are documented.
+
+---
+
+# Chapter 2 Summary
+
+This chapter establishes the **foundation rules** that every feature in the application must follow. Subsequent chapters will reference these standards rather than redefining them, ensuring consistency across all modules.
+
+---
+
+## Next Chapter
+
+The next chapter will be **Chapter 3 – Authentication & Authorization Module**.
+
+This will be one of the most detailed sections and will cover:
+
+* Login
+* Logout
+* Forgot Password
+* Reset Password
+* Session Management
+* Middleware Protection
+* Authorization
+* JWT Lifecycle
+* Route Protection
+* Form Validation
+* Error Handling
+* Security Requirements
+* Functional Requirements (FR-100 series)
+* Business Rules
+* Acceptance Criteria
+* Edge Cases
+* User Flows
+* Sequence Diagrams
+
+It will serve as the complete functional specification for secure access to the administration panel.

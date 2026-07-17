@@ -1,0 +1,848 @@
+# Functional Requirements Specification (FRS)
+
+# Chapter 4 — Admin Dashboard Module
+
+**Version:** 1.0
+
+---
+
+# 4.1 Chapter Purpose
+
+This chapter defines the functional behavior of the **Administrator Dashboard**, which serves as the central control panel for managing the Designer Portfolio Platform.
+
+The dashboard provides administrators with an overview of platform activity, quick access to management modules, recent updates, and important notifications.
+
+The dashboard shall prioritize **clarity, efficiency, and productivity**, enabling administrators to perform common tasks with minimal navigation.
+
+---
+
+# 4.2 Module Overview
+
+## Module Name
+
+Administrator Dashboard
+
+## Primary Objective
+
+Provide administrators with a centralized interface for:
+
+* Monitoring portfolio activity
+* Managing website content
+* Viewing system statistics
+* Accessing frequently used modules
+* Reviewing recent events
+* Receiving important notifications
+
+---
+
+# 4.3 Module Entry Conditions
+
+The dashboard shall only be accessible when:
+
+* User is authenticated.
+* User has Administrator privileges.
+* Session is valid.
+* Middleware authorization succeeds.
+
+Otherwise, users shall be redirected to the Login page.
+
+---
+
+# 4.4 Dashboard Layout
+
+The dashboard shall consist of the following sections:
+
+```text id="2k0dvy"
+Dashboard Layout
+
+├── Header
+│
+├── Sidebar Navigation
+│
+├── Page Header
+│
+├── Statistics Cards
+│
+├── Quick Actions
+│
+├── Recent Activity
+│
+├── Latest Contact Messages
+│
+├── Draft Content
+│
+├── Portfolio Overview
+│
+├── Analytics Snapshot
+│
+├── Notifications
+│
+└── Footer
+```
+
+---
+
+# 4.5 Dashboard Header
+
+The header shall include:
+
+* Brand Logo
+* Page Title
+* Global Search
+* Notification Icon
+* User Avatar
+* Profile Menu
+* Logout Button
+
+---
+
+## Functional Requirements
+
+### FR-200
+
+The header shall remain fixed while scrolling.
+
+Priority
+
+High
+
+---
+
+### FR-201
+
+The page title shall dynamically reflect the active module.
+
+Examples:
+
+Dashboard
+
+Portfolio
+
+Services
+
+Blog
+
+Settings
+
+---
+
+### FR-202
+
+The administrator avatar shall open the Profile Menu.
+
+Profile Menu includes:
+
+My Profile (Future)
+
+Account Settings (Future)
+
+Logout
+
+---
+
+# 4.6 Sidebar Navigation
+
+The sidebar shall provide access to all administration modules.
+
+Required Items
+
+Dashboard
+
+Portfolio
+
+Categories
+
+Services
+
+Testimonials
+
+Resume
+
+Blog
+
+Media Library
+
+Messages
+
+SEO
+
+Analytics
+
+Settings
+
+Logout
+
+---
+
+### Sidebar Behavior
+
+Desktop
+
+Expanded
+
+Tablet
+
+Collapsible
+
+Mobile
+
+Slide-out Drawer
+
+---
+
+### FR-203
+
+The active navigation item shall always be highlighted.
+
+---
+
+### FR-204
+
+Collapsed sidebar shall display icons with tooltips.
+
+---
+
+### FR-205
+
+Sidebar state shall persist across sessions.
+
+(Optional)
+
+---
+
+# 4.7 Statistics Cards
+
+The dashboard shall display summary cards.
+
+Required Cards
+
+Total Projects
+
+Published Projects
+
+Draft Projects
+
+Services
+
+Testimonials
+
+Blog Posts
+
+Unread Messages
+
+Media Assets
+
+---
+
+Each card shall display:
+
+* Icon
+* Metric
+* Label
+* Trend Indicator (future)
+* Quick Action
+
+Example
+
+```text id="z9pq0r"
+Projects
+
+24
+
++2 This Month
+```
+
+---
+
+### FR-206
+
+Statistics shall refresh automatically after content changes.
+
+---
+
+### FR-207
+
+Clicking a statistics card shall navigate to its respective module.
+
+---
+
+# 4.8 Quick Actions
+
+Quick Actions provide shortcuts.
+
+Required Actions
+
+New Project
+
+Upload Media
+
+New Blog
+
+Add Service
+
+Add Testimonial
+
+Upload Resume
+
+View Website
+
+---
+
+### FR-208
+
+Quick Actions shall always be visible without scrolling on desktop.
+
+---
+
+### FR-209
+
+Each Quick Action shall launch the appropriate workflow.
+
+---
+
+# 4.9 Recent Activity Feed
+
+The dashboard shall display recent administrator actions.
+
+Activities include:
+
+Project Created
+
+Project Updated
+
+Project Deleted
+
+Blog Published
+
+Service Updated
+
+Resume Uploaded
+
+SEO Updated
+
+Media Uploaded
+
+---
+
+Each activity shall include:
+
+Icon
+
+Action
+
+Affected Item
+
+Timestamp
+
+Administrator
+
+---
+
+### Example
+
+```text id="8hpk4j"
+Project Updated
+
+Brand Identity Case Study
+
+2 minutes ago
+```
+
+---
+
+### FR-210
+
+Newest activities shall appear first.
+
+---
+
+### FR-211
+
+Activities shall update after successful operations.
+
+---
+
+# 4.10 Recent Contact Messages
+
+Display latest inquiries.
+
+Each message card shall include:
+
+Sender Name
+
+Email
+
+Subject
+
+Received Date
+
+Status
+
+Preview
+
+Unread Indicator
+
+---
+
+### FR-212
+
+Unread messages shall appear before read messages.
+
+---
+
+### FR-213
+
+Clicking a message shall open Message Details.
+
+---
+
+# 4.11 Draft Content
+
+The dashboard shall display unpublished content.
+
+Includes:
+
+Projects
+
+Blog Posts
+
+Services (optional)
+
+---
+
+Each item includes:
+
+Title
+
+Type
+
+Last Updated
+
+Quick Edit
+
+Publish
+
+Delete
+
+---
+
+### FR-214
+
+Drafts shall be sorted by most recently modified.
+
+---
+
+# 4.12 Portfolio Overview
+
+Displays portfolio metrics.
+
+Metrics
+
+Projects by Category
+
+Featured Projects
+
+Published Projects
+
+Draft Projects
+
+Newest Project
+
+Most Viewed Project
+
+(Future)
+
+---
+
+### Visualization
+
+Bar Chart
+
+Pie Chart
+
+Cards
+
+---
+
+# 4.13 Analytics Snapshot
+
+The dashboard shall summarize analytics.
+
+Metrics
+
+Visitors Today
+
+Visitors This Week
+
+Visitors This Month
+
+Top Project
+
+Top Page
+
+Downloads
+
+Contact Conversions
+
+---
+
+Analytics providers
+
+Google Analytics
+
+Microsoft Clarity
+
+---
+
+### FR-215
+
+If analytics are unavailable, display:
+
+"Analytics data is currently unavailable."
+
+---
+
+# 4.14 Notifications
+
+Notification Types
+
+Information
+
+Success
+
+Warning
+
+Error
+
+---
+
+Examples
+
+Backup Completed
+
+New Contact Inquiry
+
+Resume Uploaded
+
+Analytics Connected
+
+System Update Available
+
+---
+
+Each notification includes
+
+Icon
+
+Title
+
+Description
+
+Timestamp
+
+Read Status
+
+---
+
+### FR-216
+
+Unread notifications shall display badge count.
+
+---
+
+### FR-217
+
+Administrator may mark notifications as read.
+
+(Future)
+
+---
+
+# 4.15 Global Search
+
+The dashboard shall include universal search.
+
+Searchable
+
+Projects
+
+Services
+
+Testimonials
+
+Blog
+
+Media
+
+Messages
+
+Settings
+
+---
+
+### FR-218
+
+Search shall support partial matching.
+
+---
+
+### FR-219
+
+Search results shall appear while typing.
+
+(Optional)
+
+---
+
+# 4.16 Dashboard Widgets
+
+Widgets shall be modular.
+
+Administrator may customize in future.
+
+Initial Widgets
+
+Statistics
+
+Quick Actions
+
+Recent Activity
+
+Messages
+
+Analytics
+
+Drafts
+
+Notifications
+
+---
+
+# 4.17 Responsive Behaviour
+
+Desktop
+
+Multi-column grid.
+
+Tablet
+
+Two-column layout.
+
+Mobile
+
+Single-column stack.
+
+Sidebar becomes drawer.
+
+Cards become full width.
+
+---
+
+# 4.18 Loading Behaviour
+
+During loading:
+
+Display skeletons.
+
+Statistics
+
+Cards
+
+Activity Feed
+
+Messages
+
+Charts
+
+Buttons remain disabled until data loads.
+
+---
+
+# 4.19 Empty States
+
+Examples
+
+No Activities
+
+"No recent activity."
+
+No Messages
+
+"No contact messages yet."
+
+No Drafts
+
+"No draft content."
+
+No Notifications
+
+"You're all caught up."
+
+---
+
+# 4.20 Error Handling
+
+Dashboard shall handle:
+
+Failed statistics loading
+
+Analytics unavailable
+
+Network timeout
+
+Permission denied
+
+Unexpected server errors
+
+Errors shall not block unrelated widgets where possible.
+
+---
+
+# 4.21 Functional Requirements
+
+### FR-220
+
+Dashboard shall load within performance targets.
+
+---
+
+### FR-221
+
+Widgets shall load independently to prevent one failure from blocking the entire dashboard.
+
+---
+
+### FR-222
+
+Administrator shall never lose navigation due to widget errors.
+
+---
+
+### FR-223
+
+Dashboard shall automatically reflect changes after CRUD operations without requiring a full page reload.
+
+---
+
+### FR-224
+
+Statistics shall be calculated from the latest database state.
+
+---
+
+### FR-225
+
+Dashboard shall support future widget customization.
+
+---
+
+# 4.22 Business Rules
+
+* Dashboard is available only to authenticated administrators.
+* Statistics must always represent current data.
+* Deleted records shall no longer contribute to statistics.
+* Draft content shall never be counted as published.
+* Widgets must remain independent.
+* Dashboard shall degrade gracefully if external analytics services are unavailable.
+* All timestamps shall respect the administrator's configured timezone (future enhancement).
+
+---
+
+# 4.23 Performance Requirements
+
+Dashboard initial load:
+
+< 2 seconds
+
+Widget rendering:
+
+< 500 ms after data availability
+
+Search results:
+
+< 300 ms
+
+Statistics refresh:
+
+< 1 second after successful CRUD operation
+
+---
+
+# 4.24 Accessibility Requirements
+
+The dashboard shall:
+
+* Support keyboard-only navigation.
+* Include visible focus indicators.
+* Provide ARIA labels for interactive controls.
+* Ensure charts have accessible text alternatives.
+* Maintain sufficient color contrast.
+* Avoid relying solely on color to convey status.
+
+---
+
+# 4.25 Audit Logging
+
+The system shall log:
+
+* Dashboard login time
+* Dashboard logout time
+* Widget interactions (future)
+* Search queries (optional)
+* Quick Action usage (optional)
+* Navigation between modules (optional)
+
+---
+
+# 4.26 Edge Cases
+
+The dashboard shall correctly handle:
+
+* Zero projects in the database.
+* First-time setup with no content.
+* Analytics provider disconnected.
+* Empty media library.
+* Administrator refreshing during data loading.
+* Simultaneous content updates from multiple sessions (future).
+* Expired session while dashboard is open.
+
+---
+
+# 4.27 Acceptance Criteria
+
+The Dashboard Module shall be considered complete when:
+
+* Only authenticated administrators can access it.
+* All widgets display accurate information.
+* Navigation works across all modules.
+* Quick Actions launch their intended workflows.
+* Recent Activity reflects system changes.
+* Dashboard adapts correctly across desktop, tablet, and mobile devices.
+* Loading, empty, and error states are implemented consistently.
+* Accessibility and performance targets are met.
+
+---
+
+# 4.28 Traceability Matrix
+
+| Requirement   | Component                    |
+| ------------- | ---------------------------- |
+| FR-200–FR-202 | Header                       |
+| FR-203–FR-205 | Sidebar Navigation           |
+| FR-206–FR-207 | Statistics Cards             |
+| FR-208–FR-209 | Quick Actions                |
+| FR-210–FR-211 | Recent Activity              |
+| FR-212–FR-213 | Contact Messages Widget      |
+| FR-214        | Draft Content Widget         |
+| FR-215        | Analytics Snapshot           |
+| FR-216–FR-217 | Notifications                |
+| FR-218–FR-219 | Global Search                |
+| FR-220–FR-225 | Dashboard Core Functionality |
+
+---
+
+# Chapter 4 Summary
+
+This chapter defines the Administrator Dashboard as the operational hub of the platform. It specifies the layout, navigation, widgets, performance expectations, accessibility requirements, business rules, and functional behaviors needed to provide administrators with a productive and informative content management experience.
+
+---
