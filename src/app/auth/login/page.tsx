@@ -11,15 +11,16 @@ function LoginForm() {
   const searchParams = useSearchParams();
   const redirect = searchParams.get('redirect') || '/admin';
 
-  const demoEmail = process.env.NEXT_PUBLIC_ADMIN_EMAIL || process.env.ADMIN_EMAIL || 'admin@portfolio.dev';
-  const demoPassword = process.env.NEXT_PUBLIC_ADMIN_PASSWORD || process.env.ADMIN_PASSWORD || 'Portfolio2026!';
-  const allowDemoAuth = process.env.NODE_ENV !== 'production' || process.env.NEXT_PUBLIC_ENABLE_DEMO_AUTH === 'true';
-
-  const [email, setEmail] = useState(demoEmail);
-  const [password, setPassword] = useState(allowDemoAuth ? demoPassword : '');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [isMounted, setIsMounted] = useState(false);
+
+  React.useEffect(() => {
+    setIsMounted(true);
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -32,15 +33,6 @@ function LoginForm() {
     });
 
     if (signInError) {
-      const isDemoCredentials = allowDemoAuth && email.trim().toLowerCase() === demoEmail.toLowerCase() && password === demoPassword;
-      if (isDemoCredentials) {
-        document.cookie = `portfolio_admin_session=demo-auth; path=/; max-age=86400; SameSite=Lax`;
-        router.push(redirect);
-        router.refresh();
-        setIsLoading(false);
-        return;
-      }
-
       setError(signInError.message || 'Invalid email or password.');
       setIsLoading(false);
       return;
@@ -67,94 +59,96 @@ function LoginForm() {
       </div>
 
       {/* Card */}
-      <div className="bg-card border border-border rounded-card p-8 shadow-lg">
-        <form onSubmit={handleSubmit} className="space-y-5" suppressHydrationWarning>
-          {/* Email */}
-          <div className="space-y-1.5" suppressHydrationWarning>
-            <label htmlFor="email" className="text-sm font-medium text-foreground">
-              Email address
-            </label>
-            <div className="relative">
-              <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-              <input
-                id="email"
-                type="email"
-                autoComplete="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="admin@example.com"
-                className="w-full h-11 pl-10 pr-3 rounded-btn border border-border bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring transition-shadow text-sm"
-              />
-            </div>
+      <div className="bg-card border border-border rounded-card p-8 shadow-lg min-h-[300px]">
+        {!isMounted ? (
+          <div className="w-full h-full flex flex-col items-center justify-center space-y-4">
+            <Loader2 className="w-8 h-8 animate-spin text-muted-foreground/50" />
+            <p className="text-sm text-muted-foreground">Loading secure form...</p>
           </div>
+        ) : (
+          <form onSubmit={handleSubmit} className="space-y-5">
+            {/* Email */}
+            <div className="space-y-1.5">
+              <label htmlFor="email" className="text-sm font-medium text-foreground">
+                Email address
+              </label>
+              <div className="relative">
+                <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                <input
+                  id="email"
+                  type="email"
+                  autoComplete="off"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="Enter your email"
+                  className="w-full h-11 pl-10 pr-3 rounded-btn border border-border bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring transition-shadow text-sm"
+                />
+              </div>
+            </div>
 
-          {/* Password */}
-          <div className="space-y-1.5" suppressHydrationWarning>
-            <label htmlFor="password" className="text-sm font-medium text-foreground">
-              Password
-            </label>
-            <div className="relative">
-              <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-              <input
-                id="password"
-                type={showPassword ? 'text' : 'password'}
-                autoComplete="current-password"
-                required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="••••••••"
-                className="w-full h-11 pl-10 pr-10 rounded-btn border border-border bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring transition-shadow text-sm"
-              />
-              <button
-                type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
-                aria-label={showPassword ? 'Hide password' : 'Show password'}
+            {/* Password */}
+            <div className="space-y-1.5">
+              <label htmlFor="password" className="text-sm font-medium text-foreground">
+                Password
+              </label>
+              <div className="relative">
+                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                <input
+                  id="password"
+                  type={showPassword ? 'text' : 'password'}
+                  autoComplete="off"
+                  required
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Enter your password"
+                  className="w-full h-11 pl-10 pr-10 rounded-btn border border-border bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring transition-shadow text-sm"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                >
+                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                </button>
+              </div>
+            </div>
+
+            {/* Error message */}
+            {error && (
+              <motion.p
+                initial={{ opacity: 0, y: -4 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="text-destructive text-sm bg-destructive/10 border border-destructive/20 rounded-btn px-3 py-2"
               >
-                {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-              </button>
-            </div>
-          </div>
-
-          {/* Error message */}
-          {error && (
-            <motion.p
-              initial={{ opacity: 0, y: -4 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="text-destructive text-sm bg-destructive/10 border border-destructive/20 rounded-btn px-3 py-2"
-            >
-              {error}
-            </motion.p>
-          )}
-
-          {/* Submit */}
-          <motion.button
-            type="submit"
-            disabled={isLoading}
-            whileTap={{ scale: 0.98 }}
-            className="w-full h-11 bg-primary text-primary-foreground font-display font-medium rounded-btn hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-ring transition-colors flex items-center justify-center gap-2 disabled:opacity-60 disabled:pointer-events-none"
-          >
-            {isLoading ? (
-              <>
-                <Loader2 className="w-4 h-4 animate-spin" />
-                Signing in…
-              </>
-            ) : (
-              'Sign in'
+                {error}
+              </motion.p>
             )}
-          </motion.button>
-        </form>
+
+            {/* Submit */}
+            <motion.button
+              type="submit"
+              disabled={isLoading}
+              whileTap={{ scale: 0.98 }}
+              className="w-full h-11 bg-primary text-primary-foreground font-display font-medium rounded-btn hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-ring transition-colors flex items-center justify-center gap-2 disabled:opacity-60 disabled:pointer-events-none"
+            >
+              {isLoading ? (
+                <>
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                  Signing in…
+                </>
+              ) : (
+                'Sign in'
+              )}
+            </motion.button>
+          </form>
+        )}
       </div>
 
       <p className="text-center text-xs text-muted-foreground mt-6">
         Protected admin area — unauthorized access is prohibited.
       </p>
-      {allowDemoAuth && (
-        <p className="text-center text-xs text-muted-foreground/80 mt-3">
-          Demo access: {demoEmail} / {demoPassword}
-        </p>
-      )}
     </motion.div>
   );
 }
