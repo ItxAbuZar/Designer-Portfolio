@@ -1,6 +1,8 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 import { supabaseAdmin } from '@/lib/supabase/admin';
+
+export const dynamic = 'force-dynamic';
 import { testSmtpConnection } from '@/lib/email/mailer';
 
 export async function POST(req: NextRequest) {

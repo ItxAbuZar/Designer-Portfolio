@@ -1,6 +1,8 @@
 import { NextResponse } from 'next/server';
 import { supabaseAdmin } from '@/lib/supabase/admin';
 
+export const dynamic = 'force-dynamic';
+
 // ---------------------------------------------------------------------------
 // Helper: guard against unconfigured Supabase (e.g. during local dev without .env)
 // ---------------------------------------------------------------------------
