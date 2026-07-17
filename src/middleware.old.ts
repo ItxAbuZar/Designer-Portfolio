@@ -2,12 +2,8 @@ import { createServerClient } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
 
 export async function middleware(request: NextRequest) {
-  // Create an unmodified response
-  let supabaseResponse = NextResponse.next({
-    request: {
-      headers: request.headers,
-    },
-  });
+  // Create base response for Edge runtime
+  let supabaseResponse = NextResponse.next();
 
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
   const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
@@ -21,13 +17,11 @@ export async function middleware(request: NextRequest) {
           return request.cookies.getAll();
         },
         setAll(cookiesToSet) {
-          // Update the request cookies
-          cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
-          
-          // Re-create the response so it carries the updated request cookies
-          supabaseResponse = NextResponse.next({
-            request,
-          });
+          // Edge middleware cannot modify request cookies directly.
+          // Instead, we will set cookies on the response.
+          // No need to update the request object here.
+          // Re-create the response is unnecessary; we'll use the existing response.
+        
 
           // Set the cookies on the response so they apply to the browser
           cookiesToSet.forEach(({ name, value, options }) =>
@@ -57,6 +51,7 @@ export async function middleware(request: NextRequest) {
   return supabaseResponse;
 }
 
+export const runtime = 'experimental-edge';
 export const config = {
   matcher: ['/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)'],
 };
