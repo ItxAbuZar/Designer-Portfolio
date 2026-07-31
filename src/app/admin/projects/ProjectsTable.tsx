@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { format } from 'date-fns';
 import { Pencil, Eye, Copy, Trash2, Star } from 'lucide-react';
@@ -33,6 +33,10 @@ export function ProjectsTable({ projects: initial }: { projects: Project[] }) {
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [isDeleting, setIsDeleting] = useState(false);
   const router = useRouter();
+
+  useEffect(() => {
+    setProjects(initial);
+  }, [initial]);
 
   const handleDelete = async () => {
     if (!deletingId) return;

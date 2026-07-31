@@ -10,6 +10,7 @@ export async function POST(req: Request) {
     const { data, error } = await supabaseAdmin.from('projects').insert(payload).select().single();
     if (error) return NextResponse.json({ error: error.message || String(error) }, { status: 400 });
 
+    revalidatePath('/admin/projects');
     revalidatePath('/portfolio');
     revalidatePath('/');
 
@@ -27,6 +28,7 @@ export async function PUT(req: Request) {
     const { data, error } = await supabaseAdmin.from('projects').update(payload).eq('id', id).select().single();
     if (error) return NextResponse.json({ error: error.message || String(error) }, { status: 400 });
 
+    revalidatePath('/admin/projects');
     revalidatePath('/portfolio');
     revalidatePath('/');
 
@@ -44,6 +46,7 @@ export async function DELETE(req: Request) {
     const { error } = await supabaseAdmin.from('projects').delete().eq('id', id);
     if (error) return NextResponse.json({ error: error.message || String(error) }, { status: 400 });
 
+    revalidatePath('/admin/projects');
     revalidatePath('/portfolio');
     revalidatePath('/');
 

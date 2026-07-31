@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { format } from 'date-fns';
 import { Pencil, Trash2, Star } from 'lucide-react';
@@ -34,6 +34,10 @@ export function TestimonialsTable({ testimonials: initial }: { testimonials: Tes
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [isDeleting, setIsDeleting] = useState(false);
   const router = useRouter();
+
+  useEffect(() => {
+    setTestimonials(initial);
+  }, [initial]);
 
   const handleDelete = async () => {
     if (!deletingId) return;

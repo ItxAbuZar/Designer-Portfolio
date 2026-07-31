@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Edit, Trash2, Eye, Plus, Search } from 'lucide-react';
 import { deleteBlogPost } from '@/app/admin/blog/actions';
@@ -22,6 +22,10 @@ export function BlogListTable({ initialPosts }: { initialPosts: PostItem[] }) {
   const [search, setSearch] = useState('');
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    setPosts(initialPosts);
+  }, [initialPosts]);
 
   // Filter posts based on search input
   const filteredPosts = posts.filter(

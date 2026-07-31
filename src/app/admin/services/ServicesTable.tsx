@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { format } from 'date-fns';
 import { Pencil, Trash2, Star, Eye, EyeOff } from 'lucide-react';
@@ -23,6 +23,10 @@ export function ServicesTable({ services: initial }: { services: Service[] }) {
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [isDeleting, setIsDeleting] = useState(false);
   const router = useRouter();
+
+  useEffect(() => {
+    setServices(initial);
+  }, [initial]);
 
   const handleDelete = async () => {
     if (!deletingId) return;

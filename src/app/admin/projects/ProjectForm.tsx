@@ -32,7 +32,7 @@ interface ProjectFormData {
 
 const defaultData: ProjectFormData = {
   title: '', slug: '', short_description: '', description: '', category: '',
-  status: 'draft', is_featured: false, client_name: '', client_industry: '',
+  status: 'published', is_featured: false, client_name: '', client_industry: '',
   project_year: '', duration: '', challenge: '', process: '', solution: '', outcome: '',
   cover_image_url: '', seo_title: '', seo_description: '',
 };
