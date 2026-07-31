@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { supabaseAdmin } from '@/lib/supabase/admin';
+import { revalidatePath } from 'next/cache';
 
 export const dynamic = 'force-dynamic';
 
@@ -8,6 +9,10 @@ export async function POST(req: Request) {
     const payload = await req.json();
     const { data, error } = await supabaseAdmin.from('testimonials').insert(payload).select().single();
     if (error) return NextResponse.json({ error: (error as any).message || String(error) }, { status: 400 });
+
+    revalidatePath('/testimonials');
+    revalidatePath('/');
+
     return NextResponse.json({ data });
   } catch (err: any) {
     return NextResponse.json({ error: err.message || String(err) }, { status: 500 });
@@ -20,6 +25,10 @@ export async function PUT(req: Request) {
     if (!id) return NextResponse.json({ error: 'Missing id' }, { status: 400 });
     const { data, error } = await supabaseAdmin.from('testimonials').update(payload).eq('id', id).select().single();
     if (error) return NextResponse.json({ error: (error as any).message || String(error) }, { status: 400 });
+
+    revalidatePath('/testimonials');
+    revalidatePath('/');
+
     return NextResponse.json({ data });
   } catch (err: any) {
     return NextResponse.json({ error: err.message || String(err) }, { status: 500 });
@@ -32,6 +41,10 @@ export async function DELETE(req: Request) {
     if (!id) return NextResponse.json({ error: 'Missing id' }, { status: 400 });
     const { error } = await supabaseAdmin.from('testimonials').delete().eq('id', id);
     if (error) return NextResponse.json({ error: (error as any).message || String(error) }, { status: 400 });
+
+    revalidatePath('/testimonials');
+    revalidatePath('/');
+
     return NextResponse.json({ success: true });
   } catch (err: any) {
     return NextResponse.json({ error: err.message || String(err) }, { status: 500 });

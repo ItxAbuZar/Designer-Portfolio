@@ -6,6 +6,9 @@ export const metadata: Metadata = {
   description: 'Professional design services tailored to your brand.',
 };
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 export default async function ServicesPage() {
   const services = await getPublishedServices(6);
 

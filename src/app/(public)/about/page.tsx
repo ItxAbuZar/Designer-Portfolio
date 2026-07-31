@@ -13,6 +13,9 @@ export const metadata: Metadata = {
   description: 'Learn about my background, design philosophy, skills, and what drives my creative work.',
 };
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 export default async function AboutPage() {
   const [aboutContent, work, skills, software] = await Promise.all([
     getAboutContent(),

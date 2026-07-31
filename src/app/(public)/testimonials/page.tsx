@@ -7,6 +7,9 @@ export const metadata: Metadata = {
   description: 'What clients say about working with me — real feedback from real projects.',
 };
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 const allTestimonials = [
   {
     id: 't1',

@@ -13,6 +13,9 @@ export const metadata: Metadata = {
   description: 'My professional journey — work history, education, certifications, and design skills.',
 };
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 export default async function ExperiencePage() {
   const [workHistory, education, certifications, skills, software] = await Promise.all([
     getWorkExperiences(),

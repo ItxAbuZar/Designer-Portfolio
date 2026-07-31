@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { supabaseAdmin } from '@/lib/supabase/admin';
+import { revalidatePath } from 'next/cache';
 
 export const dynamic = 'force-dynamic';
 
@@ -68,6 +69,9 @@ export async function POST(req: Request) {
     const { data, error } = await supabaseAdmin.from(table).insert(payload).select().single();
     if (error) return NextResponse.json({ error: error.message }, { status: 400 });
 
+    revalidatePath('/experience');
+    revalidatePath('/about');
+
     return NextResponse.json({ data });
   } catch (err: any) {
     return NextResponse.json({ error: err.message || String(err) }, { status: 500 });
@@ -85,6 +89,9 @@ export async function PUT(req: Request) {
     const { data, error } = await supabaseAdmin.from(table).update(payload).eq('id', id).select().single();
     if (error) return NextResponse.json({ error: error.message }, { status: 400 });
 
+    revalidatePath('/experience');
+    revalidatePath('/about');
+
     return NextResponse.json({ data });
   } catch (err: any) {
     return NextResponse.json({ error: err.message || String(err) }, { status: 500 });
@@ -101,6 +108,9 @@ export async function DELETE(req: Request) {
 
     const { error } = await supabaseAdmin.from(table).delete().eq('id', id);
     if (error) return NextResponse.json({ error: error.message }, { status: 400 });
+
+    revalidatePath('/experience');
+    revalidatePath('/about');
 
     return NextResponse.json({ success: true });
   } catch (err: any) {

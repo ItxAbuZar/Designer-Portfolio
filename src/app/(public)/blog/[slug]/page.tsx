@@ -10,6 +10,9 @@ interface Props {
   params: Promise<{ slug: string }>;
 }
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const params = await props.params;
   const post = await getBlogPostBySlug(params.slug);
