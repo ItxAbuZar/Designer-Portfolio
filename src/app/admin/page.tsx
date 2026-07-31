@@ -12,6 +12,9 @@ import Link from 'next/link';
 
 export const metadata: Metadata = { title: 'Dashboard' };
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 async function getDashboardStats() {
   const [
     { count: projectCount },

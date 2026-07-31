@@ -23,8 +23,12 @@ interface ServiceFormData {
 
 const defaultData: ServiceFormData = {
   title: '', slug: '', description: '',
-  status: 'draft', is_featured: false, icon: 'Wand2',
+  status: 'published', is_featured: false, icon: 'Sparkles',
 };
+
+const PRESET_ICONS = [
+  'Sparkles', 'Wand2', 'Layout', 'Palette', 'Briefcase', 'Layers', 'Compass', 'Code2', 'Smartphone', 'Box', 'PenTool', 'Monitor',
+];
 
 export function ServiceForm({ initial, serviceId, initialFaqs = [] }: { initial?: Partial<ServiceFormData>; serviceId?: string; initialFaqs?: FAQ[] }) {
   const router = useRouter();
@@ -112,9 +116,25 @@ export function ServiceForm({ initial, serviceId, initialFaqs = [] }: { initial?
           <Field label="Full Description">
             <textarea name="description" value={data.description} onChange={handleChange} rows={4} className={`${inputClass} resize-none min-h-[100px]`} />
           </Field>
-          <Field label="Icon Name (Lucide)">
-            <input name="icon" value={data.icon} onChange={handleChange} className={inputClass} placeholder="e.g. Layout, PenTool, Wand2" />
-            <p className="text-xs text-muted-foreground mt-1">Check <a href="https://lucide.dev" target="_blank" className="underline">lucide.dev</a> for icon names.</p>
+          <Field label="Icon Name (Lucide Icon)">
+            <input name="icon" value={data.icon} onChange={handleChange} className={inputClass} placeholder="e.g. Layout, Palette, Sparkles, Wand2" />
+            <div className="flex flex-wrap gap-2 pt-2">
+              <span className="text-xs text-muted-foreground self-center mr-1">Quick Select:</span>
+              {PRESET_ICONS.map((ic) => (
+                <button
+                  key={ic}
+                  type="button"
+                  onClick={() => setData((p) => ({ ...p, icon: ic }))}
+                  className={`px-2.5 py-1 text-xs rounded-btn border transition-colors ${
+                    data.icon === ic
+                      ? 'bg-accent text-white border-accent font-bold'
+                      : 'bg-secondary text-muted-foreground border-border hover:text-foreground'
+                  }`}
+                >
+                  {ic}
+                </button>
+              ))}
+            </div>
           </Field>
         </Section>
 

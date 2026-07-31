@@ -6,6 +6,9 @@ import { ServicesTable } from './ServicesTable';
 
 export const metadata: Metadata = { title: 'Services' };
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 export default async function ServicesPage() {
   const { data: services } = await supabaseAdmin
     .from('services')

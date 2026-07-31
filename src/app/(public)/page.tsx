@@ -9,6 +9,7 @@ import {
   getActiveResume,
 } from '@/lib/content';
 import { HeroSection } from '@/components/layout/HeroSection';
+import { ServiceIcon } from '@/components/shared/ServiceIcon';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -82,13 +83,19 @@ export default async function HomePage() {
             {services.map((service) => (
               <div
                 key={service.id}
-                className="p-8 bg-card border border-border rounded-card hover:-translate-y-1 hover:shadow-md transition-all duration-300"
+                className="group relative p-8 bg-card border border-border rounded-card hover:-translate-y-1.5 hover:shadow-lg hover:border-accent/40 transition-all duration-300 overflow-hidden flex flex-col justify-between"
               >
-                <div className="w-12 h-12 rounded-btn bg-accent/10 flex items-center justify-center mb-6">
-                  <span className="text-accent text-lg">{service.icon || '✦'}</span>
+                <div>
+                  <div className="w-12 h-12 rounded-btn bg-accent/10 flex items-center justify-center mb-6 flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
+                    <ServiceIcon iconName={service.icon} className="w-6 h-6 text-accent" />
+                  </div>
+                  <h3 className="text-xl font-display font-bold text-foreground mb-3 leading-snug break-words group-hover:text-accent transition-colors">
+                    {service.title}
+                  </h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed break-words">
+                    {service.description}
+                  </p>
                 </div>
-                <h3 className="text-lg font-display font-semibold text-foreground mb-2">{service.title}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">{service.description}</p>
               </div>
             ))}
           </div>

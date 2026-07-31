@@ -8,6 +8,9 @@ export const metadata: Metadata = {
   title: 'Manage Blog Posts',
 };
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 export default async function AdminBlogPage() {
   // Query posts with categories
   const { data: dbPosts, error } = await supabaseAdmin

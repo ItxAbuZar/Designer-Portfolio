@@ -6,6 +6,9 @@ import { TestimonialsTable } from './TestimonialsTable';
 
 export const metadata: Metadata = { title: 'Testimonials' };
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 export default async function TestimonialsPage() {
   const { data: testimonials } = await supabaseAdmin
     .from('testimonials')
