@@ -11,6 +11,7 @@ interface Slide {
   title: string;
   subtitle: string;
   is_active: boolean;
+  opacity?: number;
 }
 
 interface PersonImage {
@@ -88,7 +89,11 @@ export function HeroSection({
             <motion.div
               key={currentSlide.id}
               initial={{ opacity: 0, scale: 1.05 }}
-              animate={{ opacity: .7, scale: 1, transition: { duration: 1.2, ease: 'easeOut' } }}
+              animate={{
+                opacity: (currentSlide.opacity !== undefined ? currentSlide.opacity : 70) / 100,
+                scale: 1,
+                transition: { duration: 1.2, ease: 'easeOut' },
+              }}
               exit={{ opacity: 0, scale: 0.98, transition: { duration: 0.8 } }}
               className="absolute inset-0"
             >

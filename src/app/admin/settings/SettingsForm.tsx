@@ -12,6 +12,7 @@ interface Slide {
   title: string;
   subtitle: string;
   is_active: boolean;
+  opacity?: number;
 }
 
 interface PersonImage {
@@ -125,6 +126,7 @@ export function SettingsForm({
       title: '',
       subtitle: '',
       is_active: true,
+      opacity: 70,
     };
     setCarousel(prev => [...prev, newSlide]);
   };
@@ -220,9 +222,14 @@ export function SettingsForm({
                     <div className="space-y-2">
                       <label className="block text-xs font-medium text-muted-foreground">Slide Image</label>
                       {slide.image_url ? (
-                        <div className="relative aspect-[4/3] rounded-btn overflow-hidden border border-border">
+                        <div className="relative aspect-[4/3] rounded-btn overflow-hidden border border-border bg-black/20">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img src={slide.image_url} alt="Slide Preview" className="w-full h-full object-cover" />
+                          <img
+                            src={slide.image_url}
+                            alt="Slide Preview"
+                            className="w-full h-full object-cover"
+                            style={{ opacity: (slide.opacity ?? 70) / 100 }}
+                          />
                           {uploadingSlideId === slide.id ? (
                             <div className="absolute inset-0 bg-black/60 flex flex-col items-center justify-center text-white text-[10px] font-semibold">
                               <Loader2 className="w-4 h-4 animate-spin text-white mb-1" />
@@ -279,7 +286,7 @@ export function SettingsForm({
                         </Field>
                       </div>
 
-                      <div className="flex items-center justify-between pt-1">
+                      <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-border/50">
                         <div className="flex items-center gap-2">
                           <input
                             type="checkbox"
@@ -288,9 +295,25 @@ export function SettingsForm({
                             onChange={e => updateSlideField(slide.id, 'is_active', e.target.checked)}
                             className="w-4 h-4 rounded border-border accent-accent"
                           />
-                          <label htmlFor={`active-${slide.id}`} className="text-xs text-foreground font-medium select-none">
+                          <label htmlFor={`active-${slide.id}`} className="text-xs text-foreground font-medium select-none cursor-pointer">
                             Active (visible in carousel)
                           </label>
+                        </div>
+
+                        <div className="flex items-center gap-2 bg-background/60 px-3 py-1.5 rounded-btn border border-border">
+                          <label htmlFor={`opacity-${slide.id}`} className="text-xs font-semibold text-muted-foreground whitespace-nowrap">
+                            Opacity: <span className="text-accent font-bold">{slide.opacity ?? 70}%</span>
+                          </label>
+                          <input
+                            type="range"
+                            id={`opacity-${slide.id}`}
+                            min="10"
+                            max="100"
+                            step="5"
+                            value={slide.opacity ?? 70}
+                            onChange={e => updateSlideField(slide.id, 'opacity', Number(e.target.value))}
+                            className="w-24 h-1.5 bg-secondary rounded-lg appearance-none cursor-pointer accent-accent"
+                          />
                         </div>
                       </div>
                     </div>
