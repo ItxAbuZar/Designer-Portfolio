@@ -17,6 +17,7 @@ interface Slide {
 interface PersonImage {
   image_url: string;
   cut_style: 'polygon' | 'angled' | 'hexagon' | 'circle' | 'diamond' | 'squircleNotch' | 'squircle' | 'organicBlob' | 'smoothBadge';
+  location_badge?: string;
 }
 
 const CUT_STYLES = [
@@ -59,6 +60,7 @@ export function SettingsForm({
   const [personImage, setPersonImage] = useState<PersonImage>({
     image_url: initialPersonImage?.image_url || '',
     cut_style: initialPersonImage?.cut_style || 'polygon',
+    location_badge: initialPersonImage?.location_badge || 'Dubai, UAE',
   });
 
   const [isSaving, setIsSaving] = useState(false);
@@ -362,6 +364,16 @@ export function SettingsForm({
                     </button>
                   ))}
                 </div>
+              </Field>
+
+              <Field label="Location Badge Text (e.g. Dubai, UAE)">
+                <input
+                  type="text"
+                  value={personImage.location_badge || ''}
+                  onChange={(e) => setPersonImage((p) => ({ ...p, location_badge: e.target.value }))}
+                  className={inputClass}
+                  placeholder="Dubai, UAE"
+                />
               </Field>
             </div>
           </div>

@@ -16,6 +16,7 @@ interface Slide {
 interface PersonImage {
   image_url: string;
   cut_style: 'polygon' | 'angled' | 'hexagon' | 'circle' | 'diamond' | 'squircleNotch' | 'squircle' | 'organicBlob' | 'smoothBadge';
+  location_badge?: string;
 }
 
 const shapeStyles = {
@@ -276,7 +277,7 @@ export function HeroSection({
               className="absolute -bottom-4 -right-4 bg-primary text-primary-foreground p-3.5 rounded-card shadow-lg hidden sm:block pointer-events-none"
             >
               <p className="text-[10px] font-bold tracking-wider uppercase opacity-60">Located In</p>
-              <p className="text-xs font-bold mt-0.5">Dubai, UAE</p>
+              <p className="text-xs font-bold mt-0.5">{personImage?.location_badge || 'Dubai, UAE'}</p>
             </motion.div>
           </motion.div>
         </div>

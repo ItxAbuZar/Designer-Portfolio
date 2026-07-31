@@ -291,8 +291,8 @@ export async function getHeroPersonImage(): Promise<any> {
       .eq('key', 'hero_person_image')
       .maybeSingle()
   );
-  if (error || !data) return { image_url: '', cut_style: 'polygon' };
-  return data.value || { image_url: '', cut_style: 'polygon' };
+  if (error || !data) return { image_url: '', cut_style: 'polygon', location_badge: 'Dubai, UAE' };
+  return { location_badge: 'Dubai, UAE', ...(data.value || {}) };
 }
 
 // --- Blog CMS Types ---
@@ -767,5 +767,79 @@ export async function getSocialLinks() {
   if (error || !data) return fallback;
   return data;
 }
+
+export interface AboutValue {
+  label: string;
+  description: string;
+}
+
+export interface AboutStat {
+  value: string;
+  label: string;
+}
+
+export interface AboutPageContent {
+  title: string;
+  subtitle: string;
+  bio_secondary: string;
+  highlights: string[];
+  stats: AboutStat[];
+  mission: string;
+  vision: string;
+  values: AboutValue[];
+  interests: string[];
+}
+
+export const fallbackAboutContent: AboutPageContent = {
+  title: 'Designing brands that feel unmistakably premium.',
+  subtitle:
+    'I\'m a multidisciplinary designer focused on creating visual systems that connect strategy, storytelling, and execution. My work sits at the intersection of branding, packaging, and digital product design — built for founders and teams who understand that how you look shapes how you\'re perceived.',
+  bio_secondary:
+    'Over the past eight years I\'ve worked with early-stage startups, established agencies, and ambitious entrepreneurs across the UAE, UK, USA, and Pakistan. Each project starts with listening, not sketching.',
+  highlights: [
+    'Brand systems for startups and established teams',
+    'Packaging design that performs on shelf and online',
+    'High-conversion digital products and web experiences',
+    'Strategic design thinking, not just visual execution',
+  ],
+  stats: [
+    { value: '50+', label: 'Projects' },
+    { value: '5+', label: 'Years' },
+    { value: '30+', label: 'Clients' },
+  ],
+  mission:
+    'To help ambitious companies build visual identities that feel like they were inevitable — where every design decision traces back to a clear intention, and the result feels both effortless and powerful.',
+  vision:
+    'A world where small businesses and startups have access to the same quality of thinking and craft that traditionally only large companies with big budgets could afford.',
+  values: [
+    { label: 'Clarity over clutter', description: 'Every element must earn its place. If it doesn\'t communicate, it gets removed.' },
+    { label: 'Strategy-led storytelling', description: 'Design without strategy is decoration. I start every project by understanding the business goal.' },
+    { label: 'Refined execution', description: 'The gap between good and great lives in the details — type, spacing, rhythm, and polish.' },
+    { label: 'Fast communication', description: 'I treat clients as partners. You\'ll always know where we are, and you\'ll always hear from me promptly.' },
+  ],
+  interests: [
+    'Typography',
+    'Archival Photography',
+    'Brand History',
+    'Architecture',
+    'Film Scores',
+    'Packaging Archaeology',
+    'Minimal Living',
+  ],
+};
+
+export async function getAboutContent(): Promise<AboutPageContent> {
+  const { data, error } = await safeQuery<any>(async () =>
+    supabaseAdmin!
+      .from('site_settings')
+      .select('value')
+      .eq('key', 'about_page_content')
+      .maybeSingle()
+  );
+
+  if (error || !data || !data.value) return fallbackAboutContent;
+  return { ...fallbackAboutContent, ...data.value };
+}
+
 
 

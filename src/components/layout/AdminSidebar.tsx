@@ -33,6 +33,7 @@ const navItems = [
   { href: '/admin/testimonials', label: 'Testimonials', icon: Star },
   { href: '/admin/blog', label: 'Blog Posts', icon: BookOpen },
   { href: '/admin/experience', label: 'Experience', icon: Award },
+  { href: '/admin/about', label: 'About Page', icon: User },
   { href: '/admin/contact', label: 'Contact Form', icon: Sliders },
   { href: '/admin/social-links', label: 'Social Links', icon: Share2 },
   { href: '/admin/messages', label: 'Messages', icon: MessageSquare },
