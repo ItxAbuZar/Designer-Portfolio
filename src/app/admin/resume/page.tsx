@@ -5,6 +5,8 @@ import { motion } from 'framer-motion';
 import { Upload, FileText, Trash2, CheckCircle, Loader2, Star } from 'lucide-react';
 import { supabase } from '@/lib/supabase/client';
 import { format } from 'date-fns';
+import { useRouter } from 'next/navigation';
+import { ConfirmModal } from '@/components/admin/ConfirmModal';
 
 interface Resume {
   id: string;
@@ -20,6 +22,9 @@ export default function ResumePage() {
   const [resumes, setResumes] = useState<Resume[]>([]);
   const [isUploading, setIsUploading] = useState(false);
   const [uploadError, setUploadError] = useState<string | null>(null);
+  const [deleteTarget, setDeleteTarget] = useState<{ id: string; fileUrl: string } | null>(null);
+  const [isDeleting, setIsDeleting] = useState(false);
+  const router = useRouter();
 
   const loadResumes = async () => {
     const { data } = await supabase
@@ -87,12 +92,20 @@ export default function ResumePage() {
     await loadResumes();
   };
 
-  const handleDelete = async (id: string, fileUrl: string) => {
-    if (!confirm('Delete this resume version? This cannot be undone.')) return;
-    const path = fileUrl.split('/').pop()!;
-    await supabase.storage.from('resumes').remove([path]);
-    await supabase.from('resumes').delete().eq('id', id);
-    await loadResumes();
+  const handleDelete = async () => {
+    if (!deleteTarget) return;
+    const { id, fileUrl } = deleteTarget;
+    setIsDeleting(true);
+    try {
+      const path = fileUrl.split('/').pop()!;
+      await supabase.storage.from('resumes').remove([path]);
+      await supabase.from('resumes').delete().eq('id', id);
+      await loadResumes();
+      router.refresh();
+    } finally {
+      setIsDeleting(false);
+      setDeleteTarget(null);
+    }
   };
 
   const formatSize = (bytes: number | null) => {
@@ -186,7 +199,7 @@ export default function ResumePage() {
                       View
                     </a>
                     <button
-                      onClick={() => handleDelete(resume.id, resume.file_url)}
+                      onClick={() => setDeleteTarget({ id: resume.id, fileUrl: resume.file_url })}
                       className="p-1.5 text-muted-foreground hover:text-destructive hover:bg-destructive/10 rounded-btn transition-colors"
                     >
                       <Trash2 className="w-4 h-4" />
@@ -198,6 +211,16 @@ export default function ResumePage() {
           </div>
         </div>
       )}
+
+      <ConfirmModal
+        isOpen={Boolean(deleteTarget)}
+        title="Delete Resume Version"
+        description="Are you sure you want to delete this resume version? This action is permanent."
+        confirmText="Delete Version"
+        isLoading={isDeleting}
+        onConfirm={handleDelete}
+        onClose={() => setDeleteTarget(null)}
+      />
     </div>
   );
 }

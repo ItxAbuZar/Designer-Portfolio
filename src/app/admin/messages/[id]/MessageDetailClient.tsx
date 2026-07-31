@@ -6,6 +6,7 @@ import { motion } from 'framer-motion';
 import { ArrowLeft, Mail, Phone, Building2, Clock, DollarSign, Layers, CheckCircle, Archive, Trash2, MessageSquare, Loader2 } from 'lucide-react';
 import Link from 'next/link';
 import { supabase } from '@/lib/supabase/client';
+import { ConfirmModal } from '@/components/admin/ConfirmModal';
 
 interface Message {
   id: string;
@@ -59,8 +60,9 @@ export function MessageDetailClient({ message: initialMessage }: { message: Mess
     setActionLoading(null);
   };
 
+  const [showDeleteModal, setShowDeleteModal] = useState(false);
+
   const handleDelete = async () => {
-    if (!confirm('Are you sure you want to permanently delete this message?')) return;
     setActionLoading('delete');
     await supabase.from('contact_messages').delete().eq('id', message.id);
     startTransition(() => {
@@ -152,7 +154,7 @@ export function MessageDetailClient({ message: initialMessage }: { message: Mess
               </button>
 
               <button
-                onClick={handleDelete}
+                onClick={() => setShowDeleteModal(true)}
                 disabled={actionLoading !== null}
                 className="inline-flex items-center gap-2 h-9 px-4 border border-destructive/30 text-destructive text-sm font-medium rounded-btn hover:bg-destructive/10 transition-colors disabled:opacity-50 disabled:pointer-events-none ml-auto"
               >
@@ -218,6 +220,16 @@ export function MessageDetailClient({ message: initialMessage }: { message: Mess
           </div>
         </div>
       </div>
+
+      <ConfirmModal
+        isOpen={showDeleteModal}
+        title="Delete Message"
+        description="Are you sure you want to permanently delete this message? This action cannot be undone."
+        confirmText="Delete Message"
+        isLoading={actionLoading === 'delete'}
+        onConfirm={handleDelete}
+        onClose={() => setShowDeleteModal(false)}
+      />
     </div>
   );
 }

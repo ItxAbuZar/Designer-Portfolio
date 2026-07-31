@@ -5,7 +5,8 @@ import Link from 'next/link';
 import { format } from 'date-fns';
 import { Pencil, Trash2, Star } from 'lucide-react';
 import { cn } from '@/utils/cn';
-import { supabase } from '@/lib/supabase/client';
+import { useRouter } from 'next/navigation';
+import { ConfirmModal } from '@/components/admin/ConfirmModal';
 
 interface Testimonial {
   id: string;
@@ -30,22 +31,55 @@ function StarRating({ rating }: { rating: number }) {
 
 export function TestimonialsTable({ testimonials: initial }: { testimonials: Testimonial[] }) {
   const [testimonials, setTestimonials] = useState<Testimonial[]>(initial);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
+  const [isDeleting, setIsDeleting] = useState(false);
+  const router = useRouter();
 
-  const handleDelete = async (id: string) => {
-    if (!confirm('Delete this testimonial?')) return;
-    await supabase.from('testimonials').delete().eq('id', id);
-    setTestimonials((prev) => prev.filter((t) => t.id !== id));
+  const handleDelete = async () => {
+    if (!deletingId) return;
+    setIsDeleting(true);
+    try {
+      const res = await fetch('/api/admin/testimonials', {
+        method: 'DELETE',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: deletingId }),
+      });
+      if (!res.ok) {
+        const err = await res.json();
+        alert(`Error deleting testimonial: ${err.error || 'Failed'}`);
+        return;
+      }
+      setTestimonials((prev) => prev.filter((t) => t.id !== deletingId));
+      router.refresh();
+    } finally {
+      setIsDeleting(false);
+      setDeletingId(null);
+    }
   };
 
   const handleToggleFeatured = async (id: string, current: boolean) => {
-    await (supabase.from('testimonials') as any).update({ is_featured: !current }).eq('id', id);
-    setTestimonials((prev) => prev.map((t) => t.id === id ? { ...t, is_featured: !current } : t));
+    const res = await fetch('/api/admin/testimonials', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id, payload: { is_featured: !current } }),
+    });
+    if (res.ok) {
+      setTestimonials((prev) => prev.map((t) => (t.id === id ? { ...t, is_featured: !current } : t)));
+      router.refresh();
+    }
   };
 
   const handleStatusToggle = async (id: string, current: string) => {
     const next = current === 'published' ? 'draft' : 'published';
-    await (supabase.from('testimonials') as any).update({ status: next }).eq('id', id);
-    setTestimonials((prev) => prev.map((t) => t.id === id ? { ...t, status: next } : t));
+    const res = await fetch('/api/admin/testimonials', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id, payload: { status: next } }),
+    });
+    if (res.ok) {
+      setTestimonials((prev) => prev.map((t) => (t.id === id ? { ...t, status: next } : t)));
+      router.refresh();
+    }
   };
 
   if (testimonials.length === 0) {
@@ -105,7 +139,7 @@ export function TestimonialsTable({ testimonials: initial }: { testimonials: Tes
                     className="p-1.5 rounded hover:bg-secondary text-muted-foreground hover:text-foreground transition-colors">
                     <Pencil className="w-4 h-4" />
                   </Link>
-                  <button onClick={() => handleDelete(t.id)}
+                  <button onClick={() => setDeletingId(t.id)}
                     className="p-1.5 rounded hover:bg-destructive/10 text-muted-foreground hover:text-destructive transition-colors">
                     <Trash2 className="w-4 h-4" />
                   </button>
@@ -115,6 +149,16 @@ export function TestimonialsTable({ testimonials: initial }: { testimonials: Tes
           ))}
         </tbody>
       </table>
+
+      <ConfirmModal
+        isOpen={Boolean(deletingId)}
+        title="Delete Testimonial"
+        description="Are you sure you want to delete this testimonial? This action is permanent and will remove it from the database."
+        confirmText="Delete Testimonial"
+        isLoading={isDeleting}
+        onConfirm={handleDelete}
+        onClose={() => setDeletingId(null)}
+      />
     </div>
   );
 }

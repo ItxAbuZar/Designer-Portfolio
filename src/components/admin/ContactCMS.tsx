@@ -3,6 +3,8 @@
 import React, { useState } from 'react';
 import { Settings, Sliders, ListPlus, Plus, Save, Trash2, Loader2, Check } from 'lucide-react';
 import { cn } from '@/utils/cn';
+import { useRouter } from 'next/navigation';
+import { ConfirmModal } from '@/components/admin/ConfirmModal';
 
 interface ContactField {
   id: string;
@@ -33,10 +35,12 @@ export function ContactCMS({ initialFields, initialOptions }: Props) {
   
   // States for actions
   const [savingFieldId, setSavingFieldId] = useState<string | null>(null);
-  const [deletingOptionId, setDeletingOptionId] = useState<string | null>(null);
+  const [deleteTarget, setDeleteTarget] = useState<{ id: string; label: string } | null>(null);
+  const [isDeleting, setIsDeleting] = useState(false);
   const [isAddingOption, setIsAddingOption] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
+  const router = useRouter();
 
   // New option states
   const [newOptionType, setNewOptionType] = useState<'service' | 'budget' | 'timeline'>('service');
@@ -119,9 +123,10 @@ export function ContactCMS({ initialFields, initialOptions }: Props) {
   };
 
   // Delete dropdown option
-  const deleteOption = async (id: string, label: string) => {
-    if (!confirm(`Are you sure you want to delete the option "${label}"?`)) return;
-    setDeletingOptionId(id);
+  const deleteOption = async () => {
+    if (!deleteTarget) return;
+    const { id, label } = deleteTarget;
+    setIsDeleting(true);
     setError(null);
     setSuccess(null);
 
@@ -139,10 +144,12 @@ export function ContactCMS({ initialFields, initialOptions }: Props) {
 
       setOptions(prev => prev.filter(o => o.id !== id));
       setSuccess(`Option "${label}" deleted successfully.`);
+      router.refresh();
     } catch (err: any) {
       setError(err.message || String(err));
     } finally {
-      setDeletingOptionId(null);
+      setIsDeleting(false);
+      setDeleteTarget(null);
     }
   };
 
@@ -331,16 +338,11 @@ export function ContactCMS({ initialFields, initialOptions }: Props) {
                           <span className="text-sm font-medium text-foreground">{opt.label}</span>
                           <button
                             type="button"
-                            disabled={deletingOptionId === opt.id}
-                            onClick={() => deleteOption(opt.id, opt.label)}
+                            onClick={() => setDeleteTarget({ id: opt.id, label: opt.label })}
                             className="p-1.5 text-muted-foreground hover:text-destructive hover:bg-destructive/10 rounded-btn opacity-0 group-hover:opacity-100 focus:opacity-100 transition-all"
                             title="Delete Option"
                           >
-                            {deletingOptionId === opt.id ? (
-                              <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                            ) : (
-                              <Trash2 className="w-3.5 h-3.5" />
-                            )}
+                            <Trash2 className="w-3.5 h-3.5" />
                           </button>
                         </div>
                       ))}
@@ -352,6 +354,16 @@ export function ContactCMS({ initialFields, initialOptions }: Props) {
           </div>
         </div>
       )}
+
+      <ConfirmModal
+        isOpen={Boolean(deleteTarget)}
+        title="Delete Option"
+        description={`Are you sure you want to delete the option "${deleteTarget?.label}"?`}
+        confirmText="Delete Option"
+        isLoading={isDeleting}
+        onConfirm={deleteOption}
+        onClose={() => setDeleteTarget(null)}
+      />
     </div>
   );
 }

@@ -3,6 +3,8 @@
 import React, { useState } from 'react';
 import { Share2, Plus, Trash2, Save, Loader2, ExternalLink, Globe, Navigation, PanelRight } from 'lucide-react';
 import { SocialIcon } from '@/components/shared/SocialIcon';
+import { useRouter } from 'next/navigation';
+import { ConfirmModal } from '@/components/admin/ConfirmModal';
 
 interface SocialLinkItem {
   id: string;
@@ -48,9 +50,11 @@ export function SocialLinksCMS({ initialLinks }: Props) {
 
   // Action states
   const [savingId, setSavingId] = useState<string | null>(null);
-  const [deletingId, setDeletingId] = useState<string | null>(null);
+  const [deleteTarget, setDeleteTarget] = useState<{ id: string; label: string } | null>(null);
+  const [isDeleting, setIsDeleting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
+  const router = useRouter();
 
   const clearMessages = () => { setError(null); setSuccess(null); };
 
@@ -124,9 +128,10 @@ export function SocialLinksCMS({ initialLinks }: Props) {
   };
 
   // Delete link
-  const handleDelete = async (id: string, label: string) => {
-    if (!confirm(`Delete "${label}" link?`)) return;
-    setDeletingId(id);
+  const handleDelete = async () => {
+    if (!deleteTarget) return;
+    const { id } = deleteTarget;
+    setIsDeleting(true);
     clearMessages();
     try {
       const res = await fetch('/api/admin/social-links', {
@@ -137,10 +142,12 @@ export function SocialLinksCMS({ initialLinks }: Props) {
       if (!res.ok) { const j = await res.json(); throw new Error(j.error); }
       setLinks(prev => prev.filter(l => l.id !== id));
       setSuccess('Link deleted.');
+      router.refresh();
     } catch (err: any) {
       setError(err.message);
     } finally {
-      setDeletingId(null);
+      setIsDeleting(false);
+      setDeleteTarget(null);
     }
   };
 
@@ -323,12 +330,11 @@ export function SocialLinksCMS({ initialLinks }: Props) {
 
                           {/* Delete */}
                           <button
-                            onClick={() => handleDelete(link.id, platLabel)}
-                            disabled={deletingId === link.id}
-                            className="w-8 h-8 rounded-btn border border-border flex items-center justify-center text-muted-foreground hover:text-destructive hover:border-destructive/40 hover:bg-destructive/5 transition-colors disabled:opacity-50"
+                            onClick={() => setDeleteTarget({ id: link.id, label: platLabel })}
+                            className="w-8 h-8 rounded-btn border border-border flex items-center justify-center text-muted-foreground hover:text-destructive hover:border-destructive/40 hover:bg-destructive/5 transition-colors"
                             title="Delete link"
                           >
-                            {deletingId === link.id ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Trash2 className="w-3.5 h-3.5" />}
+                            <Trash2 className="w-3.5 h-3.5" />
                           </button>
                         </div>
                       </div>
@@ -340,6 +346,16 @@ export function SocialLinksCMS({ initialLinks }: Props) {
           );
         })}
       </div>
+
+      <ConfirmModal
+        isOpen={Boolean(deleteTarget)}
+        title="Delete Social Link"
+        description={`Are you sure you want to delete the ${deleteTarget?.label || 'social'} link?`}
+        confirmText="Delete Link"
+        isLoading={isDeleting}
+        onConfirm={handleDelete}
+        onClose={() => setDeleteTarget(null)}
+      />
     </div>
   );
 }

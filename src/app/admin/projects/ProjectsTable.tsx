@@ -6,6 +6,7 @@ import { format } from 'date-fns';
 import { Pencil, Eye, Copy, Trash2, Star } from 'lucide-react';
 import { cn } from '@/utils/cn';
 import { useRouter } from 'next/navigation';
+import { ConfirmModal } from '@/components/admin/ConfirmModal';
 
 type ProjectStatus = 'draft' | 'published' | 'archived';
 
@@ -29,21 +30,30 @@ const statusColors: Record<ProjectStatus, string> = {
 
 export function ProjectsTable({ projects: initial }: { projects: Project[] }) {
   const [projects, setProjects] = useState<Project[]>(initial);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
+  const [isDeleting, setIsDeleting] = useState(false);
   const router = useRouter();
 
-  const handleDelete = async (id: string) => {
-    if (!confirm('Are you sure you want to delete this project? This cannot be undone.')) return;
-    const res = await fetch('/api/admin/projects', {
-      method: 'DELETE',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ id }),
-    });
-    if (!res.ok) {
-      const err = await res.json();
-      alert(`Error deleting project: ${err.error || 'Failed'}`);
-      return;
+  const handleDelete = async () => {
+    if (!deletingId) return;
+    setIsDeleting(true);
+    try {
+      const res = await fetch('/api/admin/projects', {
+        method: 'DELETE',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: deletingId }),
+      });
+      if (!res.ok) {
+        const err = await res.json();
+        alert(`Error deleting project: ${err.error || 'Failed'}`);
+        return;
+      }
+      setProjects((prev) => prev.filter((p) => p.id !== deletingId));
+      router.refresh();
+    } finally {
+      setIsDeleting(false);
+      setDeletingId(null);
     }
-    setProjects((prev) => prev.filter((p) => p.id !== id));
   };
 
   const handleDuplicate = async (project: Project) => {
@@ -170,7 +180,7 @@ export function ProjectsTable({ projects: initial }: { projects: Project[] }) {
                     <Copy className="w-4 h-4" />
                   </button>
                   <button
-                    onClick={() => handleDelete(project.id)}
+                    onClick={() => setDeletingId(project.id)}
                     className="p-1.5 rounded hover:bg-destructive/10 text-muted-foreground hover:text-destructive transition-colors"
                     title="Delete"
                   >
@@ -182,6 +192,16 @@ export function ProjectsTable({ projects: initial }: { projects: Project[] }) {
           ))}
         </tbody>
       </table>
+
+      <ConfirmModal
+        isOpen={Boolean(deletingId)}
+        title="Delete Project"
+        description="Are you sure you want to delete this project? This action is permanent and will remove it from the database."
+        confirmText="Delete Project"
+        isLoading={isDeleting}
+        onConfirm={handleDelete}
+        onClose={() => setDeletingId(null)}
+      />
     </div>
   );
 }

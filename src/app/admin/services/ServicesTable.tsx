@@ -5,7 +5,8 @@ import Link from 'next/link';
 import { format } from 'date-fns';
 import { Pencil, Trash2, Star, Eye, EyeOff } from 'lucide-react';
 import { cn } from '@/utils/cn';
-import { supabase } from '@/lib/supabase/client';
+import { useRouter } from 'next/navigation';
+import { ConfirmModal } from '@/components/admin/ConfirmModal';
 
 interface Service {
   id: string;
@@ -19,22 +20,55 @@ interface Service {
 
 export function ServicesTable({ services: initial }: { services: Service[] }) {
   const [services, setServices] = useState<Service[]>(initial);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
+  const [isDeleting, setIsDeleting] = useState(false);
+  const router = useRouter();
 
-  const handleDelete = async (id: string) => {
-    if (!confirm('Delete this service? This cannot be undone.')) return;
-    await supabase.from('services').delete().eq('id', id);
-    setServices((prev) => prev.filter((s) => s.id !== id));
+  const handleDelete = async () => {
+    if (!deletingId) return;
+    setIsDeleting(true);
+    try {
+      const res = await fetch('/api/admin/services', {
+        method: 'DELETE',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: deletingId }),
+      });
+      if (!res.ok) {
+        const err = await res.json();
+        alert(`Error deleting service: ${err.error || 'Failed'}`);
+        return;
+      }
+      setServices((prev) => prev.filter((s) => s.id !== deletingId));
+      router.refresh();
+    } finally {
+      setIsDeleting(false);
+      setDeletingId(null);
+    }
   };
 
   const handleToggle = async (id: string, field: 'is_featured', current: boolean) => {
-    await (supabase.from('services') as any).update({ [field]: !current }).eq('id', id);
-    setServices((prev) => prev.map((s) => s.id === id ? { ...s, [field]: !current } : s));
+    const res = await fetch('/api/admin/services', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id, payload: { [field]: !current } }),
+    });
+    if (res.ok) {
+      setServices((prev) => prev.map((s) => (s.id === id ? { ...s, [field]: !current } : s)));
+      router.refresh();
+    }
   };
 
   const handleStatusToggle = async (id: string, current: string) => {
     const next = current === 'published' ? 'draft' : 'published';
-    await (supabase.from('services') as any).update({ status: next }).eq('id', id);
-    setServices((prev) => prev.map((s) => s.id === id ? { ...s, status: next } : s));
+    const res = await fetch('/api/admin/services', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id, payload: { status: next } }),
+    });
+    if (res.ok) {
+      setServices((prev) => prev.map((s) => (s.id === id ? { ...s, status: next } : s)));
+      router.refresh();
+    }
   };
 
   if (services.length === 0) {
@@ -97,7 +131,7 @@ export function ServicesTable({ services: initial }: { services: Service[] }) {
                     className="p-1.5 rounded hover:bg-secondary text-muted-foreground hover:text-foreground transition-colors">
                     <Pencil className="w-4 h-4" />
                   </Link>
-                  <button onClick={() => handleDelete(svc.id)}
+                  <button onClick={() => setDeletingId(svc.id)}
                     className="p-1.5 rounded hover:bg-destructive/10 text-muted-foreground hover:text-destructive transition-colors">
                     <Trash2 className="w-4 h-4" />
                   </button>
@@ -107,6 +141,16 @@ export function ServicesTable({ services: initial }: { services: Service[] }) {
           ))}
         </tbody>
       </table>
+
+      <ConfirmModal
+        isOpen={Boolean(deletingId)}
+        title="Delete Service"
+        description="Are you sure you want to delete this service? This action is permanent and will remove it from the database."
+        confirmText="Delete Service"
+        isLoading={isDeleting}
+        onConfirm={handleDelete}
+        onClose={() => setDeletingId(null)}
+      />
     </div>
   );
 }

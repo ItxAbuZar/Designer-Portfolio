@@ -39,7 +39,6 @@ const navItems = [
   { href: '/admin/resume', label: 'Resume', icon: FileText },
   { href: '/admin/smtp', label: 'SMTP Settings', icon: Mail },
   { href: '/admin/settings', label: 'Site Settings', icon: Settings },
-  { href: '/admin/profile', label: 'My Profile', icon: User },
 ];
 
 interface AdminSidebarProps {

@@ -3,6 +3,8 @@
 import React, { useState } from 'react';
 import { Briefcase, GraduationCap, Award, Code2, Plus, Edit2, Trash2, X, Save } from 'lucide-react';
 import { cn } from '@/utils/cn';
+import { useRouter } from 'next/navigation';
+import { ConfirmModal } from '@/components/admin/ConfirmModal';
 
 interface WorkItem {
   id: string;
@@ -60,6 +62,9 @@ export function ExperienceCMS({
   const [modalOpen, setModalOpen] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [deleteTarget, setDeleteTarget] = useState<{ type: TabType; id: string } | null>(null);
+  const [isDeleting, setIsDeleting] = useState(false);
+  const router = useRouter();
 
   // Form Fields State
   const [workForm, setWorkForm] = useState({
@@ -135,8 +140,10 @@ export function ExperienceCMS({
   };
 
   // Delete Action
-  const handleDelete = async (type: TabType, id: string) => {
-    if (!confirm('Are you sure you want to delete this item? This action is permanent.')) return;
+  const handleDelete = async () => {
+    if (!deleteTarget) return;
+    const { type, id } = deleteTarget;
+    setIsDeleting(true);
 
     try {
       const res = await fetch('/api/admin/experience', {
@@ -152,12 +159,16 @@ export function ExperienceCMS({
       }
 
       // Update Local State
-      if (type === 'work') setWorkList(workList.filter((x) => x.id !== id));
-      if (type === 'education') setEduList(eduList.filter((x) => x.id !== id));
-      if (type === 'certification') setCertList(certList.filter((x) => x.id !== id));
-      if (type === 'skill') setSkillsList(skillsList.filter((x) => x.id !== id));
+      if (type === 'work') setWorkList((prev) => prev.filter((x) => x.id !== id));
+      if (type === 'education') setEduList((prev) => prev.filter((x) => x.id !== id));
+      if (type === 'certification') setCertList((prev) => prev.filter((x) => x.id !== id));
+      if (type === 'skill') setSkillsList((prev) => prev.filter((x) => x.id !== id));
+      router.refresh();
     } catch (err: any) {
       alert(`Error deleting: ${err.message}`);
+    } finally {
+      setIsDeleting(false);
+      setDeleteTarget(null);
     }
   };
 
@@ -363,7 +374,7 @@ export function ExperienceCMS({
                       <Edit2 className="w-4 h-4" />
                     </button>
                     <button
-                      onClick={() => handleDelete('work', job.id)}
+                      onClick={() => setDeleteTarget({ type: 'work', id: job.id })}
                       className="p-2 border border-border bg-card hover:bg-destructive/10 rounded-btn text-muted-foreground hover:text-destructive transition-colors"
                       title="Delete"
                     >
@@ -399,7 +410,7 @@ export function ExperienceCMS({
                       <Edit2 className="w-4 h-4" />
                     </button>
                     <button
-                      onClick={() => handleDelete('education', edu.id)}
+                      onClick={() => setDeleteTarget({ type: 'education', id: edu.id })}
                       className="p-2 border border-border bg-card hover:bg-destructive/10 rounded-btn text-muted-foreground hover:text-destructive transition-colors"
                       title="Delete"
                     >
@@ -434,7 +445,7 @@ export function ExperienceCMS({
                       <Edit2 className="w-4 h-4" />
                     </button>
                     <button
-                      onClick={() => handleDelete('certification', cert.id)}
+                      onClick={() => setDeleteTarget({ type: 'certification', id: cert.id })}
                       className="p-2 border border-border bg-card hover:bg-destructive/10 rounded-btn text-muted-foreground hover:text-destructive transition-colors"
                       title="Delete"
                     >
@@ -472,7 +483,7 @@ export function ExperienceCMS({
                       <Edit2 className="w-4 h-4" />
                     </button>
                     <button
-                      onClick={() => handleDelete('skill', group.id)}
+                      onClick={() => setDeleteTarget({ type: 'skill', id: group.id })}
                       className="p-2 border border-border bg-card hover:bg-destructive/10 rounded-btn text-muted-foreground hover:text-destructive transition-colors"
                       title="Delete"
                     >
@@ -739,6 +750,17 @@ export function ExperienceCMS({
           </form>
         </div>
       )}
+
+      {/* Confirm Delete Modal */}
+      <ConfirmModal
+        isOpen={Boolean(deleteTarget)}
+        title="Delete Item"
+        description="Are you sure you want to delete this experience item? This action is permanent and cannot be undone."
+        confirmText="Delete Item"
+        isLoading={isDeleting}
+        onConfirm={handleDelete}
+        onClose={() => setDeleteTarget(null)}
+      />
     </div>
   );
 }

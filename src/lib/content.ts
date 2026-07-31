@@ -207,7 +207,7 @@ export async function getPublishedProjects(limit = 6): Promise<ProjectPreview[]>
       .limit(limit)
   );
 
-  if (error || !data?.length) return fallback;
+  if (error || !data) return fallback;
   return data;
 }
 
@@ -222,7 +222,7 @@ export async function getPublishedServices(limit = 6): Promise<ServiceItem[]> {
       .limit(limit)
   );
 
-  if (error || !data?.length) return fallback;
+  if (error || !data) return fallback;
   return data;
 }
 
@@ -237,7 +237,7 @@ export async function getFeaturedTestimonials(limit = 3): Promise<TestimonialIte
       .limit(limit)
   );
 
-  if (error || !data?.length) return fallback;
+  if (error || !data) return fallback;
   return data;
 }
 
@@ -407,7 +407,7 @@ export async function getBlogCategories(): Promise<BlogCategory[]> {
       .select('id, name, slug, created_at')
       .order('name', { ascending: true })
   );
-  if (error || !data?.length) return fallback;
+  if (error || !data) return fallback;
   return data;
 }
 
@@ -448,7 +448,7 @@ export async function getPublishedBlogPosts(categorySlug?: string, limit = 10): 
     return query.limit(limit);
   });
 
-  if (error || !data?.length) return fallbackMapped;
+  if (error || !data) return fallbackMapped;
 
   return data.map((item) => ({
     id: item.id,
@@ -557,7 +557,7 @@ export async function getRelatedBlogPosts(slug: string, limit = 3): Promise<Blog
     return query.order('published_at', { ascending: false }).limit(limit);
   });
 
-  if (error || !data?.length) return fallback;
+  if (error || !data) return fallback;
 
   return data.map((item) => ({
     id: item.id,
@@ -618,7 +618,7 @@ export async function getWorkExperiences() {
     supabaseAdmin!.from('work_experiences').select('*').order('sort_order', { ascending: true })
   );
 
-  if (error || !data?.length) return fallback;
+  if (error || !data) return fallback;
   return data;
 }
 
@@ -642,7 +642,7 @@ export async function getEducationItems() {
     supabaseAdmin!.from('education_items').select('*').order('sort_order', { ascending: true })
   );
 
-  if (error || !data?.length) return fallback;
+  if (error || !data) return fallback;
   return data;
 }
 
@@ -657,7 +657,7 @@ export async function getCertifications() {
     supabaseAdmin!.from('certifications').select('*').order('sort_order', { ascending: true })
   );
 
-  if (error || !data?.length) return fallback;
+  if (error || !data) return fallback;
   return data;
 }
 
@@ -673,7 +673,7 @@ export async function getSkills() {
     supabaseAdmin!.from('skills').select('*').order('sort_order', { ascending: true })
   );
 
-  if (error || !data?.length) return fallback;
+  if (error || !data) return fallback;
   return data;
 }
 
@@ -691,7 +691,7 @@ export async function getSoftwareTools() {
     supabaseAdmin!.from('software').select('*').order('sort_order', { ascending: true })
   );
 
-  if (error || !data?.length) return fallback;
+  if (error || !data) return fallback;
   return data;
 }
 
@@ -711,7 +711,7 @@ export async function getContactFields() {
     supabaseAdmin!.from('contact_fields').select('*').order('sort_order', { ascending: true })
   );
 
-  if (error || !data?.length) return fallback;
+  if (error || !data) return fallback;
   return data;
 }
 
@@ -742,7 +742,7 @@ export async function getContactOptions() {
     supabaseAdmin!.from('contact_options').select('*').order('sort_order', { ascending: true })
   );
 
-  if (error || !data?.length) return fallback;
+  if (error || !data) return fallback;
   return data;
 }
 
@@ -764,7 +764,7 @@ export async function getSocialLinks() {
       .order('sort_order', { ascending: true })
   );
 
-  if (error || !data?.length) return fallback;
+  if (error || !data) return fallback;
   return data;
 }
 
