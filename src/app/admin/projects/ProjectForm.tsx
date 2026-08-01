@@ -299,9 +299,16 @@ export function ProjectForm({
                     </div>
 
                     {/* Right side: Image thumbnail */}
-                    <div className="relative aspect-[4/3] rounded-btn overflow-hidden border border-border bg-black/10">
+                    <div className="relative aspect-[4/3] rounded-btn overflow-hidden border border-border bg-black/10 flex items-center justify-center">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={item.image_url} alt={`Detail ${index + 1}`} className="w-full h-full object-cover" />
+                      <img
+                        src={item.image_url}
+                        alt={`Detail ${index + 1}`}
+                        className="w-full h-full object-cover"
+                        onError={(e) => {
+                          (e.target as HTMLElement).style.display = 'none';
+                        }}
+                      />
                     </div>
                   </div>
                 ))}

@@ -36,6 +36,18 @@ export async function POST(req: Request) {
       }
     }
 
+    // Ensure bucket exists and is set to PUBLIC in Supabase
+    try {
+      await supabaseAdmin.storage.createBucket(bucket, { public: true });
+    } catch {
+      // Ignore if bucket already exists
+    }
+    try {
+      await supabaseAdmin.storage.updateBucket(bucket, { public: true });
+    } catch {
+      // Ignore
+    }
+
     let { error } = await supabaseAdmin.storage
       .from(bucket)
       .upload(path, buffer, {
@@ -43,31 +55,17 @@ export async function POST(req: Request) {
         upsert: true,
       });
 
-    // Auto-create bucket if missing in Supabase
-    if (error && (error as any).message?.toLowerCase().includes('not found')) {
-      await supabaseAdmin.storage.createBucket(bucket, { public: true });
-      const retry = await supabaseAdmin.storage
-        .from(bucket)
-        .upload(path, buffer, {
-          contentType,
-          upsert: true,
-        });
-      error = retry.error;
-    }
-
     if (error) {
-      console.warn('Supabase storage upload failed, using compressed base64 Data URL fallback:', error.message);
+      console.warn('Supabase storage upload error, returning compressed Data URL:', error.message);
       const base64 = buffer.toString('base64');
-      const dataUrl = `data:${contentType};base64,${base64}`;
-      return NextResponse.json({ url: dataUrl });
+      return NextResponse.json({ url: `data:${contentType};base64,${base64}` });
     }
 
     const { data: urlData } = supabaseAdmin.storage.from(bucket).getPublicUrl(path);
 
     if (!urlData || !urlData.publicUrl) {
       const base64 = buffer.toString('base64');
-      const dataUrl = `data:${contentType};base64,${base64}`;
-      return NextResponse.json({ url: dataUrl });
+      return NextResponse.json({ url: `data:${contentType};base64,${base64}` });
     }
 
     return NextResponse.json({ url: urlData.publicUrl });
