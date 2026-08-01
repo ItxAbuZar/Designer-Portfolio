@@ -15,12 +15,15 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: 'No file provided' }, { status: 400 });
     }
 
+    const timestamp = Date.now();
+    const randomHash = Math.random().toString(36).substring(2, 7);
+
     let buffer = Buffer.from(await file.arrayBuffer());
     let contentType = file.type || 'image/jpeg';
     let fileExt = (file.name.split('.').pop() || 'jpg').toLowerCase();
-    let path = `${folder}/${Date.now()}_${Math.random().toString(36).substring(2, 7)}.${fileExt}`;
+    let finalFileName = `${timestamp}_${randomHash}.${fileExt}`;
 
-    // Compress images to WebP format to ensure small size (KB) while keeping high quality
+    // Try compressing images using sharp
     if (contentType.startsWith('image/') && !contentType.includes('svg')) {
       try {
         const compressedBuffer = await sharp(buffer)
@@ -28,40 +31,40 @@ export async function POST(req: Request) {
           .webp({ quality: 82, effort: 4 })
           .toBuffer();
 
-        buffer = compressedBuffer;
-        contentType = 'image/webp';
-        path = `${folder}/${Date.now()}_${Math.random().toString(36).substring(2, 7)}.webp`;
+        if (compressedBuffer && compressedBuffer.length > 0) {
+          buffer = compressedBuffer;
+          contentType = 'image/webp';
+          finalFileName = `${timestamp}_${randomHash}.webp`;
+        }
       } catch (compressErr) {
-        console.warn('Image compression fallback:', compressErr);
+        console.warn('Sharp compression skipped/failed in environment:', compressErr);
+        // Clean fallback: keep original file buffer, contentType, and fileExt
       }
     }
+
+    const fullPath = `${folder}/${finalFileName}`;
 
     // Ensure bucket exists and is set to PUBLIC in Supabase
     try {
       await supabaseAdmin.storage.createBucket(bucket, { public: true });
     } catch {
-      // Ignore if bucket already exists
-    }
-    try {
-      await supabaseAdmin.storage.updateBucket(bucket, { public: true });
-    } catch {
-      // Ignore
+      // Bucket exists
     }
 
-    let { error } = await supabaseAdmin.storage
+    const { error: uploadError } = await supabaseAdmin.storage
       .from(bucket)
-      .upload(path, buffer, {
+      .upload(fullPath, buffer, {
         contentType,
         upsert: true,
       });
 
-    if (error) {
-      console.error('Supabase storage upload error:', error.message);
-      return NextResponse.json({ error: error.message }, { status: 500 });
+    if (uploadError) {
+      console.error('Supabase Storage upload error:', uploadError);
+      return NextResponse.json({ error: `Upload failed: ${uploadError.message}` }, { status: 500 });
     }
 
-    // Always generate and return canonical Supabase Storage public CDN URL
-    const { data: urlData } = supabaseAdmin.storage.from(bucket).getPublicUrl(path);
+    // Always generate public CDN URL for the EXACT uploaded path
+    const { data: urlData } = supabaseAdmin.storage.from(bucket).getPublicUrl(fullPath);
 
     if (!urlData || !urlData.publicUrl) {
       return NextResponse.json({ error: 'Failed to generate public URL' }, { status: 500 });
@@ -69,7 +72,7 @@ export async function POST(req: Request) {
 
     return NextResponse.json({ url: urlData.publicUrl });
   } catch (err: any) {
-    console.error('Upload route error:', err);
+    console.error('Upload route fatal error:', err);
     return NextResponse.json({ error: err.message || String(err) }, { status: 500 });
   }
 }
