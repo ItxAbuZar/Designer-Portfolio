@@ -40,6 +40,19 @@ export default async function EditProjectPage({ params }: { params: Promise<{ id
 
   if (!project) notFound();
 
+  const { data: galleryData } = await supabaseAdmin
+    .from('project_gallery')
+    .select('id, image_url, caption, alt_text')
+    .eq('project_id', id)
+    .order('sort_order', { ascending: true });
+
+  const initialGallery = (galleryData || []).map((g: any) => ({
+    id: g.id,
+    image_url: g.image_url,
+    caption: g.caption || '',
+    alt_text: g.alt_text || '',
+  }));
+
   return (
     <div>
       <h1 className="text-2xl font-display font-bold text-foreground mb-6">Edit Project</h1>
@@ -65,6 +78,7 @@ export default async function EditProjectPage({ params }: { params: Promise<{ id
           seo_title: project.seo_title ?? '',
           seo_description: project.seo_description ?? '',
         }}
+        initialGallery={initialGallery}
       />
     </div>
   );

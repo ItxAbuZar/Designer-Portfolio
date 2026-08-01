@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { supabaseAdmin } from '@/lib/supabase/admin';
 import { getProjectBySlug } from '@/lib/content';
-import { ArrowLeft, Calendar, Clock, Building2 } from 'lucide-react';
+import { ArrowLeft, Calendar, Clock, Building2, ExternalLink } from 'lucide-react';
 import Link from 'next/link';
 
 interface Props {
@@ -93,9 +93,9 @@ export default async function ProjectDetailPage({ params }: Props) {
 
         {/* Cover image */}
         {project.cover_image_url && (
-          <div className="aspect-[16/9] rounded-card overflow-hidden mb-14">
+          <div className="rounded-card overflow-hidden mb-14 bg-secondary/20">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={project.cover_image_url} alt={project.title} className="w-full h-full object-cover" />
+            <img src={project.cover_image_url} alt={project.title} className="w-full h-auto rounded-card" />
           </div>
         )}
 
@@ -142,17 +142,49 @@ export default async function ProjectDetailPage({ params }: Props) {
 
         {/* Gallery */}
         {gallery && gallery.length > 0 && (
-          <div className="mt-14">
-            <h2 className="text-lg font-display font-semibold text-foreground mb-6">Project Gallery</h2>
-            <div className="columns-1 sm:columns-2 gap-4 space-y-4">
-              {gallery.map((img: any) => (
-                <div key={img.id} className="break-inside-avoid rounded-card overflow-hidden">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={img.image_url} alt={img.alt_text || img.caption || project.title}
-                    className="w-full object-cover" />
-                  {img.caption && (
-                    <p className="text-xs text-muted-foreground mt-1.5 px-1">{img.caption}</p>
-                  )}
+          <div className="mt-14 space-y-6">
+            <h2 className="text-xl font-display font-semibold text-foreground mb-6 border-b border-border pb-3">
+              Project Gallery & Visual Assets
+            </h2>
+            <div className="space-y-6">
+              {gallery.map((img: any, idx: number) => (
+                <div
+                  key={img.id || idx}
+                  className="group border border-border bg-card rounded-card overflow-hidden shadow-sm hover:border-accent/40 transition-all p-5 sm:p-6 grid grid-cols-1 md:grid-cols-[1fr_1.2fr] gap-6 items-center"
+                >
+                  {/* Left Side: Caption & Open Image Button */}
+                  <div className="space-y-4 flex flex-col justify-between h-full">
+                    <div>
+                      <span className="text-[10px] font-semibold uppercase tracking-wider text-accent">Visual Asset #{idx + 1}</span>
+                      <h3 className="text-base font-display font-semibold text-foreground mt-1">
+                        {img.caption || 'Project Showcase Image'}
+                      </h3>
+                      {img.alt_text && (
+                        <p className="text-xs text-muted-foreground mt-1">{img.alt_text}</p>
+                      )}
+                    </div>
+                    <div className="pt-2">
+                      <a
+                        href={img.image_url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 px-4 py-2 bg-accent/10 hover:bg-accent text-accent hover:text-white text-xs font-semibold rounded-btn transition-colors"
+                      >
+                        <ExternalLink className="w-3.5 h-3.5" />
+                        Open Image
+                      </a>
+                    </div>
+                  </div>
+
+                  {/* Right Side: Image Display */}
+                  <div className="rounded-btn overflow-hidden bg-secondary/30 border border-border/50 max-h-[380px] flex items-center justify-center p-2">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={img.image_url}
+                      alt={img.alt_text || img.caption || project.title}
+                      className="w-full h-auto max-h-[360px] object-contain rounded-btn transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
                 </div>
               ))}
             </div>

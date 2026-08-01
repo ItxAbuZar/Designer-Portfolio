@@ -2,7 +2,13 @@
 
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Send, Loader2, CheckCircle, MapPin, Mail, Clock } from 'lucide-react';
+import { Send, Loader2, CheckCircle, MapPin, Mail, Clock, Phone } from 'lucide-react';
+
+interface ContactInfoConfig {
+  email?: string;
+  phone?: string;
+  address?: string;
+}
 
 interface FieldConfig {
   id: string;
@@ -24,9 +30,10 @@ interface OptionConfig {
 interface Props {
   fields: FieldConfig[];
   options: OptionConfig[];
+  contactInfo?: ContactInfoConfig;
 }
 
-export function ContactFormClient({ fields, options }: Props) {
+export function ContactFormClient({ fields, options, contactInfo }: Props) {
   const [submitted, setSubmitted] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -204,6 +211,11 @@ export function ContactFormClient({ fields, options }: Props) {
     );
   }
 
+  const phoneDigits = contactInfo?.phone ? contactInfo.phone.replace(/[^0-9]/g, '') : '';
+  const emailValue = contactInfo?.email || 'hello@abuzar.design';
+  const phoneValue = contactInfo?.phone || '+1 (555) 000-0000';
+  const addressValue = contactInfo?.address || 'Available Worldwide';
+
   return (
     <section className="py-20 md:py-28">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
@@ -219,21 +231,51 @@ export function ContactFormClient({ fields, options }: Props) {
             </p>
 
             <div className="space-y-5">
-              {[
-                { icon: Mail, label: 'Email', value: 'hello@abuzar.design' },
-                { icon: MapPin, label: 'Location', value: 'Available Worldwide' },
-                { icon: Clock, label: 'Response Time', value: 'Within 24–48 hours' },
-              ].map(({ icon: Icon, label, value }) => (
-                <div key={label} className="flex items-center gap-4">
+              <div className="flex items-center gap-4">
+                <div className="w-10 h-10 rounded-btn bg-accent/10 flex items-center justify-center text-accent flex-shrink-0">
+                  <Mail className="w-4 h-4" />
+                </div>
+                <div>
+                  <p className="text-xs text-muted-foreground">Email</p>
+                  <a href={`mailto:${emailValue}`} className="text-sm font-medium text-foreground hover:text-accent transition-colors">
+                    {emailValue}
+                  </a>
+                </div>
+              </div>
+
+              {phoneValue && (
+                <div className="flex items-center gap-4">
                   <div className="w-10 h-10 rounded-btn bg-accent/10 flex items-center justify-center text-accent flex-shrink-0">
-                    <Icon className="w-4 h-4" />
+                    <Phone className="w-4 h-4" />
                   </div>
                   <div>
-                    <p className="text-xs text-muted-foreground">{label}</p>
-                    <p className="text-sm font-medium text-foreground">{value}</p>
+                    <p className="text-xs text-muted-foreground">Phone / WhatsApp</p>
+                    <a href={phoneDigits ? `https://wa.me/${phoneDigits}` : `tel:${phoneValue}`} target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-foreground hover:text-accent transition-colors">
+                      {phoneValue}
+                    </a>
                   </div>
                 </div>
-              ))}
+              )}
+
+              <div className="flex items-center gap-4">
+                <div className="w-10 h-10 rounded-btn bg-accent/10 flex items-center justify-center text-accent flex-shrink-0">
+                  <MapPin className="w-4 h-4" />
+                </div>
+                <div>
+                  <p className="text-xs text-muted-foreground">Location</p>
+                  <p className="text-sm font-medium text-foreground">{addressValue}</p>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-4">
+                <div className="w-10 h-10 rounded-btn bg-accent/10 flex items-center justify-center text-accent flex-shrink-0">
+                  <Clock className="w-4 h-4" />
+                </div>
+                <div>
+                  <p className="text-xs text-muted-foreground">Response Time</p>
+                  <p className="text-sm font-medium text-foreground">Within 24–48 hours</p>
+                </div>
+              </div>
             </div>
           </div>
 

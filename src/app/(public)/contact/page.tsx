@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import { getContactFields, getContactOptions } from '@/lib/content';
+import { getContactFields, getContactOptions, getContactInfo } from '@/lib/content';
 import { ContactFormClient } from '@/components/sections/ContactFormClient';
 
 export const metadata: Metadata = {
@@ -9,10 +9,11 @@ export const metadata: Metadata = {
 };
 
 export default async function ContactPage() {
-  const [fields, options] = await Promise.all([
+  const [fields, options, contactInfo] = await Promise.all([
     getContactFields(),
     getContactOptions(),
+    getContactInfo(),
   ]);
 
-  return <ContactFormClient fields={fields} options={options} />;
+  return <ContactFormClient fields={fields} options={options} contactInfo={contactInfo} />;
 }

@@ -55,8 +55,19 @@ export default async function HomePage() {
                 href={`/portfolio/${project.slug}`}
                 className="group block rounded-card border border-border bg-card overflow-hidden hover:-translate-y-1.5 transition-all duration-300"
               >
-                <div className="aspect-[4/3] bg-gradient-to-br from-accent/10 to-accent/5 flex items-center justify-center">
-                  <Sparkles className="w-10 h-10 text-accent/40" />
+                <div className="aspect-[4/3] bg-muted overflow-hidden">
+                  {project.cover_image_url ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={project.cover_image_url}
+                      alt={project.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-accent/10 to-accent/5">
+                      <Sparkles className="w-10 h-10 text-accent/40" />
+                    </div>
+                  )}
                 </div>
                 <div className="p-5">
                   <p className="text-xs font-semibold uppercase tracking-wider text-accent">{project.category}</p>

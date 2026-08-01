@@ -27,16 +27,34 @@ interface SocialLinkData {
   is_active: boolean;
 }
 
-interface HeaderProps {
-  socialLinks?: SocialLinkData[];
+interface ContactInfoData {
+  email?: string;
+  phone?: string;
+  address?: string;
 }
 
-export function Header({ socialLinks = [] }: HeaderProps) {
+interface HeaderProps {
+  socialLinks?: SocialLinkData[];
+  contactInfo?: ContactInfoData;
+}
+
+export function Header({ socialLinks = [], contactInfo }: HeaderProps) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const navbarSocials = socialLinks.filter(l => l.placement === 'navbar' && l.is_active);
+  const phoneDigits = contactInfo?.phone ? contactInfo.phone.replace(/[^0-9]/g, '') : '';
+  const whatsappUrl = phoneDigits ? `https://wa.me/${phoneDigits}` : '';
+
+  let navbarSocials = socialLinks.filter(l => l.placement === 'navbar' && l.is_active);
+  if (whatsappUrl) {
+    const existingWaIndex = navbarSocials.findIndex(l => l.platform.toLowerCase() === 'whatsapp');
+    if (existingWaIndex >= 0) {
+      navbarSocials = navbarSocials.map((l, i) => i === existingWaIndex ? { ...l, url: whatsappUrl } : l);
+    } else {
+      navbarSocials = [...navbarSocials, { platform: 'whatsapp', url: whatsappUrl, placement: 'navbar', is_active: true }];
+    }
+  }
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);

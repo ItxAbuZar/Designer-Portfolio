@@ -56,6 +56,12 @@ export interface ResumeFile {
   is_active: boolean;
 }
 
+export interface ContactInfo {
+  email: string;
+  phone: string;
+  address: string;
+}
+
 const fallbackProjects: ProjectDetailItem[] = [
   {
     id: 'project-1',
@@ -203,6 +209,7 @@ export async function getPublishedProjects(limit = 6): Promise<ProjectPreview[]>
       .from('projects')
       .select('id, title, slug, short_description, cover_image_url, category, is_featured, sort_order')
       .eq('status', 'published')
+      .order('is_featured', { ascending: false })
       .order('sort_order', { ascending: true })
       .limit(limit)
   );
@@ -269,6 +276,28 @@ export async function getActiveResume(): Promise<ResumeFile | null> {
 
   if (error || !data) return fallbackResume;
   return data;
+}
+
+export async function getContactInfo(): Promise<ContactInfo> {
+  const fallback: ContactInfo = {
+    email: 'hello@abuzar.design',
+    phone: '+1 (555) 000-0000',
+    address: '123 Design Street, Creative City',
+  };
+  const { data, error } = await safeQuery<any>(async () =>
+    supabaseAdmin!
+      .from('site_settings')
+      .select('value')
+      .eq('key', 'contact_info')
+      .maybeSingle()
+  );
+
+  if (error || !data || !data.value) return fallback;
+  return {
+    email: data.value.email || fallback.email,
+    phone: data.value.phone || fallback.phone,
+    address: data.value.address || fallback.address,
+  };
 }
 
 export async function getHeroCarousel(): Promise<any[]> {

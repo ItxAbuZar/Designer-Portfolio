@@ -3,11 +3,18 @@
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
-import { Save, Loader2, Upload, X } from 'lucide-react';
+import { Save, Loader2, Upload, X, ExternalLink, Trash2 } from 'lucide-react';
 
 const CATEGORIES = [
   'Brand Identity', 'Logo Design', 'Packaging', 'UI/UX', 'Print', 'Social Media', 'Other',
 ];
+
+interface GalleryItem {
+  id?: string;
+  image_url: string;
+  caption?: string;
+  alt_text?: string;
+}
 
 interface ProjectFormData {
   title: string;
@@ -37,11 +44,21 @@ const defaultData: ProjectFormData = {
   cover_image_url: '', seo_title: '', seo_description: '',
 };
 
-export function ProjectForm({ initial, projectId }: { initial?: Partial<ProjectFormData>; projectId?: string }) {
+export function ProjectForm({
+  initial,
+  initialGallery = [],
+  projectId,
+}: {
+  initial?: Partial<ProjectFormData>;
+  initialGallery?: GalleryItem[];
+  projectId?: string;
+}) {
   const router = useRouter();
   const [data, setData] = useState<ProjectFormData>({ ...defaultData, ...initial });
+  const [gallery, setGallery] = useState<GalleryItem[]>(initialGallery);
   const [isSaving, setIsSaving] = useState(false);
   const [imageUploading, setImageUploading] = useState(false);
+  const [galleryUploading, setGalleryUploading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
@@ -84,6 +101,46 @@ export function ProjectForm({ initial, projectId }: { initial?: Partial<ProjectF
     }
   };
 
+  const handleGalleryUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = e.target.files;
+    if (!files || files.length === 0) return;
+    setGalleryUploading(true);
+    setError(null);
+    try {
+      const uploaded: GalleryItem[] = [];
+      for (let i = 0; i < files.length; i++) {
+        const formData = new FormData();
+        formData.append('file', files[i]);
+        formData.append('bucket', 'project-images');
+        formData.append('folder', 'gallery');
+
+        const res = await fetch('/api/admin/upload', {
+          method: 'POST',
+          body: formData,
+        });
+
+        const json = await res.json();
+        if (!res.ok) throw new Error(json.error || 'Failed to upload detail image');
+        uploaded.push({ image_url: json.url, caption: '' });
+      }
+      setGallery((prev) => [...prev, ...uploaded]);
+    } catch (err: any) {
+      setError(err.message || String(err));
+    } finally {
+      setGalleryUploading(false);
+    }
+  };
+
+  const handleRemoveGalleryItem = (index: number) => {
+    setGallery((prev) => prev.filter((_, i) => i !== index));
+  };
+
+  const handleGalleryCaptionChange = (index: number, caption: string) => {
+    setGallery((prev) =>
+      prev.map((item, i) => (i === index ? { ...item, caption } : item))
+    );
+  };
+
   const handleSave = async (status?: 'draft' | 'published') => {
     setIsSaving(true);
     setError(null);
@@ -94,6 +151,7 @@ export function ProjectForm({ initial, projectId }: { initial?: Partial<ProjectF
       .replace(/^-|-$/g, '');
     const payload = {
       ...data,
+      gallery,
       slug: sanitizedSlug || data.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
       status: status ?? data.status,
       project_year: data.project_year ? parseInt(data.project_year) : null
@@ -177,6 +235,79 @@ export function ProjectForm({ initial, projectId }: { initial?: Partial<ProjectF
             <input name="duration" value={data.duration} onChange={handleChange}
               className={inputClass} placeholder="4 weeks" />
           </Field>
+        </Section>
+
+        {/* Project Detail Images & Gallery */}
+        <Section title="Project Detail Images & Gallery">
+          <p className="text-xs text-muted-foreground">
+            The main <strong>Cover Image</strong> (uploaded in the right sidebar) is displayed on cards across the homepage and portfolio. 
+            Upload multiple detail images below to display on the project detail page when visitors click the card.
+          </p>
+
+          <div className="space-y-4 pt-2">
+            <label className="flex flex-col items-center justify-center gap-2 h-28 border-2 border-dashed border-border rounded-card cursor-pointer hover:border-accent/50 hover:bg-accent/5 transition-all text-center p-4">
+              {galleryUploading ? (
+                <div className="flex items-center gap-2 text-accent text-xs font-semibold">
+                  <Loader2 className="w-5 h-5 animate-spin" />
+                  Compressing & uploading images...
+                </div>
+              ) : (
+                <>
+                  <Upload className="w-5 h-5 text-muted-foreground" />
+                  <span className="text-sm font-medium text-foreground">Click to upload detail images</span>
+                  <span className="text-xs text-muted-foreground">Select one or multiple high-resolution photos (auto-compressed into lightweight KB)</span>
+                </>
+              )}
+              <input type="file" accept="image/*" multiple onChange={handleGalleryUpload} className="hidden" disabled={galleryUploading} />
+            </label>
+
+            {gallery.length > 0 && (
+              <div className="space-y-4 pt-2">
+                {gallery.map((item, index) => (
+                  <div key={index} className="border border-border rounded-card p-4 bg-secondary/20 grid grid-cols-1 sm:grid-cols-[1fr_160px] gap-4 items-center relative">
+                    {/* Left side: Caption & Buttons */}
+                    <div className="space-y-3">
+                      <label className="text-xs font-semibold text-foreground">
+                        Image #{index + 1} Caption
+                      </label>
+                      <input
+                        type="text"
+                        placeholder="Enter caption describing this image..."
+                        value={item.caption || ''}
+                        onChange={(e) => handleGalleryCaptionChange(index, e.target.value)}
+                        className="w-full h-9 px-3 text-xs rounded-btn border border-border bg-background text-foreground focus:outline-none focus:ring-1 focus:ring-ring"
+                      />
+                      <div className="flex items-center gap-2">
+                        <a
+                          href={item.image_url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-accent/10 hover:bg-accent text-accent hover:text-white text-xs font-medium rounded-btn transition-colors"
+                        >
+                          <ExternalLink className="w-3.5 h-3.5" />
+                          Open Image
+                        </a>
+                        <button
+                          type="button"
+                          onClick={() => handleRemoveGalleryItem(index)}
+                          className="inline-flex items-center gap-1 px-3 py-1.5 border border-destructive/30 text-destructive hover:bg-destructive hover:text-white text-xs font-medium rounded-btn transition-colors"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                          Remove
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* Right side: Image thumbnail */}
+                    <div className="relative aspect-[4/3] rounded-btn overflow-hidden border border-border bg-black/10">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={item.image_url} alt={`Detail ${index + 1}`} className="w-full h-full object-cover" />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
         </Section>
 
         {/* Case Study */}

@@ -27,12 +27,20 @@ const footerLinks = {
   ],
 };
 
-interface FooterProps {
-  socialLinks?: SocialLinkData[];
+interface ContactInfoConfig {
+  email?: string;
+  phone?: string;
+  address?: string;
 }
 
-export function Footer({ socialLinks = [] }: FooterProps) {
+interface FooterProps {
+  socialLinks?: SocialLinkData[];
+  contactInfo?: ContactInfoConfig;
+}
+
+export function Footer({ socialLinks = [], contactInfo }: FooterProps) {
   const footerSocials = socialLinks.filter(l => l.placement === 'footer' && l.is_active);
+  const phoneDigits = contactInfo?.phone ? contactInfo.phone.replace(/[^0-9]/g, '') : '';
 
   return (
     <footer className="bg-secondary/30 border-t border-border/80 mt-auto">
@@ -48,6 +56,31 @@ export function Footer({ socialLinks = [] }: FooterProps) {
             <p className="mt-4 text-muted-foreground text-sm leading-relaxed max-w-xs">
               Creative designer specializing in brand identity, packaging design, and digital experiences that leave a lasting impression.
             </p>
+            {(contactInfo?.email || contactInfo?.phone) && (
+              <div className="mt-4 space-y-1 text-xs text-muted-foreground">
+                {contactInfo.email && (
+                  <p>
+                    Email:{' '}
+                    <a href={`mailto:${contactInfo.email}`} className="text-foreground hover:text-accent font-medium transition-colors">
+                      {contactInfo.email}
+                    </a>
+                  </p>
+                )}
+                {contactInfo.phone && (
+                  <p>
+                    Phone / WhatsApp:{' '}
+                    <a
+                      href={phoneDigits ? `https://wa.me/${phoneDigits}` : `tel:${contactInfo.phone}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-foreground hover:text-accent font-medium transition-colors"
+                    >
+                      {contactInfo.phone}
+                    </a>
+                  </p>
+                )}
+              </div>
+            )}
             {footerSocials.length > 0 && (
               <div className="flex items-center gap-3 mt-6 flex-wrap">
                 {footerSocials.map((link, i) => (
