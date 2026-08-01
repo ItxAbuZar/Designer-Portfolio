@@ -94,7 +94,9 @@ export function ProjectForm({
 
       const json = await res.json();
       if (!res.ok) throw new Error(json.error || 'Failed to upload image');
-      setData((prev) => ({ ...prev, cover_image_url: json.url }));
+      const rawUrl = json.url || json.image_url || json.src || '';
+      const normalized = normalizeImageUrl(rawUrl);
+      setData((prev) => ({ ...prev, cover_image_url: normalized }));
     } catch (err: any) {
       setError(err.message || String(err));
     } finally {
@@ -314,7 +316,14 @@ export function ProjectForm({
                           alt={`Detail ${index + 1}`}
                           className="w-full h-full object-cover"
                           onError={(e) => {
-                            (e.target as HTMLElement).style.display = 'none';
+                            const img = e.currentTarget;
+                            if (!img.dataset.retried) {
+                              img.dataset.retried = 'true';
+                              const match = img.src.match(/project-images\/.+/);
+                              if (match) {
+                                img.src = `/api/media/${match[0]}`;
+                              }
+                            }
                           }}
                         />
                       ) : (
@@ -396,10 +405,24 @@ export function ProjectForm({
         {/* Cover image */}
         <div className="bg-card border border-border rounded-card p-4 space-y-3">
           <h3 className="text-sm font-display font-semibold text-foreground">Cover Image</h3>
-          {data.cover_image_url ? (
+          {normalizeImageUrl(data.cover_image_url) ? (
             <div className="relative">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={data.cover_image_url} alt="Cover" className="w-full aspect-[4/3] object-cover rounded-btn" />
+              <img
+                src={normalizeImageUrl(data.cover_image_url)}
+                alt="Cover"
+                className="w-full aspect-[4/3] object-cover rounded-btn"
+                onError={(e) => {
+                  const img = e.currentTarget;
+                  if (!img.dataset.retried) {
+                    img.dataset.retried = 'true';
+                    const match = img.src.match(/project-images\/.+/);
+                    if (match) {
+                      img.src = `/api/media/${match[0]}`;
+                    }
+                  }
+                }}
+              />
               <button
                 onClick={() => setData((p) => ({ ...p, cover_image_url: '' }))}
                 className="absolute top-2 right-2 w-6 h-6 rounded-full bg-background/80 flex items-center justify-center text-foreground hover:bg-destructive hover:text-destructive-foreground transition-colors"

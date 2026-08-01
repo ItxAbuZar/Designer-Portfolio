@@ -208,6 +208,16 @@ export default async function ProjectDetailPage({ params }: Props) {
                       src={img.image_url}
                       alt={img.alt_text || img.caption || project.title}
                       className="w-full h-auto max-h-[360px] object-contain rounded-btn transition-transform duration-500 group-hover:scale-105"
+                      onError={(e) => {
+                        const target = e.currentTarget;
+                        if (!target.dataset.retried) {
+                          target.dataset.retried = 'true';
+                          const match = target.src.match(/project-images\/.+/);
+                          if (match) {
+                            target.src = `/api/media/${match[0]}`;
+                          }
+                        }
+                      }}
                     />
                   </div>
                 </div>
