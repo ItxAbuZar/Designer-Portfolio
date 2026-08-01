@@ -315,16 +315,6 @@ export function ProjectForm({
                           src={normalizeImageUrl(item.image_url || (item as any).url || (item as any).src)}
                           alt={`Detail ${index + 1}`}
                           className="w-full h-full object-cover"
-                          onError={(e) => {
-                            const img = e.currentTarget;
-                            if (!img.dataset.retried) {
-                              img.dataset.retried = 'true';
-                              const match = img.src.match(/project-images\/.+/);
-                              if (match) {
-                                img.src = `/api/media/${match[0]}`;
-                              }
-                            }
-                          }}
                         />
                       ) : (
                         <span className="text-xs text-muted-foreground">No image URL</span>
@@ -412,16 +402,6 @@ export function ProjectForm({
                 src={normalizeImageUrl(data.cover_image_url)}
                 alt="Cover"
                 className="w-full aspect-[4/3] object-cover rounded-btn"
-                onError={(e) => {
-                  const img = e.currentTarget;
-                  if (!img.dataset.retried) {
-                    img.dataset.retried = 'true';
-                    const match = img.src.match(/project-images\/.+/);
-                    if (match) {
-                      img.src = `/api/media/${match[0]}`;
-                    }
-                  }
-                }}
               />
               <button
                 onClick={() => setData((p) => ({ ...p, cover_image_url: '' }))}
