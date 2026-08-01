@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
 import { Save, Loader2, Upload, X, ExternalLink, Trash2 } from 'lucide-react';
+import { normalizeImageUrl } from '@/lib/content';
 
 const CATEGORIES = [
   'Brand Identity', 'Logo Design', 'Packaging', 'UI/UX', 'Print', 'Social Media', 'Other',
@@ -121,7 +122,11 @@ export function ProjectForm({
 
         const json = await res.json();
         if (!res.ok) throw new Error(json.error || 'Failed to upload detail image');
-        uploaded.push({ image_url: json.url, caption: '' });
+        const rawUrl = json.url || json.image_url || json.src || '';
+        const normalized = normalizeImageUrl(rawUrl);
+        if (normalized) {
+          uploaded.push({ image_url: normalized, caption: '' });
+        }
       }
       setGallery((prev) => [...prev, ...uploaded]);
     } catch (err: any) {
@@ -278,15 +283,17 @@ export function ProjectForm({
                         className="w-full h-9 px-3 text-xs rounded-btn border border-border bg-background text-foreground focus:outline-none focus:ring-1 focus:ring-ring"
                       />
                       <div className="flex items-center gap-2">
-                        <a
-                          href={item.image_url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-accent/10 hover:bg-accent text-accent hover:text-white text-xs font-medium rounded-btn transition-colors"
-                        >
-                          <ExternalLink className="w-3.5 h-3.5" />
-                          Open Image
-                        </a>
+                        {normalizeImageUrl(item.image_url || (item as any).url || (item as any).src) && (
+                          <a
+                            href={normalizeImageUrl(item.image_url || (item as any).url || (item as any).src)}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-accent/10 hover:bg-accent text-accent hover:text-white text-xs font-medium rounded-btn transition-colors"
+                          >
+                            <ExternalLink className="w-3.5 h-3.5" />
+                            Open Image
+                          </a>
+                        )}
                         <button
                           type="button"
                           onClick={() => handleRemoveGalleryItem(index)}
@@ -300,15 +307,19 @@ export function ProjectForm({
 
                     {/* Right side: Image thumbnail */}
                     <div className="relative aspect-[4/3] rounded-btn overflow-hidden border border-border bg-black/10 flex items-center justify-center">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={item.image_url}
-                        alt={`Detail ${index + 1}`}
-                        className="w-full h-full object-cover"
-                        onError={(e) => {
-                          (e.target as HTMLElement).style.display = 'none';
-                        }}
-                      />
+                      {normalizeImageUrl(item.image_url || (item as any).url || (item as any).src) ? (
+                        /* eslint-disable-next-line @next/next/no-img-element */
+                        <img
+                          src={normalizeImageUrl(item.image_url || (item as any).url || (item as any).src)}
+                          alt={`Detail ${index + 1}`}
+                          className="w-full h-full object-cover"
+                          onError={(e) => {
+                            (e.target as HTMLElement).style.display = 'none';
+                          }}
+                        />
+                      ) : (
+                        <span className="text-xs text-muted-foreground">No image URL</span>
+                      )}
                     </div>
                   </div>
                 ))}

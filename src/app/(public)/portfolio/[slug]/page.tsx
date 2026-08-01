@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { supabaseAdmin } from '@/lib/supabase/admin';
-import { getProjectBySlug } from '@/lib/content';
+import { getProjectBySlug, normalizeImageUrl } from '@/lib/content';
 import { ArrowLeft, Calendar, Clock, Building2, ExternalLink } from 'lucide-react';
 import Link from 'next/link';
 
@@ -46,19 +46,27 @@ export default async function ProjectDetailPage({ params }: Props) {
       .select('software:software_id(id, name, icon_url)')
       .eq('project_id', project.id);
 
-    gallery = (galleryData ?? []) as Array<{ id: string; image_url: string; caption: string | null; alt_text: string | null }>;
+    gallery = ((galleryData ?? []) as Array<{ id: string; image_url: string; caption: string | null; alt_text: string | null }>)
+      .map((g: any) => ({
+        ...g,
+        image_url: normalizeImageUrl(g.image_url || g.url || g.src),
+      }))
+      .filter((g: any) => Boolean(g.image_url));
+
     if ((!gallery || gallery.length === 0) && (project as any).gallery_json) {
       try {
         const parsed = typeof (project as any).gallery_json === 'string'
           ? JSON.parse((project as any).gallery_json)
           : (project as any).gallery_json;
         if (Array.isArray(parsed)) {
-          gallery = parsed.map((g: any, i: number) => ({
-            id: g.id || `json-${i}`,
-            image_url: g.image_url,
-            caption: g.caption || null,
-            alt_text: g.alt_text || null,
-          }));
+          gallery = parsed
+            .map((g: any, i: number) => ({
+              id: g.id || `json-${i}`,
+              image_url: normalizeImageUrl(g.image_url || g.url || g.src),
+              caption: g.caption || null,
+              alt_text: g.alt_text || null,
+            }))
+            .filter((g: any) => Boolean(g.image_url));
         }
       } catch {
         // Ignore parse errors

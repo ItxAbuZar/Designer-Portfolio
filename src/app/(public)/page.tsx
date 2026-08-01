@@ -7,6 +7,7 @@ import {
   getHeroCarousel,
   getHeroPersonImage,
   getActiveResume,
+  normalizeImageUrl,
 } from '@/lib/content';
 import { HeroSection } from '@/components/layout/HeroSection';
 import { ServiceIcon } from '@/components/shared/ServiceIcon';
@@ -56,10 +57,10 @@ export default async function HomePage() {
                 className="group block rounded-card border border-border bg-card overflow-hidden hover:-translate-y-1.5 transition-all duration-300"
               >
                 <div className="aspect-[4/3] bg-muted overflow-hidden">
-                  {project.cover_image_url ? (
-                    // eslint-disable-next-line @next/next/no-img-element
+                  {normalizeImageUrl(project.cover_image_url) ? (
+                    /* eslint-disable-next-line @next/next/no-img-element */
                     <img
-                      src={project.cover_image_url}
+                      src={normalizeImageUrl(project.cover_image_url)}
                       alt={project.title}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />

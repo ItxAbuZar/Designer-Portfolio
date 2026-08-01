@@ -3,6 +3,8 @@ import { notFound } from 'next/navigation';
 import { supabaseAdmin } from '@/lib/supabase/admin';
 import { ProjectForm } from '../../ProjectForm';
 
+import { normalizeImageUrl } from '@/lib/content';
+
 export const metadata: Metadata = { title: 'Edit Project' };
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -51,24 +53,28 @@ export default async function EditProjectPage({ params }: { params: Promise<{ id
   let initialGallery: Array<{ id?: string; image_url: string; caption?: string; alt_text?: string }> = [];
 
   if (galleryData && galleryData.length > 0) {
-    initialGallery = galleryData.map((g: any) => ({
-      id: g.id,
-      image_url: g.image_url,
-      caption: g.caption || '',
-      alt_text: g.alt_text || '',
-    }));
+    initialGallery = galleryData
+      .map((g: any) => ({
+        id: g.id,
+        image_url: normalizeImageUrl(g.image_url || g.url || g.src),
+        caption: g.caption || '',
+        alt_text: g.alt_text || '',
+      }))
+      .filter((g) => Boolean(g.image_url));
   } else if ((project as any).gallery_json) {
     try {
       const parsed = typeof (project as any).gallery_json === 'string'
         ? JSON.parse((project as any).gallery_json)
         : (project as any).gallery_json;
       if (Array.isArray(parsed)) {
-        initialGallery = parsed.map((g: any) => ({
-          id: g.id,
-          image_url: g.image_url,
-          caption: g.caption || '',
-          alt_text: g.alt_text || '',
-        }));
+        initialGallery = parsed
+          .map((g: any) => ({
+            id: g.id,
+            image_url: normalizeImageUrl(g.image_url || g.url || g.src),
+            caption: g.caption || '',
+            alt_text: g.alt_text || '',
+          }))
+          .filter((g) => Boolean(g.image_url));
       }
     } catch {
       // Ignore JSON parse errors

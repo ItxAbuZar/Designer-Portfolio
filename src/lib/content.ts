@@ -1,5 +1,31 @@
 import { supabaseAdmin } from '@/lib/supabase/admin';
 
+export function normalizeImageUrl(url: string | null | undefined): string {
+  if (!url) return '';
+  let cleanUrl = String(url).trim();
+  if (!cleanUrl || cleanUrl === 'undefined' || cleanUrl === 'null') return '';
+
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://mcoplwoakqdcezccqubr.supabase.co';
+
+  // Handle legacy /api/media/ relative paths saved in DB
+  if (cleanUrl.startsWith('/api/media/')) {
+    const relativePath = cleanUrl.replace(/^\/api\/media\//, '');
+    return `${supabaseUrl}/storage/v1/object/public/${relativePath}`;
+  }
+
+  // Handle relative /storage/v1/ paths
+  if (cleanUrl.startsWith('/storage/v1/')) {
+    return `${supabaseUrl}${cleanUrl}`;
+  }
+
+  // If relative path without slash or starting with folder, e.g. "project-images/..."
+  if (cleanUrl.startsWith('project-images/')) {
+    return `${supabaseUrl}/storage/v1/object/public/${cleanUrl}`;
+  }
+
+  return cleanUrl;
+}
+
 export interface ProjectPreview {
   id: string;
   title: string;
