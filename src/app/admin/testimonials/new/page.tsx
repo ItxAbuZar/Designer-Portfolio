@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { TestimonialForm } from '../TestimonialForm';
 
 export const metadata: Metadata = { title: 'New Testimonial' };
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
 
 export default function NewTestimonialPage() {
   return (

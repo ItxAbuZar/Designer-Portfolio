@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { ServiceForm } from '../ServiceForm';
 
 export const metadata: Metadata = { title: 'New Service' };
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
 
 export default function NewServicePage() {
   return (

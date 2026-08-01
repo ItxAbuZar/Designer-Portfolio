@@ -4,6 +4,8 @@ import { supabaseAdmin } from '@/lib/supabase/admin';
 import { sendContactNotification } from '@/lib/email/mailer';
 import { z } from 'zod';
 
+export const dynamic = 'force-dynamic';
+
 const contactSchema = z.object({
   name: z.string().min(1).max(100),
   email: z.string().email(),

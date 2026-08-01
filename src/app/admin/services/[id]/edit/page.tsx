@@ -4,6 +4,8 @@ import { supabaseAdmin } from '@/lib/supabase/admin';
 import { ServiceForm } from '../../ServiceForm';
 
 export const metadata: Metadata = { title: 'Edit Service' };
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
 
 export default async function EditServicePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;

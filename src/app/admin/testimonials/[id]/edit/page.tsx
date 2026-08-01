@@ -4,6 +4,8 @@ import { supabaseAdmin } from '@/lib/supabase/admin';
 import { TestimonialForm } from '../../TestimonialForm';
 
 export const metadata: Metadata = { title: 'Edit Testimonial' };
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
 
 export default async function EditTestimonialPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;

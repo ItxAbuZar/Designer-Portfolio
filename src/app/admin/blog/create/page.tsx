@@ -6,6 +6,8 @@ import { BlogForm } from '@/components/admin/BlogForm';
 export const metadata: Metadata = {
   title: 'Create Blog Post',
 };
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
 
 export default async function CreateBlogPage() {
   // Fetch existing categories to populate dropdown

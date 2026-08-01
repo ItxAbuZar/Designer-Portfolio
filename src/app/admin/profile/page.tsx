@@ -5,6 +5,8 @@ import { ProfileForm } from './ProfileForm';
 import { redirect } from 'next/navigation';
 
 export const metadata: Metadata = { title: 'My Profile' };
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
 
 export default async function ProfilePage() {
   const { data: { user } } = await supabaseAdmin.auth.getUser();

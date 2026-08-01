@@ -3,6 +3,8 @@ import { supabaseAdmin } from '@/lib/supabase/admin';
 import { MessagesClient } from './MessagesClient';
 
 export const metadata: Metadata = { title: 'Messages' };
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
 
 export default async function MessagesPage() {
   const { data: messages } = await supabaseAdmin

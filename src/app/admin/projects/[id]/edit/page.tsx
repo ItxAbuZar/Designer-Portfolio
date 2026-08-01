@@ -4,6 +4,8 @@ import { supabaseAdmin } from '@/lib/supabase/admin';
 import { ProjectForm } from '../../ProjectForm';
 
 export const metadata: Metadata = { title: 'Edit Project' };
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
 
 interface ProjectRow {
   id: string;

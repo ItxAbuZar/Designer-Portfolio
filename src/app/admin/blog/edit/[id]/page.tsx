@@ -11,6 +11,8 @@ interface Props {
 export const metadata: Metadata = {
   title: 'Edit Blog Post',
 };
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
 
 export default async function EditBlogPage(props: Props) {
   const params = await props.params;

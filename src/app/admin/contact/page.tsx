@@ -6,6 +6,8 @@ import { ContactCMS } from '@/components/admin/ContactCMS';
 export const metadata: Metadata = {
   title: 'Manage Contact Form',
 };
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
 
 export default async function AdminContactPage() {
   const [fieldsRes, optionsRes] = await Promise.all([

@@ -6,6 +6,8 @@ import { ExperienceCMS } from '@/components/admin/ExperienceCMS';
 export const metadata: Metadata = {
   title: 'Manage Experience',
 };
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
 
 export default async function AdminExperiencePage() {
   // Query all sections

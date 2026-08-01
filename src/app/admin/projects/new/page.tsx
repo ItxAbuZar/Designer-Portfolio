@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { ProjectForm } from '../ProjectForm';
 
 export const metadata: Metadata = { title: 'New Project' };
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
 
 export default function NewProjectPage() {
   return (

@@ -8,6 +8,9 @@ export const metadata: Metadata = {
   description: 'Download my resume or get in touch about collaboration opportunities.',
 };
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 export default async function ResumePage() {
   const resume = await getActiveResume();
 
