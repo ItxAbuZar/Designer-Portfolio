@@ -202,7 +202,7 @@ async function safeQuery<T>(
   }
 }
 
-export async function getPublishedProjects(limit = 6): Promise<ProjectPreview[]> {
+export async function getPublishedProjects(limit = 100): Promise<ProjectPreview[]> {
   const fallback = fallbackProjects.slice(0, limit);
   const { data, error } = await safeQuery<ProjectPreview[]>(async () =>
     supabaseAdmin!

@@ -23,6 +23,7 @@ export async function POST(req: Request) {
       await supabaseAdmin.from('project_gallery').insert(galleryRows);
     }
 
+    revalidatePath('/', 'layout');
     revalidatePath('/admin/projects');
     revalidatePath('/portfolio');
     revalidatePath(`/portfolio/${data.slug}`);
@@ -58,6 +59,7 @@ export async function PUT(req: Request) {
       }
     }
 
+    revalidatePath('/', 'layout');
     revalidatePath('/admin/projects');
     revalidatePath('/portfolio');
     if (data?.slug) {
@@ -79,6 +81,7 @@ export async function DELETE(req: Request) {
     const { error } = await supabaseAdmin.from('projects').delete().eq('id', id);
     if (error) return NextResponse.json({ error: error.message || String(error) }, { status: 400 });
 
+    revalidatePath('/', 'layout');
     revalidatePath('/admin/projects');
     revalidatePath('/portfolio');
     revalidatePath('/');

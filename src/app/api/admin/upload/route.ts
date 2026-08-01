@@ -56,13 +56,23 @@ export async function POST(req: Request) {
     }
 
     if (error) {
-      return NextResponse.json({ error: error.message }, { status: 500 });
+      console.warn('Supabase storage upload failed, using compressed base64 Data URL fallback:', error.message);
+      const base64 = buffer.toString('base64');
+      const dataUrl = `data:${contentType};base64,${base64}`;
+      return NextResponse.json({ url: dataUrl });
     }
 
     const { data: urlData } = supabaseAdmin.storage.from(bucket).getPublicUrl(path);
 
+    if (!urlData || !urlData.publicUrl) {
+      const base64 = buffer.toString('base64');
+      const dataUrl = `data:${contentType};base64,${base64}`;
+      return NextResponse.json({ url: dataUrl });
+    }
+
     return NextResponse.json({ url: urlData.publicUrl });
   } catch (err: any) {
+    console.error('Upload route error:', err);
     return NextResponse.json({ error: err.message || String(err) }, { status: 500 });
   }
 }
