@@ -56,14 +56,18 @@ export async function POST(req: Request) {
       });
 
     if (error) {
-      console.warn('Supabase storage upload error, returning compressed Data URL:', error.message);
-      const base64 = buffer.toString('base64');
-      return NextResponse.json({ url: `data:${contentType};base64,${base64}` });
+      console.error('Supabase storage upload error:', error.message);
+      return NextResponse.json({ error: error.message }, { status: 500 });
     }
 
-    // Return the high-performance media proxy route URL
-    const mediaProxyUrl = `/api/media/${bucket}/${path}`;
-    return NextResponse.json({ url: mediaProxyUrl });
+    // Always generate and return canonical Supabase Storage public CDN URL
+    const { data: urlData } = supabaseAdmin.storage.from(bucket).getPublicUrl(path);
+
+    if (!urlData || !urlData.publicUrl) {
+      return NextResponse.json({ error: 'Failed to generate public URL' }, { status: 500 });
+    }
+
+    return NextResponse.json({ url: urlData.publicUrl });
   } catch (err: any) {
     console.error('Upload route error:', err);
     return NextResponse.json({ error: err.message || String(err) }, { status: 500 });
