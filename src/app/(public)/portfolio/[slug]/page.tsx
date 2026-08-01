@@ -47,6 +47,23 @@ export default async function ProjectDetailPage({ params }: Props) {
       .eq('project_id', project.id);
 
     gallery = (galleryData ?? []) as Array<{ id: string; image_url: string; caption: string | null; alt_text: string | null }>;
+    if ((!gallery || gallery.length === 0) && (project as any).gallery_json) {
+      try {
+        const parsed = typeof (project as any).gallery_json === 'string'
+          ? JSON.parse((project as any).gallery_json)
+          : (project as any).gallery_json;
+        if (Array.isArray(parsed)) {
+          gallery = parsed.map((g: any, i: number) => ({
+            id: g.id || `json-${i}`,
+            image_url: g.image_url,
+            caption: g.caption || null,
+            alt_text: g.alt_text || null,
+          }));
+        }
+      } catch {
+        // Ignore parse errors
+      }
+    }
     software = (softwareData ?? []) as unknown as Array<{ software?: { id: string; name: string; icon_url: string | null } }>;
   } catch {
     gallery = [];

@@ -61,14 +61,9 @@ export async function POST(req: Request) {
       return NextResponse.json({ url: `data:${contentType};base64,${base64}` });
     }
 
-    const { data: urlData } = supabaseAdmin.storage.from(bucket).getPublicUrl(path);
-
-    if (!urlData || !urlData.publicUrl) {
-      const base64 = buffer.toString('base64');
-      return NextResponse.json({ url: `data:${contentType};base64,${base64}` });
-    }
-
-    return NextResponse.json({ url: urlData.publicUrl });
+    // Return the high-performance media proxy route URL
+    const mediaProxyUrl = `/api/media/${bucket}/${path}`;
+    return NextResponse.json({ url: mediaProxyUrl });
   } catch (err: any) {
     console.error('Upload route error:', err);
     return NextResponse.json({ error: err.message || String(err) }, { status: 500 });

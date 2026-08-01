@@ -9,18 +9,34 @@ export async function POST(req: Request) {
     const body = await req.json();
     const { gallery, ...projectPayload } = body;
 
-    const { data, error } = await supabaseAdmin.from('projects').insert(projectPayload).select().single();
+    // Attach gallery_json to project payload for fail-safe storage
+    if (gallery && Array.isArray(gallery)) {
+      (projectPayload as any).gallery_json = JSON.stringify(gallery);
+    }
+
+    let { data, error } = await supabaseAdmin.from('projects').insert(projectPayload).select().single();
+    if (error && (error as any).message?.includes('gallery_json')) {
+      // If gallery_json column doesn't exist in Supabase DB schema yet, retry without gallery_json
+      delete (projectPayload as any).gallery_json;
+      const retry = await supabaseAdmin.from('projects').insert(projectPayload).select().single();
+      data = retry.data;
+      error = retry.error;
+    }
     if (error) return NextResponse.json({ error: error.message || String(error) }, { status: 400 });
 
     if (data && gallery && Array.isArray(gallery) && gallery.length > 0) {
-      const galleryRows = gallery.map((item: any, index: number) => ({
-        project_id: data.id,
-        image_url: item.image_url,
-        caption: item.caption || null,
-        alt_text: item.alt_text || null,
-        sort_order: index + 1,
-      }));
-      await supabaseAdmin.from('project_gallery').insert(galleryRows);
+      try {
+        const galleryRows = gallery.map((item: any, index: number) => ({
+          project_id: data.id,
+          image_url: item.image_url,
+          caption: item.caption || null,
+          alt_text: item.alt_text || null,
+          sort_order: index + 1,
+        }));
+        await supabaseAdmin.from('project_gallery').insert(galleryRows);
+      } catch (gErr) {
+        console.warn('project_gallery insert fallback:', gErr);
+      }
     }
 
     revalidatePath('/', 'layout');
@@ -42,20 +58,35 @@ export async function PUT(req: Request) {
 
     const { gallery, ...projectPayload } = payload || {};
 
-    const { data, error } = await supabaseAdmin.from('projects').update(projectPayload).eq('id', id).select().single();
+    if (gallery !== undefined && Array.isArray(gallery)) {
+      (projectPayload as any).gallery_json = JSON.stringify(gallery);
+    }
+
+    let { data, error } = await supabaseAdmin.from('projects').update(projectPayload).eq('id', id).select().single();
+    if (error && (error as any).message?.includes('gallery_json')) {
+      // If gallery_json column doesn't exist in Supabase DB schema yet, retry without gallery_json
+      delete (projectPayload as any).gallery_json;
+      const retry = await supabaseAdmin.from('projects').update(projectPayload).eq('id', id).select().single();
+      data = retry.data;
+      error = retry.error;
+    }
     if (error) return NextResponse.json({ error: error.message || String(error) }, { status: 400 });
 
     if (gallery !== undefined && Array.isArray(gallery)) {
-      await supabaseAdmin.from('project_gallery').delete().eq('project_id', id);
-      if (gallery.length > 0) {
-        const galleryRows = gallery.map((item: any, index: number) => ({
-          project_id: id,
-          image_url: item.image_url,
-          caption: item.caption || null,
-          alt_text: item.alt_text || null,
-          sort_order: index + 1,
-        }));
-        await supabaseAdmin.from('project_gallery').insert(galleryRows);
+      try {
+        await supabaseAdmin.from('project_gallery').delete().eq('project_id', id);
+        if (gallery.length > 0) {
+          const galleryRows = gallery.map((item: any, index: number) => ({
+            project_id: id,
+            image_url: item.image_url,
+            caption: item.caption || null,
+            alt_text: item.alt_text || null,
+            sort_order: index + 1,
+          }));
+          await supabaseAdmin.from('project_gallery').insert(galleryRows);
+        }
+      } catch (gErr) {
+        console.warn('project_gallery sync fallback:', gErr);
       }
     }
 

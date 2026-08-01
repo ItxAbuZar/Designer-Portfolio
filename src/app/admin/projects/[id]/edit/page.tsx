@@ -48,12 +48,32 @@ export default async function EditProjectPage({ params }: { params: Promise<{ id
     .eq('project_id', id)
     .order('sort_order', { ascending: true });
 
-  const initialGallery = (galleryData || []).map((g: any) => ({
-    id: g.id,
-    image_url: g.image_url,
-    caption: g.caption || '',
-    alt_text: g.alt_text || '',
-  }));
+  let initialGallery: Array<{ id?: string; image_url: string; caption?: string; alt_text?: string }> = [];
+
+  if (galleryData && galleryData.length > 0) {
+    initialGallery = galleryData.map((g: any) => ({
+      id: g.id,
+      image_url: g.image_url,
+      caption: g.caption || '',
+      alt_text: g.alt_text || '',
+    }));
+  } else if ((project as any).gallery_json) {
+    try {
+      const parsed = typeof (project as any).gallery_json === 'string'
+        ? JSON.parse((project as any).gallery_json)
+        : (project as any).gallery_json;
+      if (Array.isArray(parsed)) {
+        initialGallery = parsed.map((g: any) => ({
+          id: g.id,
+          image_url: g.image_url,
+          caption: g.caption || '',
+          alt_text: g.alt_text || '',
+        }));
+      }
+    } catch {
+      // Ignore JSON parse errors
+    }
+  }
 
   return (
     <div>
